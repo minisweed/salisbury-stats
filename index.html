@@ -591,16 +591,16 @@ function renderCompare(){
 function renderKPIs(rows,isTeams){
   const sum=f=>rows.reduce((n,r)=>n+r[f],0);
   const goals=sum("goals"),apps=sum("apps"),fg=sum("fg"),pc=sum("pc"),ps=sum("ps");
-  const green=sum("green"),yellow=sum("yellow"),red=sum("red"),pts=green+yellow*2+red*5;
+  const green=sum("green"),yellow=sum("yellow"),red=sum("red");
   const playersCount=isTeams?sum("squad"):rows.length;
   const rate=apps?goals/apps:0;
 
   document.getElementById("stats").innerHTML=[
     ["goals","Goals",goals,"",`${fmtRate(rate)} per app`],
     ["",isTeams?"Teams":"Players",rows.length,"",isTeams?`${playersCount} players used`:""],
-    ["sq","Green cards",green,"--gr","1 pt each"],
-    ["sq","Yellow cards",yellow,"--ye","2 pts each"],
-    ["sq","Red cards",red,"--rd",`${pts} total sin bin pts`]
+    ["sq","Green cards",green,"--gr",""],
+    ["sq","Yellow cards",yellow,"--ye",""],
+    ["sq","Red cards",red,"--rd",""]
   ].map(([c,l,v,col,sub])=>`<div class="${c==="sq"?"":c}"><span${c==="sq"?` class="sq" style="--c:var(${col})"`:""}>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`).join("");
 
   const sb=document.getElementById("splitBar");
