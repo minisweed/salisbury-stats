@@ -252,6 +252,7 @@ tr:hover .p-act,.p-act.active{opacity:1}
 <script>
 const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
 const TCOLS=[["rank","#"],["name","Team"],["squad","Squad"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
+const TCOLS_STD=[["rank","#"],["name","Team"],["pos","Pos"],["played","P"],["lpts","Lge Pts"],["goals","Goals"],["ga","GA"],["gag","GA/G"],["gd","GD"],["squad","Squad"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
 const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
 const PIN_KEY="salisbury_pinned_player";
 
@@ -276,7 +277,18 @@ function normalizePlayers(d){
     if(p.name==="Name Withheld"){p.name="Junior player";p.junior=true}
     else p.junior=false;
   });
+  (d.teams||[]).forEach(t=>{
+    t.label=label(t);
+    t.ord=ord(t);
+    t.gag=t.played?t.ga/t.played:0;
+  });
   return d;
+}
+
+function teamStandingsMap(){
+  const m={};
+  (data&&data.teams||[]).forEach(t=>m[t.label]=t);
+  return m;
 }
 
 function readUrlState(){
@@ -395,6 +407,8 @@ function renderMySeason(prevInfo){
   const pr=prevInfo&&prevInfo.byId[me.id];
   const dGoals=pr?me.goals-pr.goals:0;
   const dApps=pr?me.apps-pr.apps:0;
+  const st=teamStandingsMap()[primaryTeam];
+  const teamTile=st&&st.played?`<div class="my-stat"><span>${esc(primaryTeam)} League</span><b>#${st.pos} <small style="display:inline;font-size:.8rem">of ${st.of}</small></b><small>${st.won}W-${st.drawn}D-${st.lost}L · ${fmtRate(st.gag)} GA/g</small></div>`:"";
 
   const buckets=[
     ["0",r=>r.goals===0],
@@ -426,6 +440,7 @@ function renderMySeason(prevInfo){
       <div class="my-stat accent"><span>Goals${dGoals>0?` (+${dGoals} wk)`:""}</span><b>${me.goals}</b><small>${me.fg} open · ${me.pc} PC · ${me.ps} PS</small></div>
       <div class="my-stat"><span>Apps / Rate</span><b>${fmtRate(me.gapp)}</b><small>${me.apps} apps${dApps>0?` (+${dApps})`:""} · club avg ${fmtRate(clubAvg)}</small></div>
       <div class="my-stat"><span>Discipline</span><b>${me.pts} pts</b><small>${me.green}G · ${me.yellow}Y · ${me.red}R</small></div>
+      ${teamTile}
     </div>
     <div class="dist-box">
       <div class="dist-head"><span>Where you sit — Club goal distribution</span><span>${me.goals} goal${me.goals===1?"":"s"} (${buckets.find(b=>b.isMe).lbl} bucket)</span></div>
@@ -500,18 +515,27 @@ function renderAwards(list){
   if(iron&&iron.apps>0)items.push({k:"Iron Player (0 cards)",id:iron.id,v:iron.name,s:`${iron.apps} apps without a card (${iron.t[0]})`});
   if(sinBin&&sinBin.pts>0)items.push({k:"Sin Bin Leader",id:sinBin.id,v:sinBin.name,s:`${sinBin.pts} pts (${sinBin.green}G ${sinBin.yellow}Y ${sinBin.red}R)`});
 
+  if(team==="all"){
+    const defTeams=(data.teams||[]).filter(t=>(sec==="all"||t.section===sec)&&t.played>0).sort((a,b)=>a.gag-b.gag||a.ga-b.ga||b.played-a.played);
+    const bestDef=defTeams[0];
+    if(bestDef)items.push({k:"Meanest Defence",team:bestDef.label,v:bestDef.label,s:`${fmtRate(bestDef.gag)} GA/g (${bestDef.ga} in ${bestDef.played})`});
+  }
+
   if(!items.length){box.hidden=true;return}
   box.hidden=false;
   box.innerHTML=`
-    <div class="strip-title"><span>Club Leaders</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a card to locate player</span></div>
+    <div class="strip-title"><span>Club Leaders</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a card to locate</span></div>
     <div class="cards-row">${items.map(it=>`
-      <button class="award" data-id="${esc(it.id)}">
+      <button class="award" ${it.team?`data-award-team="${esc(it.team)}"`:`data-id="${esc(it.id)}"`}>
         <div class="award-k"><span>${esc(it.k)}</span><span>↗</span></div>
         <div class="award-v">${esc(it.v)}</div>
         <div class="award-s">${esc(it.s)}</div>
       </button>`).join("")}
     </div>`;
   box.querySelectorAll(".award").forEach(b=>b.onclick=()=>{
+    if(b.dataset.awardTeam){
+      team=b.dataset.awardTeam;hlId="";pills();render();return;
+    }
     hlId=b.dataset.id;
     render();
     const row=document.querySelector(`tr[data-id="${CSS.escape(hlId)}"]`);
@@ -623,6 +647,7 @@ function renderKPIs(rows,isTeams){
 
 function buildTeamRows(){
   const byTeam={};
+  const stMap=teamStandingsMap();
   data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>{
     const t=byTeam[p.label]||(byTeam[p.label]={
       name:p.label,ord:p.ord,section:p.section,players:new Set(),
@@ -636,17 +661,23 @@ function buildTeamRows(){
   return Object.values(byTeam).map(t=>{
     const topArr=Object.values(t.scorers).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name));
     const topSc=topArr[0]&&topArr[0].goals>0?`${topArr[0].name} (${topArr[0].goals})`:"—";
+    const st=stMap[t.name];
     return {
       name:t.name,ord:t.ord,section:t.section,squad:t.players.size,
       apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
       fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
-      green:t.green,yellow:t.yellow,red:t.red,pts:cardPts(t)
+      green:t.green,yellow:t.yellow,red:t.red,pts:cardPts(t),
+      division:st?st.division:"",pos:st?st.pos:999,of:st?st.of:0,
+      played:st?st.played:0,won:st?st.won:0,drawn:st?st.drawn:0,lost:st?st.lost:0,
+      ga:st?st.ga:0,gag:st?st.gag:0,gd:st?st.gd:0,lpts:st?st.pts:0
     };
   });
 }
 
 function render(){
-  if(view==="teams"&&!TCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
+  const hasStandings=Array.isArray(data.teams)&&data.teams.length>0;
+  const activeTCOLS=hasStandings?TCOLS_STD:TCOLS;
+  if(view==="teams"&&!activeTCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
   if(view==="players"&&!PCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
   writeUrlState();
   const prevInfo=buildPrevLookup();
@@ -665,18 +696,34 @@ function render(){
     document.getElementById("countNote").textContent=`${T.length} teams · click a team to view squad`;
     renderKPIs(T,true);
 
-    document.getElementById("head").innerHTML=TCOLS.map(([c,l])=>{
+    document.getElementById("head").innerHTML=activeTCOLS.map(([c,l])=>{
       const sq=CARD[c]?` class="sq" style="--c:var(${CARD[c]})"`:"";
       return `<th class="k-${c}" aria-sort="${c===sortKey?(dir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-k="${c}"><span${sq}>${l}</span></button>`}</th>`;
     }).join("");
     document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{
-      const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"||c==="top"?1:-1);sortKey=c;render();
+      const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"||c==="top"||c==="pos"||c==="ga"||c==="gag"?1:-1);sortKey=c;render();
     });
     const totalTeamGoals=T.reduce((n,t)=>n+t.goals,0);
     const maxTeamGoals=Math.max(1,...T.map(t=>t.goals));
     document.getElementById("body").innerHTML=T.length?T.map(t=>{
       const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
       const barW=Math.round((t.goals/maxTeamGoals)*100);
+      if(hasStandings){
+        const divShort=t.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
+        const dash=`<span class="z">—</span>`;
+        return `<tr>
+          <td>${t.rank}</td>
+          <td><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button><small>${esc(divShort)}${t.played?` · ${t.won}W-${t.drawn}D-${t.lost}L`:""}</small></td>
+          <td>${t.of?`${t.pos}<span class="z">/${t.of}</span>`:dash}</td>
+          <td>${t.of?t.played:dash}</td>
+          <td>${t.of?`<b>${t.lpts}</b>`:dash}</td>
+          <td class="k-goals">${t.goals}<small>${share}% of ${sec==="all"?"club":"section"}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td>
+          <td>${t.of?t.ga:dash}</td><td>${t.of?fmtRate(t.gag):dash}</td><td>${t.of?(t.gd>0?`+${t.gd}`:t.gd):dash}</td>
+          <td>${t.squad}</td>
+          <td style="text-align:left;color:var(--mute);font-size:.84rem">${esc(t.top)}</td>
+          <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td><td>${z(t.pts)}</td>
+        </tr>`;
+      }
       return `<tr>
         <td>${t.rank}</td>
         <td><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button></td>
@@ -687,7 +734,7 @@ function render(){
         <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td><td>${z(t.pts)}</td>
       </tr>`;
     }).join("")
-      :`<tr><td colspan="14" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
+      :`<tr><td colspan="${activeTCOLS.length}" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
 
     document.querySelectorAll(".team-link").forEach(b=>b.onclick=()=>{
       view="players";team=b.dataset.team;syncControls();pills();render();
