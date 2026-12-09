@@ -486,19 +486,18 @@ function renderMovers(prevInfo){
 
 function renderAwards(list){
   const box=document.getElementById("awardsBox");
-  const named=list.filter(r=>!r.junior);
-  if(!named.length||view!=="players"){box.hidden=true;return}
-  const topGoal=[...named].sort((a,b)=>b.goals-a.goals||b.gapp-a.gapp||a.apps-b.apps)[0];
-  const clinical=[...named].filter(r=>r.apps>0).sort((a,b)=>b.gapp-a.gapp||b.goals-a.goals)[0];
-  const pcSpec=[...named].sort((a,b)=>b.pc-a.pc||b.goals-a.goals)[0];
-  const iron=[...named].filter(r=>r.pts===0).sort((a,b)=>b.apps-a.apps||b.goals-a.goals)[0];
-  const sinBin=[...named].sort((a,b)=>b.pts-a.pts||b.red-a.red||b.yellow-a.yellow)[0];
+  if(!list.length||view!=="players"){box.hidden=true;return}
+  const topGoal=[...list].sort((a,b)=>b.goals-a.goals||b.gapp-a.gapp||a.apps-b.apps)[0];
+  const clinical=[...list].filter(r=>r.apps>0).sort((a,b)=>b.gapp-a.gapp||b.goals-a.goals)[0];
+  const pcSpec=[...list].sort((a,b)=>b.pc-a.pc||b.goals-a.goals)[0];
+  const iron=[...list].filter(r=>r.pts===0).sort((a,b)=>b.apps-a.apps||b.goals-a.goals)[0];
+  const sinBin=[...list].sort((a,b)=>b.pts-a.pts||b.red-a.red||b.yellow-a.yellow)[0];
 
   const items=[];
   if(topGoal&&topGoal.goals>0)items.push({k:"Golden Stick",id:topGoal.id,v:topGoal.name,s:`${topGoal.goals} goals (${topGoal.t[0]})`});
   if(clinical&&clinical.goals>0)items.push({k:"Clinical",id:clinical.id,v:clinical.name,s:`${fmtRate(clinical.gapp)} G/App (${clinical.goals} in ${clinical.apps})`});
-  if(pcSpec&&pcSpec.pc>0)items.push({k:"PC Specialist",id:pcSpec.id,v:pcSpec.name,s:`${pcSpec.pc} penalty corner goal${pcSpec.pc>1?"s":""}`});
-  if(iron&&iron.apps>0)items.push({k:"Iron Player (0 cards)",id:iron.id,v:iron.name,s:`${iron.apps} apps without a card`});
+  if(pcSpec&&pcSpec.pc>0)items.push({k:"PC Specialist",id:pcSpec.id,v:pcSpec.name,s:`${pcSpec.pc} penalty corner goal${pcSpec.pc>1?"s":""} (${pcSpec.t[0]})`});
+  if(iron&&iron.apps>0)items.push({k:"Iron Player (0 cards)",id:iron.id,v:iron.name,s:`${iron.apps} apps without a card (${iron.t[0]})`});
   if(sinBin&&sinBin.pts>0)items.push({k:"Sin Bin Leader",id:sinBin.id,v:sinBin.name,s:`${sinBin.pts} pts (${sinBin.green}G ${sinBin.yellow}Y ${sinBin.red}R)`});
 
   if(!items.length){box.hidden=true;return}
@@ -631,10 +630,8 @@ function buildTeamRows(){
     });
     t.players.add(p.id);
     ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>t[f]+=p[f]);
-    if(!p.junior){
-      const sc=t.scorers[p.id]||(t.scorers[p.id]={name:p.name,goals:0});
-      sc.goals+=p.goals;
-    }
+    const sc=t.scorers[p.id]||(t.scorers[p.id]={name:p.name,goals:0});
+    sc.goals+=p.goals;
   });
   return Object.values(byTeam).map(t=>{
     const topArr=Object.values(t.scorers).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name));
