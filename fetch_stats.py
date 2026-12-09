@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Pull Salisbury HC adult player stats from England Hockey into data/stats.json.
+Also maintains data/prev_week.json (Tuesday baseline for weekend diffs) and
+data/seasons/<slug>.json + data/seasons.json for multi-season browsing.
 Needs env var EH_API_KEY (the key England Hockey's own site sends; keep it as a secret)."""
 import json, os, re, time, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 BASE = "https://ehdwapi.englandhockey.co.uk/api"
 CLUB_ID = "c751e333-5e41-45d1-aa57-c8c9971c8a0d"
@@ -14,6 +16,69 @@ def get(path):
         "User-Agent": "SalisburyHC-stats-page (weekly club stats)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
+
+def week_start_tuesday(dt):
+    """Return the YYYY-MM-DD of the most recent Tuesday (UTC) for Tue-Mon hockey weeks."""
+    days_since_tue = (dt.weekday() - 1) % 7
+    return (dt - timedelta(days=days_since_tue)).strftime("%Y-%m-%d")
+
+def season_slug(desc):
+    return re.sub(r"[^a-zA-Z0-9]+", "-", desc).strip("-")
+
+def load_json(path):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1)
+
+def update_weekly_snapshot(new_out, now_utc):
+    """Roll data/prev_week.json forward once per Tue-Mon week before overwriting stats.json."""
+    cur_week = week_start_tuesday(now_utc)
+    prev_path = "data/prev_week.json"
+    existing_stats = load_json("data/stats.json")
+    existing_prev = load_json(prev_path)
+
+    if existing_stats and existing_stats.get("season") == new_out["season"]:
+        prev_week_id = existing_prev.get("week_id") if existing_prev else None
+        if prev_week_id != cur_week:
+            snapshot = {
+                "week_id": cur_week,
+                "updated": existing_stats["updated"],
+                "season": existing_stats["season"],
+                "players": existing_stats["players"],
+            }
+            save_json(prev_path, snapshot)
+    elif not existing_prev or existing_prev.get("season") != new_out["season"]:
+        snapshot = {
+            "week_id": cur_week,
+            "updated": new_out["updated"],
+            "season": new_out["season"],
+            "players": new_out["players"],
+        }
+        save_json(prev_path, snapshot)
+
+def update_season_archive(new_out):
+    """Save current season under data/seasons/ and update data/seasons.json manifest."""
+    slug = season_slug(new_out["season"])
+    rel_file = f"data/seasons/{slug}.json"
+    save_json(rel_file, new_out)
+
+    manifest_path = "data/seasons.json"
+    manifest = load_json(manifest_path) or []
+    by_slug = {entry["slug"]: entry for entry in manifest}
+    by_slug[slug] = {
+        "slug": slug,
+        "season": new_out["season"],
+        "file": rel_file,
+        "updated": new_out["updated"],
+    }
+    ordered = sorted(by_slug.values(), key=lambda x: x["season"], reverse=True)
+    save_json(manifest_path, ordered)
 
 def build(get=get, pause=0.5):
     today = datetime.now().strftime("%Y-%m-%d")
@@ -47,8 +112,10 @@ def build(get=get, pause=0.5):
             "season": season["clubPortalSeasonDescription"], "players": players}
 
 if __name__ == "__main__":
+    now_utc = datetime.now(timezone.utc)
     out = build()
     os.makedirs("data", exist_ok=True)
-    with open("data/stats.json", "w") as f:
-        json.dump(out, f, indent=1)
+    update_weekly_snapshot(out, now_utc)
+    save_json("data/stats.json", out)
+    update_season_archive(out)
     print(f"{len(out['players'])} player rows for {out['season']}")
