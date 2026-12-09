@@ -246,13 +246,13 @@ tr:hover .p-act,.p-act.active{opacity:1}
       </table>
     </div>
   </div>
-  <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count. Sin Bin points: Green = 1, Yellow = 2, Red = 5.</p>
+  <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
 </main>
 
 <script>
-const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
-const TCOLS=[["rank","#"],["name","Team"],["squad","Squad"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
-const TCOLS_STD=[["rank","#"],["name","Team"],["pos","Pos"],["played","P"],["lpts","Lge Pts"],["goals","Goals"],["ga","GA"],["gag","GA/G"],["gd","GD"],["squad","Squad"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
+const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"]];
+const TCOLS=[["rank","#"],["name","Team"],["squad","Squad"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"]];
+const TCOLS_STD=[["rank","#"],["name","Team"],["pos","Pos"],["played","P"],["lpts","Lge Pts"],["goals","Goals"],["ga","GA"],["gag","GA/G"],["gd","GD"],["squad","Squad"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"]];
 const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
 const PIN_KEY="salisbury_pinned_player";
 
@@ -265,7 +265,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const ord=p=>{const n=parseInt(p.team.replace(/^Salisbury\s*/,""));return (p.section==="men"?0:100)+(isNaN(n)?50:n)};
 const label=p=>{const t=p.team.replace(/^Salisbury\s*/,""),n=parseInt(t);
   return isNaN(n)||/[a-z]/i.test(t.replace(/^\d+/,""))?t.replace(/^\d+\s*/,""):(p.section==="men"?"Men’s ":"Ladies’ ")+n+"s"};
-const cardPts=r=>(r.green||0)+(r.yellow||0)*2+(r.red||0)*5;
 const gPerApp=r=>r.apps?r.goals/r.apps:0;
 const fmtRate=v=>v.toFixed(2);
 const fetchOpt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -351,7 +350,7 @@ function aggregatePlayers(srcPlayers,filterSec=sec,filterTeam=team){
     ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>r[f]+=p[f]);
   });
   const list=Object.values(by);
-  list.forEach(r=>{r.gapp=gPerApp(r);r.pts=cardPts(r)});
+  list.forEach(r=>{r.gapp=gPerApp(r)});
   return list;
 }
 
@@ -439,7 +438,7 @@ function renderMySeason(prevInfo){
       <div class="my-stat"><span>${esc(primaryTeam)} Rank</span><b>#${teamMe?teamMe.rank:"-"}</b><small>Out of ${teamList.length} players</small></div>
       <div class="my-stat accent"><span>Goals${dGoals>0?` (+${dGoals} wk)`:""}</span><b>${me.goals}</b><small>${me.fg} open · ${me.pc} PC · ${me.ps} PS</small></div>
       <div class="my-stat"><span>Apps / Rate</span><b>${fmtRate(me.gapp)}</b><small>${me.apps} apps${dApps>0?` (+${dApps})`:""} · club avg ${fmtRate(clubAvg)}</small></div>
-      <div class="my-stat"><span>Discipline</span><b>${me.pts} pts</b><small>${me.green}G · ${me.yellow}Y · ${me.red}R</small></div>
+      <div class="my-stat"><span>Cards</span><b>${me.green+me.yellow+me.red}</b><small>${me.green}G · ${me.yellow}Y · ${me.red}R</small></div>
       ${teamTile}
     </div>
     <div class="dist-box">
@@ -505,15 +504,16 @@ function renderAwards(list){
   const topGoal=[...list].sort((a,b)=>b.goals-a.goals||b.gapp-a.gapp||a.apps-b.apps)[0];
   const clinical=[...list].filter(r=>r.apps>0).sort((a,b)=>b.gapp-a.gapp||b.goals-a.goals)[0];
   const pcSpec=[...list].sort((a,b)=>b.pc-a.pc||b.goals-a.goals)[0];
-  const iron=[...list].filter(r=>r.pts===0).sort((a,b)=>b.apps-a.apps||b.goals-a.goals)[0];
-  const sinBin=[...list].sort((a,b)=>b.pts-a.pts||b.red-a.red||b.yellow-a.yellow)[0];
+  const iron=[...list].filter(r=>(r.green+r.yellow+r.red)===0).sort((a,b)=>b.apps-a.apps||b.goals-a.goals)[0];
+  const cardScore=r=>(r.green||0)+(r.yellow||0)*2+(r.red||0)*5;
+  const mostCards=[...list].sort((a,b)=>cardScore(b)-cardScore(a)||b.red-a.red||b.yellow-a.yellow||b.green-a.green)[0];
 
   const items=[];
   if(topGoal&&topGoal.goals>0)items.push({k:"Golden Stick",id:topGoal.id,v:topGoal.name,s:`${topGoal.goals} goals (${topGoal.t[0]})`});
   if(clinical&&clinical.goals>0)items.push({k:"Clinical",id:clinical.id,v:clinical.name,s:`${fmtRate(clinical.gapp)} G/App (${clinical.goals} in ${clinical.apps})`});
   if(pcSpec&&pcSpec.pc>0)items.push({k:"PC Specialist",id:pcSpec.id,v:pcSpec.name,s:`${pcSpec.pc} penalty corner goal${pcSpec.pc>1?"s":""} (${pcSpec.t[0]})`});
   if(iron&&iron.apps>0)items.push({k:"Iron Player (0 cards)",id:iron.id,v:iron.name,s:`${iron.apps} apps without a card (${iron.t[0]})`});
-  if(sinBin&&sinBin.pts>0)items.push({k:"Sin Bin Leader",id:sinBin.id,v:sinBin.name,s:`${sinBin.pts} pts (${sinBin.green}G ${sinBin.yellow}Y ${sinBin.red}R)`});
+  if(mostCards&&cardScore(mostCards)>0)items.push({k:"Most Cards",id:mostCards.id,v:mostCards.name,s:`${mostCards.green}G · ${mostCards.yellow}Y · ${mostCards.red}R (${mostCards.t[0]})`});
 
   if(team==="all"){
     const defTeams=(data.teams||[]).filter(t=>(sec==="all"||t.section===sec)&&t.played>0).sort((a,b)=>a.gag-b.gag||a.ga-b.ga||b.played-a.played);
@@ -572,7 +572,6 @@ function renderCompare(){
     ["Green","green",-1,0],
     ["Yellow","yellow",-1,0],
     ["Red","red",-1,0],
-    ["Sin Bin Pts","pts",-1,0],
   ];
 
   box.hidden=false;
@@ -672,7 +671,7 @@ function buildTeamRows(){
       name:t.name,ord:t.ord,section:t.section,squad:t.players.size,
       apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
       fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
-      green:t.green,yellow:t.yellow,red:t.red,pts:cardPts(t),
+      green:t.green,yellow:t.yellow,red:t.red,
       division:st?st.division:"",pos:st?st.pos:999,of:st?st.of:0,
       played:st?st.played:0,won:st?st.won:0,drawn:st?st.drawn:0,lost:st?st.lost:0,
       ga:st?st.ga:0,gag:st?st.gag:0,gd:st?st.gd:0,lpts:st?st.pts:0
@@ -727,7 +726,7 @@ function render(){
           <td>${t.of?t.ga:dash}</td><td>${t.of?fmtRate(t.gag):dash}</td><td>${t.of?(t.gd>0?`+${t.gd}`:t.gd):dash}</td>
           <td>${t.squad}</td>
           <td style="text-align:left;color:var(--mute);font-size:.84rem">${esc(t.top)}</td>
-          <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td><td>${z(t.pts)}</td>
+          <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td>
         </tr>`;
       }
       return `<tr>
@@ -737,7 +736,7 @@ function render(){
         <td class="k-goals">${t.goals}<small>${share}% of ${sec==="all"?"club":"section"}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td><td>${fmtRate(t.gapp)}</td>
         <td>${z(t.fg)}</td><td>${z(t.pc)}</td><td>${z(t.ps)}</td>
         <td style="text-align:left;color:var(--mute);font-size:.84rem">${esc(t.top)}</td>
-        <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td><td>${z(t.pts)}</td>
+        <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td>
       </tr>`;
     }).join("")
       :`<tr><td colspan="${activeTCOLS.length}" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
@@ -795,10 +794,9 @@ function render(){
       <td>${fmtRate(r.gapp)}</td>
       <td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
       <td>${z(r.green)}${dC("green")}</td><td>${z(r.yellow)}${dC("yellow")}</td><td>${z(r.red)}${dC("red")}</td>
-      <td>${z(r.pts)}</td>
     </tr>`;
   }).join("")
-  :`<tr><td colspan="12" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
+  :`<tr><td colspan="11" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
 
   document.querySelectorAll("[data-subteam]").forEach(b=>b.onclick=()=>{
     const t=b.dataset.subteam;
