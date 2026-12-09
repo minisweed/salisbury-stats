@@ -87,13 +87,51 @@ def build(get=get, pause=0.5):
     sid = season["id"]
     # adult groups only; team id -> men/women (women checked first: "WOMENS" contains "MEN")
     teams = {}
+    team_tables = {}
     for g in get(f"/seasons/{sid}/clubs/{CLUB_ID}/competitiongroups"):
         if JUNIOR.search(g["name"]):
             continue
         sex = "women" if "WOMEN" in g["name"].upper() else "men"
+        group_teams = set()
         for t in get(f"/competitiongroups/{g['id']}/teams"):
             if t.get("clubId") == CLUB_ID:
                 teams[t["id"]] = sex
+                group_teams.add(t["id"])
+        if group_teams:
+            tpage = 1
+            while True:
+                try:
+                    tb = get(f"/competitiongroups/{g['id']}/tables?pageNo={tpage}&pageSize=20")
+                except Exception:
+                    break
+                for comp in tb.get("data") or []:
+                    rows_tbl = comp.get("table") or []
+                    for pos, row in enumerate(rows_tbl, 1):
+                        tid = row.get("teamId")
+                        if tid in group_teams:
+                            entry = {
+                                "id": tid,
+                                "team": row.get("teamName") or "",
+                                "section": sex,
+                                "division": comp.get("name") or "",
+                                "pos": pos,
+                                "of": len(rows_tbl),
+                                "played": row.get("gamesPlayed", 0),
+                                "won": row.get("gamesWon", 0),
+                                "drawn": row.get("gamesDrawn", 0),
+                                "lost": row.get("gamesLost", 0),
+                                "gf": row.get("goalsFor", 0),
+                                "ga": row.get("goalsAgainst", 0),
+                                "gd": row.get("goalsDifference", 0),
+                                "pts": row.get("totalPoints", 0),
+                            }
+                            prev_entry = team_tables.get(tid)
+                            if not prev_entry or entry["played"] > prev_entry["played"]:
+                                team_tables[tid] = entry
+                if not tb.get("hasMoreData"):
+                    break
+                tpage += 1
+                time.sleep(pause)
     players, page = [], 1
     while True:
         d = get(f"/seasons/{sid}/clubs/{CLUB_ID}/playerstatistics?pageNo={page}&pageSize=20&orderBy=playername&orderDir=asc")
@@ -109,7 +147,9 @@ def build(get=get, pause=0.5):
         page += 1
         time.sleep(pause)
     return {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "season": season["clubPortalSeasonDescription"], "players": players}
+            "season": season["clubPortalSeasonDescription"],
+            "teams": sorted(team_tables.values(), key=lambda x: (x["section"], x["team"])),
+            "players": players}
 
 if __name__ == "__main__":
     now_utc = datetime.now(timezone.utc)
