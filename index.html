@@ -648,6 +648,12 @@ function renderKPIs(rows,isTeams){
 function buildTeamRows(){
   const byTeam={};
   const stMap=teamStandingsMap();
+  (data.teams||[]).filter(t=>sec==="all"||t.section===sec).forEach(st=>{
+    byTeam[st.label]={
+      name:st.label,ord:st.ord,section:st.section,players:new Set(),
+      apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0,scorers:{}
+    };
+  });
   data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>{
     const t=byTeam[p.label]||(byTeam[p.label]={
       name:p.label,ord:p.ord,section:p.section,players:new Set(),
