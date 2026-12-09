@@ -5,131 +5,825 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#120b0c">
 <title>Salisbury Hockey Club – Player stats</title>
+<meta name="description" content="Salisbury Hockey Club adult league player stats, leaderboards, team comparisons, and weekly movers from England Hockey.">
+<meta property="og:title" content="Salisbury Hockey Club – Player Stats">
+<meta property="og:description" content="See how you stack up against the rest of Salisbury HC: goals, appearances, penalty corners, cards, and team leaderboards.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 6h48v28c0 15-24 24-24 24S8 49 8 34z' fill='%237c2629' stroke='%23f2878b' stroke-width='4'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Impact,sans-serif' font-size='22' fill='%23f6efef' letter-spacing='1'%3ESHC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#120b0c;--panel:#1a1112;--line:#2f1d1f;--ink:#f6efef;--mute:#a89395;--dim:#5e4a4c;--maroon:#7c2629;--hi:#f2878b;--gr:#2ecc71;--ye:#f5c518;--rd:#ef4444;
+:root{color-scheme:dark;--bg:#120b0c;--panel:#1a1112;--panel2:#221618;--line:#2f1d1f;--ink:#f6efef;--mute:#a89395;--dim:#5e4a4c;--maroon:#7c2629;--hi:#f2878b;--gr:#2ecc71;--ye:#f5c518;--rd:#ef4444;--cy:#60a5fa;
 --disp:"Bebas Neue",Impact,"Arial Narrow Bold",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Barlow,system-ui,sans-serif}
-.in{max-width:1120px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line);padding:26px 0 20px}
-header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px}
+.in{max-width:1160px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);padding:24px 0 18px}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eye-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .eye{font-size:.78rem;letter-spacing:.3em;font-weight:700;color:var(--hi);text-transform:uppercase}
-h1{font:400 clamp(2.6rem,8vw,4.4rem)/.95 var(--disp);margin:2px 0 0;letter-spacing:.01em}
-#meta{color:var(--mute);font-size:.85rem}
-main{padding:24px 16px 56px}
-.tabs,.pills{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:400 1.2rem/1 var(--disp);letter-spacing:.04em;padding:13px 22px;background:var(--panel);color:var(--mute);border:1px solid var(--line);cursor:pointer;text-transform:uppercase}
-.tabs button[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
-.pills{margin:12px 0 22px}
-.pills button{font:inherit;font-size:.85rem;padding:6px 13px;background:none;color:var(--mute);border:1px solid var(--line);cursor:pointer}
-.pills button[aria-pressed=true]{background:#3a1a1c;border-color:var(--maroon);color:#fff}
+#seasonSel{background:var(--panel);color:var(--ink);border:1px solid var(--line);font:600 .76rem Barlow,sans-serif;padding:3px 8px;cursor:pointer}
+h1{font:400 clamp(2.5rem,7.5vw,4.3rem)/.95 var(--disp);margin:2px 0 0;letter-spacing:.01em}
+#meta{color:var(--mute);font-size:.85rem;text-align:right}
+main{padding:22px 16px 56px}
+
+.brand{display:flex;align-items:center;gap:14px}
+.crest{width:42px;height:46px;flex-shrink:0}
+.top-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.tabs,.pills,.seg,.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs button,.seg button{font:400 1.15rem/1 var(--disp);letter-spacing:.04em;padding:12px 20px;background:var(--panel);color:var(--mute);border:1px solid var(--line);cursor:pointer;text-transform:uppercase}
+.tabs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.pills{margin:0 0 18px}
+.pills button,.chip{font:inherit;font-size:.84rem;padding:6px 12px;background:none;color:var(--mute);border:1px solid var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pills button[aria-pressed=true],.chip[aria-pressed=true]{background:#3a1a1c;border-color:var(--maroon);color:#fff}
 button:hover{border-color:var(--maroon)}
-button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
-.stats div{background:var(--panel);padding:14px 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+.search-wrap{position:relative;flex:1 1 200px;max-width:290px}
+.search-wrap input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.88rem;padding:7px 28px 7px 10px}
+.search-wrap input::placeholder{color:var(--dim)}
+.search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);cursor:pointer;font-size:1.1rem;line-height:1;padding:2px 6px}
+.search-clear:hover{color:#fff}
+
+/* My Season pinned card */
+.my-card{background:linear-gradient(135deg,#251215 0%,var(--panel) 65%);border:1px solid var(--maroon);padding:16px 18px;margin-bottom:18px}
+.my-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.my-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.my-badge{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;background:var(--maroon);color:#fff;padding:2px 7px;font-weight:700}
+.my-name{font:400 1.85rem/1 var(--disp);letter-spacing:.03em}
+.my-teams{color:var(--mute);font-size:.84rem}
+.my-actions{display:flex;gap:8px}
+.btn-sm{font:600 .78rem Barlow,sans-serif;padding:5px 10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.btn-sm:hover{border-color:var(--hi)}
+.my-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.my-stat{background:rgba(18,11,12,.55);border:1px solid var(--line);padding:10px 12px}
+.my-stat span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.my-stat b{display:block;font:400 1.8rem/1.05 var(--disp);margin-top:2px;color:var(--ink)}
+.my-stat.accent b{color:var(--hi)}
+.my-stat small{display:block;color:var(--mute);font-size:.74rem;margin-top:2px}
+.dist-box{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.dist-head{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
+.dist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.dist-col{text-align:center}
+.dist-track{height:38px;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,11,12,.45);border:1px solid var(--line);padding:3px 4px 0}
+.dist-bar{width:100%;background:var(--dim);min-height:3px}
+.dist-col.is-me .dist-track{border-color:var(--hi);background:rgba(124,38,41,.22)}
+.dist-col.is-me .dist-bar{background:var(--hi)}
+.dist-cnt{font-size:.74rem;color:var(--mute);margin-top:3px;font-variant-numeric:tabular-nums}
+.dist-col.is-me .dist-cnt{color:var(--hi);font-weight:700}
+.dist-lbl{font-size:.7rem;color:var(--dim)}
+.dist-col.is-me .dist-lbl{color:var(--ink);font-weight:600}
+
+/* Weekly movers & awards */
+.strip-title{font:400 1.15rem/1 var(--disp);letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.award{background:var(--panel);border:1px solid var(--line);padding:12px 14px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .15s}
+.award:hover{border-color:var(--maroon);background:var(--panel2)}
+.award-k{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hi);font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.award-v{font:400 1.55rem/1.1 var(--disp);margin:4px 0 2px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.award-s{font-size:.8rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movers-box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gr);padding:12px 16px;margin-bottom:18px}
+.movers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.mover-item{font-size:.85rem}
+.mover-item strong{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+
+/* Compare drawer */
+.compare-box{background:var(--panel);border:1px solid var(--maroon);padding:16px;margin-bottom:18px}
+.compare-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.compare-pickers{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px}
+.compare-pickers select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:600 .9rem Barlow,sans-serif;padding:8px 10px}
+.cmp-row{display:grid;grid-template-columns:1fr 100px 1fr;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cmp-lbl{text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.cmp-side{display:flex;align-items:center;gap:8px}
+.cmp-side.left{justify-content:flex-end}
+.cmp-side.right{justify-content:flex-start}
+.cmp-bar-wrap{flex:1;max-width:160px;height:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:flex}
+.cmp-side.left .cmp-bar-wrap{justify-content:flex-end}
+.cmp-bar{height:100%;background:var(--mute)}
+.cmp-val{min-width:34px;font-weight:600;font-size:.9rem}
+.cmp-win .cmp-val{color:var(--hi)}
+.cmp-win .cmp-bar{background:var(--hi)}
+@media (max-width:620px){.compare-pickers{grid-template-columns:1fr}.cmp-bar-wrap{display:none}}
+
+/* KPI stats strip + goal split bar */
+.stats-wrap{border:1px solid var(--line);margin-bottom:18px;background:var(--panel)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line)}
+.stats div{background:var(--panel);padding:13px 16px}
 .stats span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.stats b{display:block;font:400 2.6rem/1.1 var(--disp);letter-spacing:.02em}
-.stats .goals b{color:var(--hi);font-size:3.2rem}
+.stats b{display:block;font:400 2.4rem/1.1 var(--disp);letter-spacing:.02em}
+.stats small{display:block;font-size:.75rem;color:var(--mute);margin-top:2px}
+.stats .goals b{color:var(--hi);font-size:2.9rem}
+.split-bar-box{padding:10px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:.78rem;color:var(--mute)}
+.split-track{flex:1 1 200px;height:8px;background:var(--bg);display:flex;overflow:hidden;border:1px solid var(--line)}
+.split-fg{background:var(--hi)}
+.split-pc{background:var(--ye)}
+.split-ps{background:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+
 .sq::before{content:"";display:inline-block;width:8px;height:12px;border-radius:2px;margin-right:7px;background:var(--c)}
 .panel{background:var(--panel);border:1px solid var(--line)}
-h2{font:400 1.7rem/1 var(--disp);letter-spacing:.04em;margin:0;padding:18px 16px;border-bottom:1px solid var(--line);text-transform:uppercase}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
-th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel-title-wrap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{font:400 1.7rem/1 var(--disp);letter-spacing:.04em;margin:0;text-transform:uppercase}
+.count-note{font-size:.82rem;color:var(--mute)}
+.wrap{overflow:auto;max-height:75vh}
+@media (min-width:1060px){.wrap.players-wrap{overflow:visible;max-height:none}}
+table{border-collapse:collapse;width:100%;min-width:840px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;background:var(--panel);position:sticky;top:0;z-index:3}
 th button{all:unset;cursor:pointer}
 th button:focus-visible{outline:2px solid var(--hi)}
 th[aria-sort=descending] button::after{content:" ▾"}
 th[aria-sort=ascending] button::after{content:" ▴"}
 th.k-goals{color:var(--hi)}
-th:first-child,td:first-child{text-align:center;color:var(--mute);width:48px}
-th:nth-child(2),td:nth-child(2){text-align:left}
-tbody tr:hover{background:#21151a}
+
+/* Sticky rank & player columns on mobile horizontal scroll */
+.players-table th:first-child,.players-table td:first-child{text-align:center;color:var(--mute);width:54px;position:sticky;left:0;z-index:2;background:var(--panel)}
+.players-table th:nth-child(2),.players-table td:nth-child(2){text-align:left;position:sticky;left:54px;z-index:2;background:var(--panel);box-shadow:6px 0 10px -6px rgba(0,0,0,.75)}
+.players-table thead th:first-child,.players-table thead th:nth-child(2){z-index:4}
+.players-table th:nth-child(3),.players-table td:nth-child(3){padding-left:16px}
+.teams-table th:first-child,.teams-table td:first-child{text-align:center;color:var(--mute);width:48px}
+.teams-table th:nth-child(2),.teams-table td:nth-child(2){text-align:left}
+
+tbody tr:hover td{background:#21151a !important}
+tbody tr.is-pinned td{background:#2a1619}
+tbody tr.is-hl td{outline:1px solid var(--hi);outline-offset:-1px}
 tbody tr:last-child td{border-bottom:0}
-td small{display:block;color:var(--mute);font-size:.75rem;font-weight:400}
+td small{display:block;color:var(--mute);font-size:.74rem;font-weight:400}
 td.z{color:var(--dim)}
 td.k-goals{color:var(--hi);font-weight:700;font-size:1.05rem}
 .jr{font-style:italic;color:#d9c9ca}
+
+.p-cell{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.p-main{min-width:0}
+.p-act{display:inline-flex;gap:4px;opacity:.75;flex-shrink:0}
+tr:hover .p-act,.p-act.active{opacity:1}
+.ico-btn{background:none;border:1px solid transparent;color:var(--mute);cursor:pointer;font-size:.82rem;padding:2px 5px;line-height:1}
+.ico-btn:hover{border-color:var(--line);color:#fff}
+.ico-btn.on{color:var(--ye);border-color:var(--maroon);background:rgba(124,38,41,.25)}
+.ico-btn.cmp-on{color:var(--hi);border-color:var(--hi);background:rgba(242,135,139,.15)}
+
+.mv{display:inline-block;font-size:.66rem;font-weight:700;margin-left:3px;vertical-align:middle}
+.mv.up{color:var(--gr)}
+.mv.dn{color:var(--mute)}
+.mv.nw{color:var(--cy)}
+.delta{display:inline-block;font-size:.68rem;font-weight:700;color:var(--gr);margin-left:4px;vertical-align:super}
+.delta.card{color:var(--ye)}
+.team-link{cursor:pointer;color:var(--ink);font-weight:600;background:none;border:0;padding:0;font:inherit;text-align:left}
+.team-link:hover{color:var(--hi);text-decoration:underline}
+.sub-team-link{cursor:pointer;color:var(--mute);background:none;border:0;padding:0;font:inherit;font-size:.74rem}
+.sub-team-link:hover{color:var(--hi);text-decoration:underline}
+.t-goal-bar{width:64px;height:4px;background:var(--bg);border:1px solid var(--line);margin:3px 0 0 auto;overflow:hidden}
+.t-goal-fill{height:100%;background:var(--hi)}
+
 .note{color:var(--mute);font-size:.8rem;margin-top:14px}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <div><div class="eye" id="season">Season</div><h1>Salisbury Hockey Club</h1></div>
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 64 70" aria-hidden="true">
+      <path d="M4 4h56v30c0 18-28 32-28 32S4 52 4 34z" fill="#7c2629" stroke="#f2878b" stroke-width="3"/>
+      <text x="32" y="40" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="25" fill="#f6efef" letter-spacing="1.5">SHC</text>
+    </svg>
+    <div>
+      <div class="eye-row">
+        <div class="eye" id="season">Season</div>
+        <select id="seasonSel" aria-label="Select season" hidden></select>
+      </div>
+      <h1>Salisbury Hockey Club</h1>
+    </div>
+  </div>
   <div id="meta">Loading…</div>
 </div></header>
+
 <main class="in">
-  <div class="tabs" role="group" aria-label="Section">
-    <button data-s="all" aria-pressed="true">All teams</button>
-    <button data-s="men" aria-pressed="false">Men’s</button>
-    <button data-s="women" aria-pressed="false">Ladies’</button>
+  <div class="top-nav">
+    <div class="tabs" id="secTabs" role="group" aria-label="Section">
+      <button data-s="all" aria-pressed="true">All teams</button>
+      <button data-s="men" aria-pressed="false">Men’s</button>
+      <button data-s="women" aria-pressed="false">Ladies’</button>
+    </div>
+    <div class="tools">
+      <div class="seg" id="viewTabs" role="group" aria-label="View">
+        <button data-v="players" aria-pressed="true">Players</button>
+        <button data-v="teams" aria-pressed="false">Teams</button>
+      </div>
+      <button class="chip" id="cmpToggle" aria-pressed="false">Compare</button>
+      <button class="chip" id="shareBtn" title="Copy link to current view">Share view</button>
+    </div>
   </div>
+
   <div class="pills" id="pills" role="group" aria-label="Team"></div>
-  <div class="stats" id="stats"></div>
-  <div class="panel"><h2 id="title">All teams</h2><div class="wrap"><table>
-    <thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div></div>
-  <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
+
+  <section id="mySeason" class="my-card" hidden></section>
+  <section id="compareBox" class="compare-box" hidden></section>
+  <section id="moversBox" class="movers-box" hidden></section>
+  <section id="awardsBox" hidden></section>
+
+  <div class="stats-wrap">
+    <div class="stats" id="stats"></div>
+    <div class="split-bar-box" id="splitBar" hidden></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title-wrap">
+        <h2 id="title">All teams</h2>
+        <div class="count-note" id="countNote"></div>
+      </div>
+      <div class="search-wrap" id="searchWrap">
+        <input id="q" type="search" placeholder="Search player…" aria-label="Search player" autocomplete="off">
+        <button class="search-clear" id="qClear" aria-label="Clear search" hidden>×</button>
+      </div>
+    </div>
+    <div class="wrap players-wrap" id="tableWrap">
+      <table id="mainTable" class="players-table">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count. Sin Bin points: Green = 1, Yellow = 2, Red = 5.</p>
 </main>
+
 <script>
-const COLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"]];
+const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
+const TCOLS=[["rank","#"],["name","Team"],["squad","Squad"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"],["pts","Sin Bin"]];
 const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
-let data=null,sec="all",team="all",sortKey="goals",dir=-1;
+const PIN_KEY="salisbury_pinned_player";
+
+let data=null,prev=null,seasonsList=[],curSeasonFile="data/stats.json";
+let sec="all",team="all",view="players",sortKey="goals",dir=-1,query="";
+let pinnedId=localStorage.getItem(PIN_KEY)||"";
+let cmpOpen=false,cmpA="",cmpB="",hlId="";
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ord=p=>{const n=parseInt(p.team.replace(/^Salisbury\s*/,""));return (p.section==="men"?0:100)+(isNaN(n)?50:n)};
 const label=p=>{const t=p.team.replace(/^Salisbury\s*/,""),n=parseInt(t);
   return isNaN(n)||/[a-z]/i.test(t.replace(/^\d+/,""))?t.replace(/^\d+\s*/,""):(p.section==="men"?"Men’s ":"Ladies’ ")+n+"s"};
+const cardPts=r=>(r.green||0)+(r.yellow||0)*2+(r.red||0)*5;
+const gPerApp=r=>r.apps?r.goals/r.apps:0;
+const fmtRate=v=>v.toFixed(2);
+const fetchOpt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 
-fetch("data/stats.json").then(r=>r.json()).then(d=>{
-  data=d;d.players.forEach(p=>{p.label=label(p);p.ord=ord(p);if(p.name==="Name Withheld"){p.name="Junior player";p.junior=true}});
-  document.getElementById("season").textContent="Season "+d.season.replace("/","-20");
-  document.getElementById("meta").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · from England Hockey";
-  pills();render();
-}).catch(()=>document.getElementById("meta").textContent="Stats couldn’t be loaded. Try again later.");
+function normalizePlayers(d){
+  d.players.forEach(p=>{
+    p.label=label(p);
+    p.ord=ord(p);
+    if(p.name==="Name Withheld"){p.name="Junior player";p.junior=true}
+    else p.junior=false;
+  });
+  return d;
+}
 
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  sec=b.dataset.s;team="all";
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  pills();render();
-});
+function readUrlState(){
+  const u=new URLSearchParams(location.search);
+  if(["all","men","women"].includes(u.get("sec")))sec=u.get("sec");
+  if(u.get("team"))team=u.get("team");
+  if(["players","teams"].includes(u.get("view")))view=u.get("view");
+  if(u.get("sort"))sortKey=u.get("sort");
+  if(u.get("dir")==="1")dir=1; else if(u.get("dir")==="-1")dir=-1;
+  else if(sortKey==="name"||sortKey==="top")dir=1;
+  if(u.get("q"))query=u.get("q");
+  if(u.get("c1"))cmpA=u.get("c1");
+  if(u.get("c2"))cmpB=u.get("c2");
+  if(cmpA||cmpB)cmpOpen=true;
+}
+
+function writeUrlState(){
+  const u=new URLSearchParams();
+  if(sec!=="all")u.set("sec",sec);
+  if(team!=="all")u.set("team",team);
+  if(view!=="players")u.set("view",view);
+  if(sortKey!=="goals")u.set("sort",sortKey);
+  if(dir!==(sortKey==="name"||sortKey==="top"?1:-1))u.set("dir",String(dir));
+  if(query)u.set("q",query);
+  if(cmpOpen&&cmpA)u.set("c1",cmpA);
+  if(cmpOpen&&cmpB)u.set("c2",cmpB);
+  const qs=u.toString();
+  history.replaceState(null,"",qs?`?${qs}`:location.pathname);
+}
+
+function syncControls(){
+  document.querySelectorAll("#secTabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sec));
+  document.querySelectorAll("#viewTabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===view));
+  document.getElementById("cmpToggle").setAttribute("aria-pressed",cmpOpen);
+  document.getElementById("q").value=query;
+  document.getElementById("qClear").hidden=!query;
+  const isPlayers=view==="players";
+  document.getElementById("pills").hidden=!isPlayers;
+  document.getElementById("searchWrap").hidden=!isPlayers;
+  document.getElementById("tableWrap").className=isPlayers?"wrap players-wrap":"wrap";
+  document.getElementById("mainTable").className=isPlayers?"players-table":"teams-table";
+}
+
+async function copyText(btn,text,orig){
+  try{
+    await navigator.clipboard.writeText(text);
+    btn.textContent="Copied!";
+    setTimeout(()=>btn.textContent=orig,1800);
+  }catch{
+    prompt("Copy to share:",text);
+  }
+}
+
+function aggregatePlayers(srcPlayers,filterSec=sec,filterTeam=team){
+  const by={};
+  srcPlayers.filter(p=>(filterSec==="all"||p.section===filterSec)&&(filterTeam==="all"||p.label===filterTeam)).forEach(p=>{
+    const r=by[p.id]||(by[p.id]={id:p.id,name:p.name,junior:p.junior,t:[],ord:p.ord,section:p.section,apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
+    if(!r.t.includes(p.label))r.t.push(p.label);
+    r.ord=Math.min(r.ord,p.ord);
+    ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>r[f]+=p[f]);
+  });
+  const list=Object.values(by);
+  list.forEach(r=>{r.gapp=gPerApp(r);r.pts=cardPts(r)});
+  return list;
+}
+
+function sortRows(list,k,d){
+  const str=k==="name"||k==="top";
+  list.sort((a,b)=>{
+    const cmp=str?String(a[k]).localeCompare(String(b[k]))*d:(a[k]-b[k])*d;
+    return cmp||b.goals-a.goals||b.apps-a.apps||a.name.localeCompare(b.name);
+  });
+  list.forEach((r,i)=>r.rank=!str&&i&&r[k]===list[i-1][k]?list[i-1].rank:i+1);
+  return list;
+}
+
+function buildPrevLookup(){
+  if(!prev||prev.season!==data.season)return null;
+  const allPrev=aggregatePlayers(prev.players,"all","all");
+  const byId={};
+  allPrev.forEach(r=>byId[r.id]=r);
+  const rankMap={};
+  if(view==="players"){
+    const filteredPrev=sortRows(aggregatePlayers(prev.players,sec,team),sortKey,dir);
+    filteredPrev.forEach(r=>rankMap[r.id]=r.rank);
+  }
+  return {byId,rankMap};
+}
+
 function pills(){
-  const seen={};data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>seen[p.label]=p.ord);
+  const seen={};
+  data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>seen[p.label]=p.ord);
   const L=Object.keys(seen).sort((a,b)=>seen[a]-seen[b]);
+  if(team!=="all"&&!L.includes(team))team="all";
   const el=document.getElementById("pills");
   el.innerHTML=L.map(l=>`<button aria-pressed="${l===team}">${esc(l)}</button>`).join("");
   el.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{team=team===L[i]?"all":L[i];pills();render()});
 }
-function rows(){
-  const by={};
-  data.players.filter(p=>(sec==="all"||p.section===sec)&&(team==="all"||p.label===team)).forEach(p=>{
-    const r=by[p.id]||(by[p.id]={name:p.name,junior:p.junior,t:[],apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
-    r.t.push(p.label);["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>r[f]+=p[f]);
+
+function renderMySeason(prevInfo){
+  const box=document.getElementById("mySeason");
+  if(!pinnedId){box.hidden=true;return}
+  const clubList=sortRows(aggregatePlayers(data.players,"all","all"),"goals",-1);
+  const me=clubList.find(r=>r.id===pinnedId);
+  if(!me){box.hidden=true;return}
+  const clubTotal=clubList.length;
+  const pct=Math.max(1,Math.round((me.rank/clubTotal)*100));
+  const secList=sortRows(aggregatePlayers(data.players,me.section,"all"),"goals",-1);
+  const secMe=secList.find(r=>r.id===me.id);
+  const primaryTeam=me.t[0];
+  const teamList=sortRows(aggregatePlayers(data.players,"all",primaryTeam),"goals",-1);
+  const teamMe=teamList.find(r=>r.id===me.id);
+  const clubApps=clubList.reduce((n,r)=>n+r.apps,0);
+  const clubGoals=clubList.reduce((n,r)=>n+r.goals,0);
+  const clubAvg=clubApps?clubGoals/clubApps:0;
+  const pr=prevInfo&&prevInfo.byId[me.id];
+  const dGoals=pr?me.goals-pr.goals:0;
+  const dApps=pr?me.apps-pr.apps:0;
+
+  const buckets=[
+    ["0",r=>r.goals===0],
+    ["1–2",r=>r.goals>=1&&r.goals<=2],
+    ["3–5",r=>r.goals>=3&&r.goals<=5],
+    ["6–9",r=>r.goals>=6&&r.goals<=9],
+    ["10+",r=>r.goals>=10]
+  ].map(([lbl,fn])=>({lbl,cnt:clubList.filter(fn).length,isMe:fn(me)}));
+  const maxB=Math.max(1,...buckets.map(b=>b.cnt));
+
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="my-head">
+      <div class="my-title">
+        <span class="my-badge">My Season</span>
+        <span class="my-name">${esc(me.name)}</span>
+        <span class="my-teams">${esc(me.t.join(", "))}</span>
+      </div>
+      <div class="my-actions">
+        <button class="btn-sm" id="myCopyBtn">Copy summary</button>
+        <button class="btn-sm" id="myCmpBtn">Compare vs…</button>
+        <button class="btn-sm" id="myUnpinBtn">Unpin</button>
+      </div>
+    </div>
+    <div class="my-grid">
+      <div class="my-stat accent"><span>Club Goal Rank</span><b>#${me.rank} <small style="display:inline;font-size:.8rem">of ${clubTotal}</small></b><small>Top ${pct}% in club</small></div>
+      <div class="my-stat"><span>Section Rank</span><b>#${secMe?secMe.rank:"-"}</b><small>${me.section==="men"?"Men’s":"Ladies’"} (${secList.length})</small></div>
+      <div class="my-stat"><span>${esc(primaryTeam)} Rank</span><b>#${teamMe?teamMe.rank:"-"}</b><small>Out of ${teamList.length} players</small></div>
+      <div class="my-stat accent"><span>Goals${dGoals>0?` (+${dGoals} wk)`:""}</span><b>${me.goals}</b><small>${me.fg} open · ${me.pc} PC · ${me.ps} PS</small></div>
+      <div class="my-stat"><span>Apps / Rate</span><b>${fmtRate(me.gapp)}</b><small>${me.apps} apps${dApps>0?` (+${dApps})`:""} · club avg ${fmtRate(clubAvg)}</small></div>
+      <div class="my-stat"><span>Discipline</span><b>${me.pts} pts</b><small>${me.green}G · ${me.yellow}Y · ${me.red}R</small></div>
+    </div>
+    <div class="dist-box">
+      <div class="dist-head"><span>Where you sit — Club goal distribution</span><span>${me.goals} goal${me.goals===1?"":"s"} (${buckets.find(b=>b.isMe).lbl} bucket)</span></div>
+      <div class="dist-grid">${buckets.map(b=>`
+        <div class="dist-col${b.isMe?" is-me":""}">
+          <div class="dist-track" title="${b.cnt} players with ${b.lbl} goals"><div class="dist-bar" style="height:${Math.round((b.cnt/maxB)*100)}%"></div></div>
+          <div class="dist-cnt">${b.cnt}</div>
+          <div class="dist-lbl">${b.lbl}${b.isMe?" · You":""}</div>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  document.getElementById("myCopyBtn").onclick=e=>{
+    const msg=`${me.name} (${me.t.join(", ")}) — ${me.goals} goal${me.goals===1?"":"s"} in ${me.apps} apps (${fmtRate(me.gapp)} G/App) · #${me.rank} in Salisbury HC (Top ${pct}%) · ${location.origin}${location.pathname}`;
+    copyText(e.currentTarget,msg,"Copy summary");
+  };
+  document.getElementById("myUnpinBtn").onclick=()=>{pinnedId="";localStorage.removeItem(PIN_KEY);render()};
+  document.getElementById("myCmpBtn").onclick=()=>{cmpA=me.id;cmpOpen=true;syncControls();render()};
+}
+
+function renderMovers(prevInfo){
+  const box=document.getElementById("moversBox");
+  if(!prevInfo){box.hidden=true;return}
+  const cur=aggregatePlayers(data.players,sec,team);
+  const scorers=[],cards=[],milestones=[];
+  cur.forEach(r=>{
+    const p=prevInfo.byId[r.id];
+    const dg=r.goals-(p?p.goals:0);
+    const da=r.apps-(p?p.apps:0);
+    const dGreen=r.green-(p?p.green:0),dYellow=r.yellow-(p?p.yellow:0),dRed=r.red-(p?p.red:0);
+    if(dg>0)scorers.push({name:r.name,team:r.t[0],dg});
+    if(dGreen>0||dYellow>0||dRed>0)cards.push({name:r.name,g:dGreen,y:dYellow,r:dRed});
+    if(p){
+      [5,10,15,20,25].forEach(m=>{
+        if(p.apps<m&&r.apps>=m)milestones.push(`${r.name} (${m} apps)`);
+        if(p.goals<m&&r.goals>=m)milestones.push(`${r.name} (${m} goals)`);
+      });
+    }
   });
-  return Object.values(by);
+  if(!scorers.length&&!cards.length&&!milestones.length){box.hidden=true;return}
+  scorers.sort((a,b)=>b.dg-a.dg||a.name.localeCompare(b.name));
+  const topScorerStr=scorers.length?scorers.slice(0,3).map(s=>`${esc(s.name)} (+${s.dg})`).join(", "):"None logged yet";
+  const cardStr=cards.length?cards.slice(0,4).map(c=>{
+    const bits=[];if(c.g>0)bits.push(`${c.g}G`);if(c.y>0)bits.push(`${c.y}Y`);if(c.r>0)bits.push(`${c.r}R`);
+    return `${esc(c.name)} (${bits.join("/")})`;
+  }).join(", "):"Clean sheet!";
+  const mileStr=milestones.length?milestones.slice(0,4).map(esc).join(", "):"—";
+  const since=new Date(prev.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="strip-title"><span>Weekend & Weekly Movers</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">vs ${since}</span></div>
+    <div class="movers-grid">
+      <div class="mover-item"><strong>Top Scorers This Week</strong>${topScorerStr}</div>
+      <div class="mover-item"><strong>New Cards</strong>${cardStr}</div>
+      <div class="mover-item"><strong>Milestones Hit</strong>${mileStr}</div>
+    </div>`;
 }
+
+function renderAwards(list){
+  const box=document.getElementById("awardsBox");
+  const named=list.filter(r=>!r.junior);
+  if(!named.length||view!=="players"){box.hidden=true;return}
+  const topGoal=[...named].sort((a,b)=>b.goals-a.goals||b.gapp-a.gapp||a.apps-b.apps)[0];
+  const clinical=[...named].filter(r=>r.apps>0).sort((a,b)=>b.gapp-a.gapp||b.goals-a.goals)[0];
+  const pcSpec=[...named].sort((a,b)=>b.pc-a.pc||b.goals-a.goals)[0];
+  const iron=[...named].filter(r=>r.pts===0).sort((a,b)=>b.apps-a.apps||b.goals-a.goals)[0];
+  const sinBin=[...named].sort((a,b)=>b.pts-a.pts||b.red-a.red||b.yellow-a.yellow)[0];
+
+  const items=[];
+  if(topGoal&&topGoal.goals>0)items.push({k:"Golden Stick",id:topGoal.id,v:topGoal.name,s:`${topGoal.goals} goals (${topGoal.t[0]})`});
+  if(clinical&&clinical.goals>0)items.push({k:"Clinical",id:clinical.id,v:clinical.name,s:`${fmtRate(clinical.gapp)} G/App (${clinical.goals} in ${clinical.apps})`});
+  if(pcSpec&&pcSpec.pc>0)items.push({k:"PC Specialist",id:pcSpec.id,v:pcSpec.name,s:`${pcSpec.pc} penalty corner goal${pcSpec.pc>1?"s":""}`});
+  if(iron&&iron.apps>0)items.push({k:"Iron Player (0 cards)",id:iron.id,v:iron.name,s:`${iron.apps} apps without a card`});
+  if(sinBin&&sinBin.pts>0)items.push({k:"Sin Bin Leader",id:sinBin.id,v:sinBin.name,s:`${sinBin.pts} pts (${sinBin.green}G ${sinBin.yellow}Y ${sinBin.red}R)`});
+
+  if(!items.length){box.hidden=true;return}
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="strip-title"><span>Club Leaders</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a card to locate player</span></div>
+    <div class="cards-row">${items.map(it=>`
+      <button class="award" data-id="${esc(it.id)}">
+        <div class="award-k"><span>${esc(it.k)}</span><span>↗</span></div>
+        <div class="award-v">${esc(it.v)}</div>
+        <div class="award-s">${esc(it.s)}</div>
+      </button>`).join("")}
+    </div>`;
+  box.querySelectorAll(".award").forEach(b=>b.onclick=()=>{
+    hlId=b.dataset.id;
+    render();
+    const row=document.querySelector(`tr[data-id="${CSS.escape(hlId)}"]`);
+    if(row)row.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+
+function renderCompare(){
+  const box=document.getElementById("compareBox");
+  if(!cmpOpen){box.hidden=true;return}
+  const allNamed=aggregatePlayers(data.players,"all","all")
+    .filter(r=>!r.junior)
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  if(allNamed.length<2){box.hidden=true;return}
+  const byGoals=[...allNamed].sort((a,b)=>b.goals-a.goals||b.gapp-a.gapp||a.apps-b.apps);
+  if(!cmpA||!allNamed.some(r=>r.id===cmpA)){
+    cmpA=(pinnedId&&allNamed.some(r=>r.id===pinnedId))?pinnedId:byGoals[0].id;
+  }
+  if(!cmpB||!allNamed.some(r=>r.id===cmpB)){
+    const second=byGoals.find(r=>r.id!==cmpA)||byGoals[0];
+    cmpB=second.id;
+  }
+  const a=allNamed.find(r=>r.id===cmpA);
+  const b=allNamed.find(r=>r.id===cmpB);
+  const opts=sel=>allNamed.map(r=>`<option value="${esc(r.id)}"${r.id===sel?" selected":""}>${esc(r.name)} (${esc(r.t[0])})</option>`).join("");
+
+  const metrics=[
+    ["Goals","goals",1,0],
+    ["Apps","apps",1,0],
+    ["G / App","gapp",1,2],
+    ["Open Play","fg",1,0],
+    ["Corners","pc",1,0],
+    ["Strokes","ps",1,0],
+    ["Green","green",-1,0],
+    ["Yellow","yellow",-1,0],
+    ["Red","red",-1,0],
+    ["Sin Bin Pts","pts",-1,0],
+  ];
+
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="compare-head">
+      <h2 style="font-size:1.35rem">Head-to-Head Comparison</h2>
+      <div class="tools">
+        <button class="btn-sm" id="cmpCopyBtn">Copy summary</button>
+        <button class="btn-sm" id="cmpSwap">⇄ Swap</button>
+        <button class="btn-sm" id="cmpClose">Close</button>
+      </div>
+    </div>
+    <div class="compare-pickers">
+      <select id="cmpSelA" aria-label="First player">${opts(cmpA)}</select>
+      <span style="text-align:center;font:400 1.3rem/1 var(--disp);color:var(--hi)">VS</span>
+      <select id="cmpSelB" aria-label="Second player">${opts(cmpB)}</select>
+    </div>
+    <div>${metrics.map(([lbl,k,goodDir,dec])=>{
+      const va=a[k],vb=b[k],max=Math.max(va,vb,0.001);
+      const wa=goodDir>0?va>vb:va<vb,wb=goodDir>0?vb>va:vb<va;
+      const fa=dec?va.toFixed(dec):va,fb=dec?vb.toFixed(dec):vb;
+      return `<div class="cmp-row">
+        <div class="cmp-side left ${wa?"cmp-win":""}"><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:${(va/max)*100}%"></div></div><span class="cmp-val">${fa}</span></div>
+        <div class="cmp-lbl">${lbl}</div>
+        <div class="cmp-side right ${wb?"cmp-win":""}"><span class="cmp-val">${fb}</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:${(vb/max)*100}%"></div></div></div>
+      </div>`;
+    }).join("")}</div>`;
+
+  document.getElementById("cmpSelA").onchange=e=>{cmpA=e.target.value;render()};
+  document.getElementById("cmpSelB").onchange=e=>{cmpB=e.target.value;render()};
+  document.getElementById("cmpCopyBtn").onclick=e=>{
+    const msg=`${a.name} (${a.goals}G in ${a.apps} apps, ${fmtRate(a.gapp)} G/App) vs ${b.name} (${b.goals}G in ${b.apps} apps, ${fmtRate(b.gapp)} G/App) — Salisbury HC · ${location.href}`;
+    copyText(e.currentTarget,msg,"Copy summary");
+  };
+  document.getElementById("cmpSwap").onclick=()=>{const t=cmpA;cmpA=cmpB;cmpB=t;render()};
+  document.getElementById("cmpClose").onclick=()=>{cmpOpen=false;syncControls();render()};
+}
+
+function renderKPIs(rows,isTeams){
+  const sum=f=>rows.reduce((n,r)=>n+r[f],0);
+  const goals=sum("goals"),apps=sum("apps"),fg=sum("fg"),pc=sum("pc"),ps=sum("ps");
+  const green=sum("green"),yellow=sum("yellow"),red=sum("red"),pts=green+yellow*2+red*5;
+  const playersCount=isTeams?sum("squad"):rows.length;
+  const rate=apps?goals/apps:0;
+
+  document.getElementById("stats").innerHTML=[
+    ["goals","Goals",goals,"",`${fmtRate(rate)} per app`],
+    ["",isTeams?"Teams":"Players",rows.length,"",isTeams?`${playersCount} players used`:""],
+    ["sq","Green cards",green,"--gr","1 pt each"],
+    ["sq","Yellow cards",yellow,"--ye","2 pts each"],
+    ["sq","Red cards",red,"--rd",`${pts} total sin bin pts`]
+  ].map(([c,l,v,col,sub])=>`<div class="${c==="sq"?"":c}"><span${c==="sq"?` class="sq" style="--c:var(${col})"`:""}>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`).join("");
+
+  const sb=document.getElementById("splitBar");
+  if(goals>0){
+    const pFg=Math.round((fg/goals)*100),pPc=Math.round((pc/goals)*100),pPs=Math.max(0,100-pFg-pPc);
+    sb.hidden=false;
+    sb.innerHTML=`
+      <span>Goal types:</span>
+      <div class="split-track" title="Open ${fg} (${pFg}%) · Corner ${pc} (${pPc}%) · Stroke ${ps} (${pPs}%)">
+        <div class="split-fg" style="width:${(fg/goals)*100}%"></div>
+        <div class="split-pc" style="width:${(pc/goals)*100}%"></div>
+        <div class="split-ps" style="width:${(ps/goals)*100}%"></div>
+      </div>
+      <span><i class="dot" style="background:var(--hi)"></i>Open ${fg} (${pFg}%)</span>
+      <span><i class="dot" style="background:var(--ye)"></i>Corner ${pc} (${pPc}%)</span>
+      <span><i class="dot" style="background:var(--cy)"></i>Stroke ${ps} (${pPs}%)</span>`;
+  }else{
+    sb.hidden=true;
+  }
+}
+
+function buildTeamRows(){
+  const byTeam={};
+  data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>{
+    const t=byTeam[p.label]||(byTeam[p.label]={
+      name:p.label,ord:p.ord,section:p.section,players:new Set(),
+      apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0,scorers:{}
+    });
+    t.players.add(p.id);
+    ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>t[f]+=p[f]);
+    if(!p.junior){
+      const sc=t.scorers[p.id]||(t.scorers[p.id]={name:p.name,goals:0});
+      sc.goals+=p.goals;
+    }
+  });
+  return Object.values(byTeam).map(t=>{
+    const topArr=Object.values(t.scorers).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name));
+    const topSc=topArr[0]&&topArr[0].goals>0?`${topArr[0].name} (${topArr[0].goals})`:"—";
+    return {
+      name:t.name,ord:t.ord,section:t.section,squad:t.players.size,
+      apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
+      fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
+      green:t.green,yellow:t.yellow,red:t.red,pts:cardPts(t)
+    };
+  });
+}
+
 function render(){
-  const R=rows(),k=sortKey,str=k==="name";
-  R.sort((a,b)=>(str?a.name.localeCompare(b.name)*dir:(a[k]-b[k])*dir)||b.goals-a.goals||a.name.localeCompare(b.name));
-  R.forEach((r,i)=>r.rank=!str&&i&&r[k]===R[i-1][k]?R[i-1].rank:i+1);
-  const sum=f=>R.reduce((n,r)=>n+r[f],0);
+  if(view==="teams"&&!TCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
+  if(view==="players"&&!PCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
+  writeUrlState();
+  const prevInfo=buildPrevLookup();
+  renderMySeason(prevInfo);
+  renderCompare();
+  renderMovers(prevInfo);
+
+  const z=v=>v?v:`<span class="z">0</span>`;
+  const k=sortKey;
+
+  if(view==="teams"){
+    document.getElementById("awardsBox").hidden=true;
+    const T=buildTeamRows();
+    sortRows(T,sortKey,dir);
+    document.getElementById("title").textContent=(sec==="men"?"Men’s":sec==="women"?"Ladies’":"All")+" — Teams";
+    document.getElementById("countNote").textContent=`${T.length} teams · click a team to view squad`;
+    renderKPIs(T,true);
+
+    document.getElementById("head").innerHTML=TCOLS.map(([c,l])=>{
+      const sq=CARD[c]?` class="sq" style="--c:var(${CARD[c]})"`:"";
+      return `<th class="k-${c}" aria-sort="${c===sortKey?(dir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-k="${c}"><span${sq}>${l}</span></button>`}</th>`;
+    }).join("");
+    document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{
+      const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"||c==="top"?1:-1);sortKey=c;render();
+    });
+    const totalTeamGoals=T.reduce((n,t)=>n+t.goals,0);
+    const maxTeamGoals=Math.max(1,...T.map(t=>t.goals));
+    document.getElementById("body").innerHTML=T.length?T.map(t=>{
+      const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
+      const barW=Math.round((t.goals/maxTeamGoals)*100);
+      return `<tr>
+        <td>${t.rank}</td>
+        <td><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button></td>
+        <td>${t.squad}</td><td>${t.apps}</td>
+        <td class="k-goals">${t.goals}<small>${share}% of ${sec==="all"?"club":"section"}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td><td>${fmtRate(t.gapp)}</td>
+        <td>${z(t.fg)}</td><td>${z(t.pc)}</td><td>${z(t.ps)}</td>
+        <td style="text-align:left;color:var(--mute);font-size:.84rem">${esc(t.top)}</td>
+        <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td><td>${z(t.pts)}</td>
+      </tr>`;
+    }).join("")
+      :`<tr><td colspan="14" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
+
+    document.querySelectorAll(".team-link").forEach(b=>b.onclick=()=>{
+      view="players";team=b.dataset.team;syncControls();pills();render();
+    });
+    return;
+  }
+
+  // Players view
+  const allUnfiltered=aggregatePlayers(data.players,sec,team);
+  sortRows(allUnfiltered,sortKey,dir);
+  renderAwards(allUnfiltered);
+  renderKPIs(allUnfiltered,false);
+
+  const ql=query.trim().toLowerCase();
+  const R=ql?allUnfiltered.filter(r=>r.name.toLowerCase().includes(ql)||r.t.some(t=>t.toLowerCase().includes(ql))):allUnfiltered;
+
   document.getElementById("title").textContent=team!=="all"?team:sec==="men"?"Men’s":sec==="women"?"Ladies’":"All teams";
-  document.getElementById("stats").innerHTML=[["goals","Goals",sum("goals")],["","Players",R.length],
-    ["sq","Green cards",sum("green"),"--gr"],["sq","Yellow cards",sum("yellow"),"--ye"],["sq","Red cards",sum("red"),"--rd"]]
-    .map(([c,l,v,col])=>`<div class="${c==="sq"?"":c}"><span${c==="sq"?` class="sq" style="--c:var(${col})"`:""}>${l}</span><b>${v}</b></div>`).join("");
-  document.getElementById("head").innerHTML=COLS.map(([c,l])=>{
+  document.getElementById("countNote").textContent=`Showing ${R.length}${ql?` of ${allUnfiltered.length}`:""} players`;
+
+  document.getElementById("head").innerHTML=PCOLS.map(([c,l])=>{
     const sq=CARD[c]?` class="sq" style="--c:var(${CARD[c]})"`:"";
-    return `<th class="k-${c}" aria-sort="${c===k?(dir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-k="${c}"><span${sq}>${l}</span></button>`}</th>`}).join("");
+    return `<th class="k-${c}" aria-sort="${c===sortKey?(dir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-k="${c}"><span${sq}>${l}</span></button>`}</th>`;
+  }).join("");
   document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{
-    const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"?1:-1);sortKey=c;render()});
-  const z=v=>v?v:`<span style="color:var(--dim)">0</span>`;
-  document.getElementById("body").innerHTML=R.length?R.map(r=>
-    `<tr><td>${r.rank}</td><td>${r.junior?`<span class="jr" title="Name hidden to protect a junior player’s privacy">${esc(r.name)}</span>`:esc(r.name)}<small>${esc(r.t.join(", "))}</small></td><td>${r.apps}</td>
-    <td class="k-goals">${r.goals}</td><td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
-    <td>${z(r.green)}</td><td>${z(r.yellow)}</td><td>${z(r.red)}</td></tr>`).join("")
-    :'<tr><td colspan="10" style="text-align:center;color:var(--mute)">No players match.</td></tr>';
+    const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"?1:-1);sortKey=c;render();
+  });
+
+  document.getElementById("body").innerHTML=R.length?R.map(r=>{
+    const pr=prevInfo?prevInfo.byId[r.id]:null;
+    const prevRank=prevInfo?prevInfo.rankMap[r.id]:null;
+    let mv="";
+    if(prevInfo&&sortKey!=="name"){
+      if(!prevRank)mv=`<span class="mv nw" title="New to this table this week">NEW</span>`;
+      else if(prevRank>r.rank)mv=`<span class="mv up" title="Up ${prevRank-r.rank} since last week">▲${prevRank-r.rank}</span>`;
+      else if(prevRank<r.rank)mv=`<span class="mv dn" title="Down ${r.rank-prevRank} since last week">▼${r.rank-prevRank}</span>`;
+    }
+    const dA=pr&&r.apps>pr.apps?`<span class="delta">+${r.apps-pr.apps}</span>`:"";
+    const dG=pr&&r.goals>pr.goals?`<span class="delta">+${r.goals-pr.goals}</span>`:"";
+    const dC=(f)=>pr&&r[f]>pr[f]?`<span class="delta card">+${r[f]-pr[f]}</span>`:"";
+    const isPin=r.id===pinnedId,isCmp=cmpOpen&&(r.id===cmpA||r.id===cmpB),isHl=r.id===hlId;
+    const actions=`<span class="p-act${isPin||isCmp?" active":""}">
+      <button class="ico-btn${isPin?" on":""}" data-pin="${esc(r.id)}" title="${isPin?"Unpin My Season":"Pin as My Season"}">${isPin?"★":"☆"}</button>
+      ${r.junior?"":`<button class="ico-btn${isCmp?" cmp-on":""}" data-cmp="${esc(r.id)}" title="Compare player">VS</button>`}
+    </span>`;
+
+    const teamLinks=r.t.map(t=>`<button class="sub-team-link" data-subteam="${esc(t)}">${esc(t)}</button>`).join(", ");
+    return `<tr data-id="${esc(r.id)}" class="${isPin?"is-pinned":""} ${isHl?"is-hl":""}">
+      <td>${r.rank}${mv}</td>
+      <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr" title="Name hidden to protect a junior player’s privacy">${esc(r.name)}</span>`:esc(r.name)}<small>${teamLinks}</small></div>${actions}</div></td>
+      <td>${r.apps}${dA}</td>
+      <td class="k-goals">${r.goals}${dG}</td>
+      <td>${fmtRate(r.gapp)}</td>
+      <td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
+      <td>${z(r.green)}${dC("green")}</td><td>${z(r.yellow)}${dC("yellow")}</td><td>${z(r.red)}${dC("red")}</td>
+      <td>${z(r.pts)}</td>
+    </tr>`;
+  }).join("")
+  :`<tr><td colspan="12" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
+
+  document.querySelectorAll("[data-subteam]").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.subteam;
+    team=team===t?"all":t;
+    pills();render();
+  });
+  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.pin;
+    pinnedId=pinnedId===id?"":id;
+    if(pinnedId)localStorage.setItem(PIN_KEY,pinnedId);else localStorage.removeItem(PIN_KEY);
+    render();
+  });
+  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.cmp;
+    if(!cmpOpen){cmpA=id;cmpOpen=true;}
+    else if(cmpA!==id){cmpB=id;}
+    syncControls();render();
+    document.getElementById("compareBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
 }
+
+async function loadSeason(file,isDefault){
+  const [d,p]=await Promise.all([fetchOpt(file),isDefault?fetchOpt("data/prev_week.json"):Promise.resolve(null)]);
+  if(!d){document.getElementById("meta").textContent="Stats couldn’t be loaded. Try again later.";return}
+  data=normalizePlayers(d);
+  prev=p?normalizePlayers(p):null;
+  document.getElementById("season").textContent="Season "+d.season.replace("/","-20");
+  document.getElementById("meta").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · from England Hockey";
+  syncControls();
+  pills();
+  render();
+}
+
+readUrlState();
+
+document.querySelectorAll("#secTabs button").forEach(b=>b.onclick=()=>{
+  sec=b.dataset.s;team="all";hlId="";
+  syncControls();pills();render();
+});
+document.querySelectorAll("#viewTabs button").forEach(b=>b.onclick=()=>{
+  view=b.dataset.v;hlId="";
+  syncControls();if(view==="players")pills();render();
+});
+document.getElementById("cmpToggle").onclick=()=>{
+  cmpOpen=!cmpOpen;
+  if(cmpOpen&&!cmpA&&pinnedId)cmpA=pinnedId;
+  syncControls();render();
+};
+document.getElementById("q").oninput=e=>{
+  query=e.target.value;document.getElementById("qClear").hidden=!query;render();
+};
+document.getElementById("qClear").onclick=()=>{
+  query="";document.getElementById("q").value="";document.getElementById("qClear").hidden=true;render();
+};
+document.getElementById("shareBtn").onclick=async ()=>{
+  writeUrlState();
+  const btn=document.getElementById("shareBtn");
+  try{await navigator.clipboard.writeText(location.href);btn.textContent="Copied!";setTimeout(()=>btn.textContent="Share view",1800)}
+  catch{prompt("Copy link to share:",location.href)}
+};
+
+(async()=>{
+  const manifest=await fetchOpt("data/seasons.json");
+  if(Array.isArray(manifest)&&manifest.length>1){
+    seasonsList=manifest;
+    const sel=document.getElementById("seasonSel");
+    sel.hidden=false;
+    sel.innerHTML=manifest.map((s,i)=>`<option value="${esc(s.file)}" data-def="${i===0?"1":"0"}">${esc(s.season)}</option>`).join("");
+    sel.onchange=()=>{
+      const opt=sel.options[sel.selectedIndex];
+      loadSeason(sel.value,opt.dataset.def==="1");
+    };
+  }
+  loadSeason(curSeasonFile,true);
+})();
 </script>
 </body>
 </html>
