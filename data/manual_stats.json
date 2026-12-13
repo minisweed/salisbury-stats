@@ -1,0 +1,93 @@
+{
+  "note": "Manual player goal overrides for teams whose match sheets are not all submitted on England Hockey GMS. Applied by fetch_stats.py whenever manual goals exceed GMS goals for that season/team.",
+  "overrides": [
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "2c9cee5e-2a7f-4ba4-994e-345aa80e0766",
+      "name": "Saboor Ghauri",
+      "goals": 14
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "eb620d9a-5354-4c85-b8d6-dc4f9ac3cb04",
+      "name": "Bede Grossmith",
+      "goals": 7
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "manual-strollers-carl-hendy",
+      "name": "Carl Hendy",
+      "goals": 4
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "manual-strollers-mike-lyons",
+      "name": "Mike Lyons",
+      "goals": 4
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "367965a4-fbc4-4d33-b357-ad349a29d915",
+      "name": "William Allen",
+      "goals": 2
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "manual-strollers-terry-cropp",
+      "name": "Terry Cropp",
+      "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "36c240d0-32fa-4ce7-8e71-2080346cfc93",
+      "name": "Javed Jaffer",
+      "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "93f37f33-c254-4ad7-8b00-5af6d37e1e6e",
+      "name": "Leslie Wastie",
+      "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "054d52b7-4ffb-4bdb-b595-098148425558",
+      "name": "Adam Durston-Hillyer",
+      "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "manual-strollers-martin-mitchell",
+      "name": "Martin Mitchell",
+      "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury Strollers",
+      "id": "fc15d669-36d6-4c01-828d-3cfc9de36f39",
+      "name": "Nigel Conduit",
+      "goals": 1
+    }
+  ]
+}
