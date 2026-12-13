@@ -382,7 +382,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
     <div class="tabs" id="secTabs" role="group" aria-label="Section">
       <button data-s="all" aria-pressed="true">All teams</button>
       <button data-s="men" aria-pressed="false">Men’s</button>
-      <button data-s="women" aria-pressed="false">Ladies’</button>
+      <button data-s="women" aria-pressed="false">Ladies</button>
     </div>
     <div class="tools">
       <div class="seg" id="viewTabs" role="group" aria-label="View">
@@ -440,7 +440,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
   <section id="tablesPanel" hidden></section>
   <section id="fixturesPanel" hidden></section>
   <section id="historyPanel" hidden></section>
-  <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
+  <p class="note">League matches only. If your name is missing, your stats are likely listed as “Junior player” — to fix this, log in to <a href="https://gms.englandhockey.co.uk/" target="_blank" rel="noopener" style="color:var(--hi)">England Hockey GMS</a> (My Profile → Consents) and click <strong>Opted In</strong> to show your name on the England Hockey website.</p>
 </main>
 
 <div id="divModal" class="modal-bg" hidden>
@@ -513,7 +513,7 @@ let cmpOpen=false,cmpA="",cmpB="",hlId="";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ord=p=>{const n=parseInt(p.team.replace(/^Salisbury\s*/,""));return (p.section==="men"?0:100)+(isNaN(n)?50:n)};
 const label=p=>{const t=p.team.replace(/^Salisbury\s*/,""),n=parseInt(t);
-  return isNaN(n)||/[a-z]/i.test(t.replace(/^\d+/,""))?t.replace(/^\d+\s*/,""):(p.section==="men"?"Men’s ":"Ladies’ ")+n+"s"};
+  return isNaN(n)||/[a-z]/i.test(t.replace(/^\d+/,""))?t.replace(/^\d+\s*/,""):(p.section==="men"?"Men’s ":"Ladies ")+n+"s"};
 const gPerApp=r=>r.apps?r.goals/r.apps:0;
 const fmtRate=v=>v.toFixed(2);
 const fetchOpt=u=>fetch(`${u}${u.includes("?")?"&":"?"}_=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -721,7 +721,7 @@ function renderMySeason(prevInfo){
     </div>
     <div class="my-grid">
       <div class="my-stat accent"><span>Club Goal Rank</span><b>#${me.rank} <small style="display:inline;font-size:.8rem">of ${clubTotal}</small></b><small>Top ${pct}% in club</small></div>
-      <div class="my-stat"><span>Section Rank</span><b>#${secMe?secMe.rank:"-"}</b><small>${me.section==="men"?"Men’s":"Ladies’"} (${secList.length})</small></div>
+      <div class="my-stat"><span>Section Rank</span><b>#${secMe?secMe.rank:"-"}</b><small>${me.section==="men"?"Men’s":"Ladies"} (${secList.length})</small></div>
       <div class="my-stat"><span>${esc(primaryTeam)} Rank</span><b>#${teamMe?teamMe.rank:"-"}</b><small>Out of ${teamList.length} players</small></div>
       <div class="my-stat accent"><span>Goals${dGoals>0?` (+${dGoals} wk)`:""}</span><b>${me.goals}</b><small>${me.fg} open · ${me.pc} PC · ${me.ps} PS</small></div>
       <div class="my-stat"><span>Apps / Rate</span><b>${fmtRate(me.gapp)}</b><small>${me.apps} apps${dApps>0?` (+${dApps})`:""} · club avg ${fmtRate(clubAvg)}</small></div>
@@ -871,20 +871,20 @@ function renderShowdown(){
 
   box.hidden=false;
   box.innerHTML=`
-    <div class="strip-title"><span>Section Showdown — Men’s vs Ladies’</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Club-wide split</span></div>
+    <div class="strip-title"><span>Section Showdown — Men’s vs Ladies</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Club-wide split</span></div>
     <div class="sd-grid">
       <div class="sd-item">
-        <div class="sd-top"><span>Men’s: ${mG} goals</span><span>Ladies’: ${wG} goals</span></div>
+        <div class="sd-top"><span>Men’s: ${mG} goals</span><span>Ladies: ${wG} goals</span></div>
         <div class="sd-bar"><div class="sd-m" style="width:${(mG/totG)*100}%"></div><div class="sd-w" style="width:${(wG/totG)*100}%"></div></div>
-        <div class="sd-sub">${Math.round((mG/totG)*100)}% Men’s · ${Math.round((wG/totG)*100)}% Ladies’</div>
+        <div class="sd-sub">${Math.round((mG/totG)*100)}% Men’s · ${Math.round((wG/totG)*100)}% Ladies</div>
       </div>
       <div class="sd-item">
-        <div class="sd-top"><span>Men’s PC: ${mPcPct}%</span><span>Ladies’ PC: ${wPcPct}%</span></div>
+        <div class="sd-top"><span>Men’s PC: ${mPcPct}%</span><span>Ladies PC: ${wPcPct}%</span></div>
         <div class="sd-bar"><div class="sd-m" style="width:${(mPcPct/Math.max(1,mPcPct+wPcPct))*100}%"></div><div class="sd-w" style="width:${(wPcPct/Math.max(1,mPcPct+wPcPct))*100}%"></div></div>
         <div class="sd-sub">Penalty corner share (${mPc} vs ${wPc} PC goals)</div>
       </div>
       <div class="sd-item">
-        <div class="sd-top"><span>${hasGa?`Men’s GA/g: ${fmtRate(mGag)}`:`Men’s Cards: ${mCards}`}</span><span>${hasGa?`Ladies’ GA/g: ${fmtRate(wGag)}`:`Ladies’ Cards: ${wCards}`}</span></div>
+        <div class="sd-top"><span>${hasGa?`Men’s GA/g: ${fmtRate(mGag)}`:`Men’s Cards: ${mCards}`}</span><span>${hasGa?`Ladies GA/g: ${fmtRate(wGag)}`:`Ladies Cards: ${wCards}`}</span></div>
         <div class="sd-bar"><div class="sd-m" style="width:${hasGa?(mGag/Math.max(0.01,mGag+wGag))*100:(mCards/Math.max(1,mCards+wCards))*100}%"></div><div class="sd-w" style="width:${hasGa?(wGag/Math.max(0.01,mGag+wGag))*100:(wCards/Math.max(1,mCards+wCards))*100}%"></div></div>
         <div class="sd-sub">${hasGa?`Goals conceded/game · ${mCards} vs ${wCards} cards`:`${menP.length} vs ${womenP.length} players`}</div>
       </div>
@@ -954,7 +954,7 @@ function renderLeagueTables(prevInfo){
   }).join("");
 
   const cardsHtml=byComp.map(g=>{
-    const secLbl=g.section==="men"?"Men’s":"Ladies’";
+    const secLbl=g.section==="men"?"Men’s":"Ladies";
     const teamBtns=g.teams.map(t=>`<button class="btn-sm" data-lt-team="${esc(t.label)}">${esc(t.label)} squad →</button>`).join("");
     return `<article class="div-card" id="div-${esc(g.compId)}">
       <div class="div-card-head">
@@ -1196,7 +1196,7 @@ async function openPlayerModal(id){
   if(!fallback)return;
 
   const isPin=id===pinnedId;
-  const secLabel=fallback.section==="men"?"Men’s":"Ladies’";
+  const secLabel=fallback.section==="men"?"Men’s":"Ladies";
   const seasonTxt=cur?`Season ${data.season.replace("/","-20")}`:"Club Career Archive";
   document.getElementById("pmSub").textContent=`${secLabel} · ${seasonTxt}`;
   document.getElementById("pmName").textContent=fallback.name;
@@ -1466,7 +1466,7 @@ function renderFixtures(){
   const renderRow=(f,isRes)=>{
     const hCls=f.homeUs?"fx-us":"",aCls=f.awayUs?"fx-us":"";
     const secPill=f.section==="women"
-      ?`<span class="tag-pill hi" style="margin:0 6px 0 0">Ladies’</span>`
+      ?`<span class="tag-pill hi" style="margin:0 6px 0 0">Ladies</span>`
       :`<span class="tag-pill men" style="margin:0 6px 0 0">Men’s</span>`;
     const divShort=(f.division||"").replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"").replace(/^South Masters (Open - )?(Men's|Women's)\s*/i,"");
     let badge="";
@@ -1760,7 +1760,7 @@ function render(){
     document.getElementById("awardsBox").hidden=true;
     const T=buildTeamRows();
     sortRows(T,sortKey,dir);
-    document.getElementById("title").textContent=(sec==="men"?"Men’s":sec==="women"?"Ladies’":"All")+" — Teams";
+    document.getElementById("title").textContent=(sec==="men"?"Men’s":sec==="women"?"Ladies":"All")+" — Teams";
     document.getElementById("countNote").textContent=`${T.length} teams · click team for squad or Pos for division table`;
     renderKPIs(T,true);
 
@@ -1865,7 +1865,7 @@ function render(){
   if(moversOnly&&!moverIds.size)moversOnly=false;
   const R=allUnfiltered.filter(r=>(!moversOnly||moverIds.has(r.id))&&(!ql||r.name.toLowerCase().includes(ql)||r.t.some(t=>t.toLowerCase().includes(ql))));
 
-  document.getElementById("title").textContent=(team!=="all"?team:sec==="men"?"Men’s":sec==="women"?"Ladies’":"All teams")+(moversOnly?" — Movers":"");
+  document.getElementById("title").textContent=(team!=="all"?team:sec==="men"?"Men’s":sec==="women"?"Ladies":"All teams")+(moversOnly?" — Movers":"");
   document.getElementById("countNote").textContent=`Showing ${R.length}${ql||moversOnly?` of ${allUnfiltered.length}`:""} players`;
 
   document.getElementById("head").innerHTML=PCOLS.map(([c,l])=>{
@@ -1915,7 +1915,7 @@ function render(){
     }
     return `<tr data-id="${esc(r.id)}" class="${isPin?"is-pinned":""} ${isHl?"is-hl":""}">
       <td>${r.rank}${mv}</td>
-      <td><div class="p-cell"><div class="p-main"><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}"${r.junior?` title="Name hidden to protect a junior player’s privacy"`:""}>${esc(r.name)}</button>${badge}<small>${teamLinks}</small></div>${actions}</div></td>
+      <td><div class="p-cell"><div class="p-main"><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}"${r.junior?` title="Name withheld on England Hockey GMS — opt in under My Profile → Consents to show your name"`:""}>${esc(r.name)}</button>${badge}<small>${teamLinks}</small></div>${actions}</div></td>
       <td>${r.apps||`<span class="z">—</span>`}${dA}</td>
       <td class="k-goals">${r.goals}${dG}</td>
       <td>${r.apps?fmtRate(r.gapp):`<span class="z">—</span>`}</td>
