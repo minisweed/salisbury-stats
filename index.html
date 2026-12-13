@@ -1617,15 +1617,16 @@ function renderKPIs(rows,isTeams){
   ].map(([c,l,v,col,sub])=>`<div class="${c==="sq"?"":c}"><span${c==="sq"?` class="sq" style="--c:var(${col})"`:""}>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`).join("");
 
   const sb=document.getElementById("splitBar");
-  if(goals>0){
-    const pFg=Math.round((fg/goals)*100),pPc=Math.round((pc/goals)*100),pPs=Math.max(0,100-pFg-pPc);
+  const splitTot=fg+pc+ps;
+  if(splitTot>0){
+    const pFg=Math.round((fg/splitTot)*100),pPc=Math.round((pc/splitTot)*100),pPs=Math.max(0,100-pFg-pPc);
     sb.hidden=false;
     sb.innerHTML=`
-      <span>Goal types:</span>
+      <span>Goal types${splitTot<goals?` (${splitTot} of ${goals} tagged)`:""}:</span>
       <div class="split-track" title="Open ${fg} (${pFg}%) · Corner ${pc} (${pPc}%) · Stroke ${ps} (${pPs}%)">
-        <div class="split-fg" style="width:${(fg/goals)*100}%"></div>
-        <div class="split-pc" style="width:${(pc/goals)*100}%"></div>
-        <div class="split-ps" style="width:${(ps/goals)*100}%"></div>
+        <div class="split-fg" style="width:${(fg/splitTot)*100}%"></div>
+        <div class="split-pc" style="width:${(pc/splitTot)*100}%"></div>
+        <div class="split-ps" style="width:${(ps/splitTot)*100}%"></div>
       </div>
       <span><i class="dot" style="background:var(--hi)"></i>Open ${fg} (${pFg}%)</span>
       <span><i class="dot" style="background:var(--ye)"></i>Corner ${pc} (${pPc}%)</span>
@@ -1897,9 +1898,9 @@ function render(){
     return `<tr data-id="${esc(r.id)}" class="${isPin?"is-pinned":""} ${isHl?"is-hl":""}">
       <td>${r.rank}${mv}</td>
       <td><div class="p-cell"><div class="p-main"><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}"${r.junior?` title="Name hidden to protect a junior player’s privacy"`:""}>${esc(r.name)}</button>${badge}<small>${teamLinks}</small></div>${actions}</div></td>
-      <td>${r.apps}${dA}</td>
+      <td>${r.apps||`<span class="z">—</span>`}${dA}</td>
       <td class="k-goals">${r.goals}${dG}</td>
-      <td>${fmtRate(r.gapp)}</td>
+      <td>${r.apps?fmtRate(r.gapp):`<span class="z">—</span>`}</td>
       <td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
       <td>${z(r.green)}${dC("green")}</td><td>${z(r.yellow)}${dC("yellow")}</td><td>${z(r.red)}${dC("red")}</td>
     </tr>`;
@@ -1937,10 +1938,10 @@ function render(){
     if(r.pc)gBits.push(`PC ${r.pc}`);
     if(r.ps)gBits.push(`PS ${r.ps}`);
     const cardChips=[r.green?`<span class="mob-dot"><i style="--c:var(--gr)"></i>${r.green}</span>`:"",r.yellow?`<span class="mob-dot"><i style="--c:var(--ye)"></i>${r.yellow}</span>`:"",r.red?`<span class="mob-dot"><i style="--c:var(--rd)"></i>${r.red}</span>`:""].filter(Boolean).join("");
-    let bigStat=`${r.goals}${dG}`,subStat=`${r.apps}${dA} apps · ${fmtRate(r.gapp)}/g`;
-    if(sortKey==="apps"){bigStat=`${r.apps}${dA}`;subStat=`apps · ${r.goals}${dG}G · ${fmtRate(r.gapp)}/g`;}
-    else if(sortKey==="gapp"){bigStat=`${fmtRate(r.gapp)}`;subStat=`G/App · ${r.goals}${dG}G in ${r.apps}${dA}`;}
-    else if(sortKey==="cards"){bigStat=`${r.green+r.yellow+r.red}`;subStat=`cards · ${r.apps}${dA} apps · ${r.goals}${dG}G`;}
+    let bigStat=`${r.goals}${dG}`,subStat=r.apps?`${r.apps}${dA} apps · ${fmtRate(r.gapp)}/g`:"Manual goals (apps TBC)";
+    if(sortKey==="apps"){bigStat=r.apps?`${r.apps}${dA}`:"—";subStat=`apps · ${r.goals}${dG}G${r.apps?` · ${fmtRate(r.gapp)}/g`:""}`;}
+    else if(sortKey==="gapp"){bigStat=r.apps?`${fmtRate(r.gapp)}`:"—";subStat=r.apps?`G/App · ${r.goals}${dG}G in ${r.apps}${dA}`:`${r.goals}${dG}G · apps TBC`;}
+    else if(sortKey==="cards"){bigStat=`${r.green+r.yellow+r.red}`;subStat=`cards · ${r.apps?`${r.apps}${dA} apps · `:""}${r.goals}${dG}G`;}
     return `<div data-id="${esc(r.id)}" class="mob-card${isPin?" is-pinned":""}${isHl?" is-hl":""}">
       <div class="mob-top">
         <div class="mob-id">

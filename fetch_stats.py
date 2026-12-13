@@ -321,12 +321,73 @@ def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
     if changed_skip:
         save_json(skip_path, sorted(skipped))
 
+def apply_manual_overrides(out, path="data/manual_stats.json"):
+    """Merge manual goal/stat overrides (e.g. Strollers) when GMS has fewer goals than recorded."""
+    cfg = load_json(path)
+    if not isinstance(cfg, dict):
+        return out
+    overrides = cfg.get("overrides") or []
+    players = out.get("players") or []
+    changed = False
+    for ov in overrides:
+        if ov.get("season") != out.get("season"):
+            continue
+        ov_team = ov.get("team", "")
+        ov_sec = ov.get("section", "men")
+        ov_id = ov.get("id", "")
+        ov_name = " ".join((ov.get("name") or "").split())
+        ov_goals = int(ov.get("goals", 0))
+        if not ov_team or not ov_name:
+            continue
+        match = next(
+            (p for p in players if p["team"] == ov_team and p["section"] == ov_sec
+             and ((ov_id and p["id"] == ov_id) or p["name"].lower() == ov_name.lower())),
+            None
+        )
+        if match:
+            if ov_goals > match["goals"]:
+                match["goals"] = ov_goals
+                if "apps" in ov:
+                    match["apps"] = max(match["apps"], int(ov["apps"]))
+                else:
+                    # GMS appearances are incomplete when goals had to be manually topped up;
+                    # clear apps so partial GMS apps (e.g. 1 app, 14 goals) don't skew G/App awards.
+                    match["apps"] = 0
+                for fld in ("fg", "pc", "ps"):
+                    if fld in ov:
+                        match[fld] = max(match[fld], int(ov[fld]))
+                changed = True
+            elif "apps" in ov and int(ov["apps"]) > match["apps"]:
+                match["apps"] = int(ov["apps"])
+                changed = True
+        else:
+            players.append({
+                "id": ov_id or f"manual-{season_slug(ov_team).lower()}-{season_slug(ov_name).lower()}",
+                "name": ov_name,
+                "team": ov_team,
+                "section": ov_sec,
+                "apps": int(ov.get("apps", 0)),
+                "goals": ov_goals,
+                "fg": int(ov.get("fg", 0)),
+                "pc": int(ov.get("pc", 0)),
+                "ps": int(ov.get("ps", 0)),
+                "yellow": int(ov.get("yellow", 0)),
+                "green": int(ov.get("green", 0)),
+                "red": int(ov.get("red", 0)),
+            })
+            changed = True
+    if changed:
+        players.sort(key=lambda p: (p["name"].lower(), p["section"], p["team"], p["id"]))
+        out["players"] = players
+    return out
+
 if __name__ == "__main__":
     now_utc = datetime.now(timezone.utc)
     today = datetime.now().strftime("%Y-%m-%d")
     seasons = get("/seasons")
     current = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
     out = build_season(current, today, include_fixtures=True)
+    apply_manual_overrides(out)
     os.makedirs("data", exist_ok=True)
     update_weekly_snapshot(out, now_utc)
     save_json("data/stats.json", out)
