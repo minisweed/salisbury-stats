@@ -316,6 +316,7 @@ html.xmas .tabs button[aria-pressed=true]::before,html.xmas .seg button[aria-pre
   <div class="meta-wrap">
     <div id="meta">Loading…</div>
     <button class="btn-sm" id="refreshBtn" title="Fetch latest stats now">↻ Refresh</button>
+    <button class="btn-sm" id="installBtn" title="Add SHC Stats to your Home Screen">+ App</button>
   </div>
 </div></header>
 
@@ -395,6 +396,19 @@ html.xmas .tabs button[aria-pressed=true]::before,html.xmas .seg button[aria-pre
         <tbody id="divModalBody"></tbody>
       </table>
     </div>
+  </div>
+</div>
+
+<div id="installModal" class="modal-bg" hidden>
+  <div class="modal-card" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-head">
+      <div>
+        <div class="eye" style="letter-spacing:.14em">Add to Home Screen</div>
+        <h2 id="installTitle" style="font-size:1.35rem;margin-top:2px">Install SHC Stats</h2>
+      </div>
+      <button class="btn-sm" id="installClose">Close</button>
+    </div>
+    <div style="padding:14px 16px;font-size:.9rem;line-height:1.5;color:var(--ink)" id="installBody"></div>
   </div>
 </div>
 
@@ -1326,7 +1340,51 @@ document.addEventListener("visibilitychange",()=>{
 
 document.getElementById("divModalClose").onclick=()=>document.getElementById("divModal").hidden=true;
 document.getElementById("divModal").onclick=e=>{if(e.target.id==="divModal")document.getElementById("divModal").hidden=true};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("divModal").hidden=true});
+document.getElementById("installClose").onclick=()=>document.getElementById("installModal").hidden=true;
+document.getElementById("installModal").onclick=e=>{if(e.target.id==="installModal")document.getElementById("installModal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("divModal").hidden=true;document.getElementById("installModal").hidden=true;}});
+
+(function initInstall(){
+  const btn=document.getElementById("installBtn");
+  const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  if(isStandalone){btn.hidden=true;return;}
+  let deferredPrompt=null;
+  window.addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+  });
+  window.addEventListener("appinstalled",()=>{btn.hidden=true;deferredPrompt=null;});
+  btn.onclick=async ()=>{
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const res=await deferredPrompt.userChoice;
+      if(res.outcome==="accepted")btn.hidden=true;
+      deferredPrompt=null;
+      return;
+    }
+    const ua=navigator.userAgent||"";
+    const isIOS=/iPhone|iPad|iPod/i.test(ua);
+    const inApp=/WhatsApp|FBAN|FBAV|Instagram|Line/i.test(ua);
+    const body=document.getElementById("installBody");
+    if(isIOS){
+      body.innerHTML=`
+        ${inApp?`<p style="margin:0 0 10px;color:var(--hi);font-weight:600">You’re in an in-app browser — tap the Safari compass icon first to open in Safari.</p>`:""}
+        <ol style="margin:0;padding-left:18px;display:grid;gap:8px">
+          <li>In <b>Safari</b>, tap the <b>Share</b> button (<span style="font-family:system-ui">⎙</span> / square with up arrow) at the bottom of the screen.</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+          <li>Tap <b>Add</b> — it will appear on your iPhone like a normal app.</li>
+        </ol>`;
+    }else{
+      body.innerHTML=`
+        ${inApp?`<p style="margin:0 0 10px;color:var(--hi);font-weight:600">Open this link in Chrome first using the ⋮ menu.</p>`:""}
+        <ol style="margin:0;padding-left:18px;display:grid;gap:8px">
+          <li>Tap the browser’s <b>⋮ menu</b> (top-right in Chrome).</li>
+          <li>Tap <b>Install app</b> or <b>Add to home screen</b>.</li>
+        </ol>`;
+    }
+    document.getElementById("installModal").hidden=false;
+  };
+})();
 
 (async()=>{
   const manifest=await fetchOpt("data/seasons.json");
