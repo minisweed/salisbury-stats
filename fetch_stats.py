@@ -9,6 +9,19 @@ from datetime import datetime, timedelta, timezone
 BASE = "https://ehdwapi.englandhockey.co.uk/api"
 CLUB_ID = "c751e333-5e41-45d1-aa57-c8c9971c8a0d"
 JUNIOR = re.compile(r"\b(BOYS|GIRLS|U\d{2})\b", re.I)
+MIN_SEASON_YEAR = 2023
+
+def season_start_year(desc, from_date=""):
+    m = re.search(r"\b(19\d{2}|20\d{2})\b", desc or "")
+    if m:
+        return int(m.group(1))
+    if from_date and len(from_date) >= 4 and from_date[:4].isdigit():
+        return int(from_date[:4])
+    return None
+
+def is_supported_season(desc, from_date=""):
+    yr = season_start_year(desc, from_date)
+    return yr is None or yr >= MIN_SEASON_YEAR
 
 def get(path):
     req = urllib.request.Request(BASE + path, headers={
@@ -70,7 +83,7 @@ def update_season_archive(new_out):
     save_json(rel_file, new_out)
 
     manifest_path = "data/seasons.json"
-    manifest = load_json(manifest_path) or []
+    manifest = [e for e in (load_json(manifest_path) or []) if is_supported_season(e.get("season", ""))]
     by_slug = {entry["slug"]: entry for entry in manifest}
     by_slug[slug] = {
         "slug": slug,
@@ -234,8 +247,36 @@ def build(get=get, pause=0.5):
     season = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
     return build_season(season, today, get=get, pause=pause, include_fixtures=True)
 
+def prune_old_seasons():
+    """Remove archived seasons earlier than MIN_SEASON_YEAR from data/seasons.json and data/seasons/."""
+    manifest_path = "data/seasons.json"
+    manifest = load_json(manifest_path)
+    if isinstance(manifest, list):
+        kept = []
+        removed = False
+        for entry in manifest:
+            if is_supported_season(entry.get("season", "")):
+                kept.append(entry)
+            else:
+                removed = True
+                f = entry.get("file", "")
+                if f.startswith("data/seasons/") and os.path.isfile(f):
+                    os.remove(f)
+        if removed:
+            save_json(manifest_path, kept)
+    seasons_dir = "data/seasons"
+    if os.path.isdir(seasons_dir):
+        for fname in os.listdir(seasons_dir):
+            if not fname.endswith(".json"):
+                continue
+            fpath = os.path.join(seasons_dir, fname)
+            d = load_json(fpath)
+            desc = (d.get("season") if isinstance(d, dict) else "") or fname
+            if not is_supported_season(desc):
+                os.remove(fpath)
+
 def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
-    """Archive any missing past GMS seasons once so players can browse club history."""
+    """Archive any missing past GMS seasons from MIN_SEASON_YEAR onwards."""
     skip_path = "data/seasons_skip.json"
     skipped = set(load_json(skip_path) or [])
     changed_skip = False
@@ -243,6 +284,8 @@ def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
         if s["id"] == current_sid or s["toDate"][:10] >= today:
             continue
         desc = s.get("clubPortalSeasonDescription") or s.get("description") or ""
+        if not is_supported_season(desc, s.get("fromDate", "")):
+            continue
         slug = season_slug(desc)
         if not slug or slug in skipped or os.path.exists(f"data/seasons/{slug}.json"):
             continue
@@ -268,6 +311,7 @@ if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
     update_weekly_snapshot(out, now_utc)
     save_json("data/stats.json", out)
+    prune_old_seasons()
     update_season_archive(out)
     backfill_past_seasons(seasons, current["id"], today)
     print(f"{len(out['players'])} player rows for {out['season']}")

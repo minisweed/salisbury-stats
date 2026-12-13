@@ -432,6 +432,9 @@ const MOB_TCOLS_STD=[["goals","Goals"],["pos","League Pos"],["lpts","League Pts"
 const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
 const PIN_KEY="salisbury_pinned_player";
 
+const MIN_SEASON_YEAR=2023;
+const seasonSupported=s=>{const m=String(s||"").match(/\b(19\d{2}|20\d{2})\b/);return !m||parseInt(m[1],10)>=MIN_SEASON_YEAR;};
+
 let data=null,prev=null,seasonsList=[],curSeasonFile="data/stats.json";
 let sec="all",team="all",view="players",sortKey="goals",dir=-1,query="",moversOnly=false;
 let pinnedId=localStorage.getItem(PIN_KEY)||"";
@@ -1273,16 +1276,25 @@ function render(){
       const statsLine=hasStandings&&t.of
         ?`P ${t.played} · Pts <b>${t.lpts}</b> · GA ${t.ga} (${fmtRate(t.gag)}/g) · GD ${t.gd>0?"+"+t.gd:t.gd}`
         :`Squad ${t.squad} · ${t.apps} apps · ${fmtRate(t.gapp)} G/App`;
+      let teamStatHtml="";
+      if(posBtn){
+        teamStatHtml=`${posBtn}<div class="mob-rate">${t.goals} goals (${share}%)</div>`;
+      }else if(sortKey==="apps"){
+        teamStatHtml=`<div class="mob-big">${t.apps}</div><div class="mob-rate">apps · ${t.goals}G (${share}%)</div>`;
+      }else if(sortKey==="gapp"){
+        teamStatHtml=`<div class="mob-big">${fmtRate(t.gapp)}</div><div class="mob-rate">G/App · ${t.goals}G (${share}%)</div>`;
+      }else if(sortKey==="cards"){
+        teamStatHtml=`<div class="mob-big">${t.green+t.yellow+t.red}</div><div class="mob-rate">cards · ${t.goals}G</div>`;
+      }else{
+        teamStatHtml=`<div class="mob-big">${t.goals}</div><div class="mob-rate">${t.goals} goals (${share}%)</div>`;
+      }
       return `<div class="mob-card">
         <div class="mob-top">
           <div class="mob-id">
             <div class="mob-name-row"><span class="mob-rank">#${t.rank}</span><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button></div>
             <div class="mob-sub">${hasStandings&&t.division?`${esc(divShort)}${t.played?` · ${t.won}W-${t.drawn}D-${t.lost}L`:""}`:`Top: ${esc(t.top)}`}</div>
           </div>
-          <div class="mob-stat-col">
-            ${posBtn||`<div class="mob-big">${t.goals}</div>`}
-            <div class="mob-rate">${t.goals} goals (${share}%)</div>
-          </div>
+          <div class="mob-stat-col">${teamStatHtml}</div>
         </div>
         <div class="mob-foot">
           <span>${statsLine}${hasStandings?` · Top: ${esc(t.top)}`:""}</span>
@@ -1391,6 +1403,10 @@ function render(){
     if(r.pc)gBits.push(`PC ${r.pc}`);
     if(r.ps)gBits.push(`PS ${r.ps}`);
     const cardChips=[r.green?`<span class="mob-dot"><i style="--c:var(--gr)"></i>${r.green}</span>`:"",r.yellow?`<span class="mob-dot"><i style="--c:var(--ye)"></i>${r.yellow}</span>`:"",r.red?`<span class="mob-dot"><i style="--c:var(--rd)"></i>${r.red}</span>`:""].filter(Boolean).join("");
+    let bigStat=`${r.goals}${dG}`,subStat=`${r.apps}${dA} apps · ${fmtRate(r.gapp)}/g`;
+    if(sortKey==="apps"){bigStat=`${r.apps}${dA}`;subStat=`apps · ${r.goals}${dG}G · ${fmtRate(r.gapp)}/g`;}
+    else if(sortKey==="gapp"){bigStat=`${fmtRate(r.gapp)}`;subStat=`G/App · ${r.goals}${dG}G in ${r.apps}${dA}`;}
+    else if(sortKey==="cards"){bigStat=`${r.green+r.yellow+r.red}`;subStat=`cards · ${r.apps}${dA} apps · ${r.goals}${dG}G`;}
     return `<div data-id="${esc(r.id)}" class="mob-card${isPin?" is-pinned":""}${isHl?" is-hl":""}">
       <div class="mob-top">
         <div class="mob-id">
@@ -1398,8 +1414,8 @@ function render(){
           <div class="mob-sub">${teamLinks}${actions}</div>
         </div>
         <div class="mob-stat-col">
-          <div class="mob-big">${r.goals}${dG}</div>
-          <div class="mob-rate">${r.apps}${dA} apps · ${fmtRate(r.gapp)}/g</div>
+          <div class="mob-big">${bigStat}</div>
+          <div class="mob-rate">${subStat}</div>
         </div>
       </div>
       ${gBits.length||cardChips?`<div class="mob-foot"><span>${gBits.length?gBits.join(" · "):"No goals"}</span>${cardChips?`<span class="mob-cards-pills">${cardChips}</span>`:""}</div>`:""}
@@ -1518,8 +1534,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElement
 })();
 
 (async()=>{
-  const manifest=await fetchOpt("data/seasons.json");
-  if(Array.isArray(manifest)&&manifest.length>1){
+  const rawManifest=await fetchOpt("data/seasons.json");
+  const manifest=Array.isArray(rawManifest)?rawManifest.filter(s=>seasonSupported(s.season)):[];
+  if(manifest.length>1){
     seasonsList=manifest;
     const sel=document.getElementById("seasonSel");
     sel.hidden=false;
