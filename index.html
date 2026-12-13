@@ -189,8 +189,9 @@ tr:hover .p-act,.p-act.active{opacity:1}
 .t-goal-bar{width:64px;height:4px;background:var(--bg);border:1px solid var(--line);margin:3px 0 0 auto;overflow:hidden}
 .t-goal-fill{height:100%;background:var(--hi)}
 
-.tag-pill{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.tag-pill{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border:1px solid var(--line);border-radius:3px;color:var(--mute);margin-left:6px;vertical-align:middle}
 .tag-pill.hi{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.tag-pill.men{border-color:#e8dadc;background:#e8dadc;color:#5a181b}
 .tag-pill.gr{border-color:var(--gr);color:var(--gr)}
 .tag-pill.cy{border-color:var(--cy);color:var(--cy)}
 
@@ -1462,14 +1463,11 @@ function renderFixtures(){
     return;
   }
   const fmtD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):"";
-  const fxUsName=(name,section)=>"Salisbury "+label({team:name,section});
   const renderRow=(f,isRes)=>{
     const hCls=f.homeUs?"fx-us":"",aCls=f.awayUs?"fx-us":"";
-    const hDisp=f.homeUs?fxUsName(f.homeTeam,f.section):f.homeTeam;
-    const aDisp=f.awayUs?fxUsName(f.awayTeam,f.section):f.awayTeam;
     const secPill=f.section==="women"
       ?`<span class="tag-pill hi" style="margin:0 6px 0 0">Ladies’</span>`
-      :`<span class="tag-pill cy" style="margin:0 6px 0 0">Men’s</span>`;
+      :`<span class="tag-pill men" style="margin:0 6px 0 0">Men’s</span>`;
     const divShort=(f.division||"").replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"").replace(/^South Masters (Open - )?(Men's|Women's)\s*/i,"");
     let badge="";
     if(isRes&&f.homeScore!=null&&f.awayScore!=null){
@@ -1486,7 +1484,7 @@ function renderFixtures(){
     }
     return `<div class="fx-row">
       <div>
-        <div class="fx-teams">${secPill}<span class="${hCls}">${esc(hDisp)}</span> vs <span class="${aCls}">${esc(aDisp)}</span></div>
+        <div class="fx-teams">${secPill}<span class="${hCls}">${esc(f.homeTeam)}</span> vs <span class="${aCls}">${esc(f.awayTeam)}</span></div>
         <div class="fx-meta">${fmtD(f.date)}${divShort?` · ${esc(divShort)}`:""}${f.venue?` · ${esc(f.venue)}`:""}</div>
       </div>
       <div class="fx-right">${badge}</div>
