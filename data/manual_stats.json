@@ -1,6 +1,40 @@
 {
-  "note": "Manual player goal overrides for teams whose match sheets are not all submitted on England Hockey GMS. Applied by fetch_stats.py whenever manual goals exceed GMS goals for that season/team.",
+  "note": "Manual player stat overrides and adjustments for 2026/27. Entries with 'goals' act as a minimum floor (e.g. Strollers while GMS match sheets are incomplete). Entries with 'goalDelta'/'appsDelta' apply relative +/- adjustments on top of live GMS stats.",
+  "backfillUntil": "2026-12-13",
   "overrides": [
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury 1",
+      "id": "1d24f712-f298-4d86-821d-840b5ef466ee",
+      "name": "Oscar Barnes",
+      "appsDelta": -2,
+      "goalDelta": -3,
+      "fgDelta": -3,
+      "note": "Reallocated 14/11 v Aldershot & Farnham (2G) and 21/11 v IOW (1G)"
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury 1",
+      "id": "943d21ce-c064-4224-ba16-1e7d8dfd16a4",
+      "name": "Andrew Cowling",
+      "appsDelta": 1,
+      "goalDelta": 2,
+      "fgDelta": 2,
+      "note": "14/11 v Aldershot & Farnham"
+    },
+    {
+      "season": "2026/27",
+      "section": "men",
+      "team": "Salisbury 1",
+      "id": "manual-salisbury-1-ben-malltezi",
+      "name": "Ben Malltezi",
+      "appsDelta": 1,
+      "goalDelta": 1,
+      "fgDelta": 1,
+      "note": "21/11 v IOW"
+    },
     {
       "season": "2026/27",
       "section": "men",
