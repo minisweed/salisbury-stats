@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#120b0c">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Salisbury Hockey Club – Player stats</title>
 <meta name="description" content="Salisbury Hockey Club adult league player stats, leaderboards, team comparisons, and weekly movers from England Hockey.">
 <meta property="og:title" content="Salisbury Hockey Club – Player Stats">
@@ -26,6 +29,7 @@ header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 #seasonSel{background:var(--panel);color:var(--ink);border:1px solid var(--line);font:600 .76rem Barlow,sans-serif;padding:3px 8px;cursor:pointer}
 h1{font:400 clamp(2.5rem,7.5vw,4.3rem)/.95 var(--disp);margin:2px 0 0;letter-spacing:.01em}
 #meta{color:var(--mute);font-size:.85rem;text-align:right}
+.meta-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 main{padding:22px 16px 56px}
 
 .brand{display:flex;align-items:center;gap:14px}
@@ -196,7 +200,10 @@ tr:hover .p-act,.p-act.active{opacity:1}
       <h1>Salisbury Hockey Club</h1>
     </div>
   </div>
-  <div id="meta">Loading…</div>
+  <div class="meta-wrap">
+    <div id="meta">Loading…</div>
+    <button class="btn-sm" id="refreshBtn" title="Fetch latest stats now">↻ Refresh</button>
+  </div>
 </div></header>
 
 <main class="in">
@@ -267,7 +274,7 @@ const label=p=>{const t=p.team.replace(/^Salisbury\s*/,""),n=parseInt(t);
   return isNaN(n)||/[a-z]/i.test(t.replace(/^\d+/,""))?t.replace(/^\d+\s*/,""):(p.section==="men"?"Men’s ":"Ladies’ ")+n+"s"};
 const gPerApp=r=>r.apps?r.goals/r.apps:0;
 const fmtRate=v=>v.toFixed(2);
-const fetchOpt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+const fetchOpt=u=>fetch(`${u}${u.includes("?")?"&":"?"}_=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
 
 function normalizePlayers(d){
   d.players.forEach(p=>{
@@ -818,9 +825,14 @@ function render(){
   });
 }
 
+let lastFetchAt=0,curIsDefault=true;
+
 async function loadSeason(file,isDefault){
+  curSeasonFile=file;
+  curIsDefault=isDefault;
   const [d,p]=await Promise.all([fetchOpt(file),isDefault?fetchOpt("data/prev_week.json"):Promise.resolve(null)]);
   if(!d){document.getElementById("meta").textContent="Stats couldn’t be loaded. Try again later.";return}
+  lastFetchAt=Date.now();
   data=normalizePlayers(d);
   prev=p?normalizePlayers(p):null;
   document.getElementById("season").textContent="Season "+d.season.replace("/","-20");
@@ -857,6 +869,20 @@ document.getElementById("shareBtn").onclick=async ()=>{
   try{await navigator.clipboard.writeText(location.href);btn.textContent="Copied!";setTimeout(()=>btn.textContent="Share view",1800)}
   catch{prompt("Copy link to share:",location.href)}
 };
+
+document.getElementById("refreshBtn").onclick=async ()=>{
+  const btn=document.getElementById("refreshBtn");
+  btn.textContent="Refreshing…";
+  btn.disabled=true;
+  await loadSeason(curSeasonFile,curIsDefault);
+  btn.textContent="↻ Refresh";
+  btn.disabled=false;
+};
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&Date.now()-lastFetchAt>120000){
+    loadSeason(curSeasonFile,curIsDefault);
+  }
+});
 
 (async()=>{
   const manifest=await fetchOpt("data/seasons.json");
