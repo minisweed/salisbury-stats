@@ -224,6 +224,51 @@ tr:hover .p-act,.p-act.active{opacity:1}
 .modal-body table{min-width:560px}
 .modal-body tr.is-us td{background:rgba(124,38,41,.22);font-weight:700}
 
+.player-link{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.player-link:hover{color:var(--hi);text-decoration:underline}
+.btn-accent{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn-accent:hover{background:#962f33;border-color:var(--hi)}
+.pm-body{overflow:auto;padding:16px}
+.pm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.pm-kpi{background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.pm-kpi span{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.pm-kpi b{display:block;font:400 1.85rem/1.05 var(--disp);margin-top:2px;color:var(--ink)}
+.pm-kpi.accent b{color:var(--hi)}
+.pm-kpi small{display:block;font-size:.73rem;color:var(--mute);margin-top:2px}
+.pm-sec{font:400 1.05rem/1 var(--disp);letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.pm-tbl-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg)}
+.pm-tbl{width:100%;min-width:380px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.86rem}
+.pm-tbl th,.pm-tbl td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pm-tbl th:first-child,.pm-tbl td:first-child{text-align:left}
+.pm-tbl th{position:static;background:var(--panel2);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pm-tbl tr:last-child td{border-bottom:0}
+.pm-tbl tr.pm-tot td{background:rgba(124,38,41,.18);font-weight:700}
+.pm-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+.team-banner{background:linear-gradient(90deg,#251215 0%,var(--panel) 70%);border:1px solid var(--maroon);padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.tb-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:.86rem}
+.tb-pos{font:400 1.45rem/1 var(--disp);color:var(--hi);letter-spacing:.03em}
+.tb-div{font-weight:600;color:var(--ink)}
+.tb-rec{color:var(--mute);font-size:.82rem;font-variant-numeric:tabular-nums}
+
+.div-jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.div-jump button{font:600 .8rem Barlow,sans-serif;padding:5px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.div-jump button:hover{border-color:var(--hi);color:#fff}
+.div-jump b{color:var(--hi);font-weight:700}
+.div-cards{display:grid;gap:16px}
+.div-card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.div-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.div-card-head h3{font:400 1.35rem/1.05 var(--disp);letter-spacing:.03em;margin:2px 0 0;color:var(--ink)}
+.div-card-teams{display:flex;flex-wrap:wrap;gap:6px}
+.div-tbl-wrap{overflow-x:auto}
+.div-tbl{width:100%;min-width:520px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+.div-tbl th,.div-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.div-tbl th{position:static;background:var(--panel);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.div-tbl th:first-child,.div-tbl td:first-child{text-align:center;width:40px;color:var(--mute)}
+.div-tbl th:nth-child(2),.div-tbl td:nth-child(2){text-align:left}
+.div-tbl tr.is-us td{background:rgba(124,38,41,.24);font-weight:700;color:var(--ink)}
+.div-tbl tbody tr:last-child td{border-bottom:0}
+
 /* Mobile sort bar & card list (replaces wide table on <=700px) */
 .mob-sort{display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .mob-sort label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
@@ -339,6 +384,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
       <div class="seg" id="viewTabs" role="group" aria-label="View">
         <button data-v="players" aria-pressed="true">Players</button>
         <button data-v="teams" aria-pressed="false">Teams</button>
+        <button data-v="tables" aria-pressed="false">League Tables</button>
         <button data-v="fixtures" aria-pressed="false">Results &amp; Fixtures</button>
         <button data-v="history" aria-pressed="false">History</button>
       </div>
@@ -348,6 +394,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
   </div>
 
   <div class="pills" id="pills" role="group" aria-label="Team"></div>
+  <section id="teamBanner" class="team-banner" hidden></section>
 
   <section id="mySeason" class="my-card" hidden></section>
   <section id="compareBox" class="compare-box" hidden></section>
@@ -386,6 +433,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
     </div>
     <div class="mob-list" id="mobList"></div>
   </div>
+  <section id="tablesPanel" hidden></section>
   <section id="fixturesPanel" hidden></section>
   <section id="historyPanel" hidden></section>
   <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
@@ -419,6 +467,24 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
       <button class="btn-sm" id="installClose">Close</button>
     </div>
     <div style="padding:14px 16px;font-size:.9rem;line-height:1.5;color:var(--ink)" id="installBody"></div>
+  </div>
+</div>
+
+<div id="playerModal" class="modal-bg" hidden>
+  <div class="modal-card" style="max-width:680px" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <div class="modal-head" style="flex-wrap:wrap">
+      <div>
+        <div class="eye" id="pmSub" style="letter-spacing:.14em">Player Card</div>
+        <h2 id="pmName" style="font-size:1.85rem;margin-top:2px"></h2>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-sm btn-accent" id="pmPngBtn" title="Download shareable PNG image">↓ Save PNG</button>
+        <button class="btn-sm" id="pmPinBtn">☆ Pin</button>
+        <button class="btn-sm" id="pmCmpBtn">VS</button>
+        <button class="btn-sm" id="pmClose">Close</button>
+      </div>
+    </div>
+    <div class="pm-body" id="pmBody"></div>
   </div>
 </div>
 
@@ -473,7 +539,7 @@ function readUrlState(){
   const u=new URLSearchParams(location.search);
   if(["all","men","women"].includes(u.get("sec")))sec=u.get("sec");
   if(u.get("team"))team=u.get("team");
-  if(["players","teams","fixtures","history"].includes(u.get("view")))view=u.get("view");
+  if(["players","teams","tables","fixtures","history"].includes(u.get("view")))view=u.get("view");
   if(u.get("sort"))sortKey=u.get("sort");
   if(u.get("dir")==="1")dir=1; else if(u.get("dir")==="-1")dir=-1;
   else if(sortKey==="name"||sortKey==="top")dir=1;
@@ -507,11 +573,13 @@ function syncControls(){
   document.getElementById("cmpToggle").setAttribute("aria-pressed",cmpOpen);
   document.getElementById("q").value=query;
   document.getElementById("qClear").hidden=!query;
-  const isPlayers=view==="players",isFixtures=view==="fixtures",isHistory=view==="history";
+  const isPlayers=view==="players",isTables=view==="tables",isFixtures=view==="fixtures",isHistory=view==="history";
+  const isAlt=isTables||isFixtures||isHistory;
   document.getElementById("pills").hidden=!isPlayers;
   document.getElementById("searchWrap").hidden=!isPlayers;
-  document.getElementById("statsWrap").hidden=isFixtures||isHistory;
-  document.getElementById("tablePanel").hidden=isFixtures||isHistory;
+  document.getElementById("statsWrap").hidden=isAlt;
+  document.getElementById("tablePanel").hidden=isAlt;
+  document.getElementById("tablesPanel").hidden=!isTables;
   document.getElementById("fixturesPanel").hidden=!isFixtures;
   document.getElementById("historyPanel").hidden=!isHistory;
   document.getElementById("tableWrap").className=isPlayers?"wrap players-wrap":"wrap";
@@ -585,6 +653,7 @@ function buildPrevLookup(){
 function pills(){
   const seen={};
   data.players.filter(p=>sec==="all"||p.section===sec).forEach(p=>seen[p.label]=p.ord);
+  (data.teams||[]).filter(t=>sec==="all"||t.section===sec).forEach(t=>{if(seen[t.label]==null)seen[t.label]=t.ord;});
   const L=Object.keys(seen).sort((a,b)=>seen[a]-seen[b]);
   if(team!=="all"&&!L.includes(team))team="all";
   const el=document.getElementById("pills");
@@ -632,6 +701,7 @@ function renderMySeason(prevInfo){
         <span class="my-teams">${esc(me.t.join(", "))}</span>
       </div>
       <div class="my-actions">
+        <button class="btn-sm btn-accent" id="myCardBtn">Player card</button>
         <button class="btn-sm" id="myCopyBtn">Copy summary</button>
         <button class="btn-sm" id="myCmpBtn">Compare vs…</button>
         <button class="btn-sm" id="myUnpinBtn">Unpin</button>
@@ -656,6 +726,7 @@ function renderMySeason(prevInfo){
         </div>`).join("")}
       </div>
     </div>`;
+  document.getElementById("myCardBtn").onclick=()=>openPlayerModal(me.id);
   document.getElementById("myCopyBtn").onclick=e=>{
     const msg=`${me.name} (${me.t.join(", ")}) — ${me.goals} goal${me.goals===1?"":"s"} in ${me.apps} apps (${fmtRate(me.gapp)} G/App) · #${me.rank} in Salisbury HC (Top ${pct}%) · ${location.origin}${location.pathname}`;
     copyText(e.currentTarget,msg,"Copy summary");
@@ -666,7 +737,7 @@ function renderMySeason(prevInfo){
 
 function renderMovers(prevInfo){
   const box=document.getElementById("moversBox");
-  if(!prevInfo||!prevInfo.teamDiffValid||view==="fixtures"||view==="history"){box.hidden=true;return new Set()}
+  if(!prevInfo||!prevInfo.teamDiffValid||view==="tables"||view==="fixtures"||view==="history"){box.hidden=true;return new Set()}
   const cur=sortRows(aggregatePlayers(data.players,sec,team),"goals",-1);
   const scorers=[],firstGoals=[],debuts=[],climbers=[],cards=[],milestones=[];
   const moverIds=new Set();
@@ -770,7 +841,7 @@ function renderMovers(prevInfo){
 
 function renderShowdown(){
   const box=document.getElementById("showdownBox");
-  if(sec!=="all"||view==="fixtures"||view==="history"){box.hidden=true;return}
+  if(sec!=="all"||view==="tables"||view==="fixtures"||view==="history"){box.hidden=true;return}
   const allP=aggregatePlayers(data.players,"all","all");
   const menP=allP.filter(r=>r.section==="men"),womenP=allP.filter(r=>r.section==="women");
   const sum=(arr,f)=>arr.reduce((n,r)=>n+r[f],0);
@@ -823,7 +894,434 @@ function openDivModal(compId,teamName){
   document.getElementById("divModal").hidden=false;
 }
 
+function renderTeamBanner(prevInfo){
+  const box=document.getElementById("teamBanner");
+  if(view!=="players"||team==="all"){box.hidden=true;return;}
+  const st=teamStandingsMap()[team];
+  if(!st||!st.of){box.hidden=true;return;}
+  const divShort=st.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
+  const pt=prevInfo&&prevInfo.teamMap[st.label];
+  const lgeMv=pt&&pt.pos!==st.pos?(pt.pos>st.pos?` <span class="mv up">▲${pt.pos-st.pos}</span>`:` <span class="mv dn">▼${st.pos-pt.pos}</span>`):"";
+  const hasDiv=Boolean((data.divisions||{})[st.compId]);
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="tb-info">
+      <span class="tb-pos">#${st.pos}<span style="color:var(--mute);font-size:1rem">/${st.of}</span>${lgeMv}</span>
+      <span class="tb-div">${esc(st.label)} · ${esc(divShort)}</span>
+      <span class="tb-rec">P ${st.played} · ${st.won}W-${st.drawn}D-${st.lost}L · GF ${st.gf} · GA ${st.ga} · GD ${st.gd>0?"+"+st.gd:st.gd} · <b>${st.pts} pts</b></span>
+    </div>
+    ${hasDiv?`<button class="btn-sm btn-accent" id="tbDivBtn">View league table ↗</button>`:""}`;
+  const btn=document.getElementById("tbDivBtn");
+  if(btn)btn.onclick=()=>openDivModal(st.compId,st.label);
+}
+
+function renderLeagueTables(prevInfo){
+  const panel=document.getElementById("tablesPanel");
+  const divs=data.divisions||{};
+  const teamsArr=(data.teams||[])
+    .filter(t=>(sec==="all"||t.section===sec)&&t.compId&&divs[t.compId])
+    .sort((a,b)=>a.ord-b.ord);
+  if(!teamsArr.length){
+    panel.innerHTML=`<div class="panel" style="padding:20px;color:var(--mute)">League tables will appear automatically after the next scheduled stats update.</div>`;
+    return;
+  }
+  const byComp=[];
+  const seenComp={};
+  teamsArr.forEach(t=>{
+    if(!seenComp[t.compId]){
+      seenComp[t.compId]={compId:t.compId,div:divs[t.compId],section:t.section,ord:t.ord,teams:[]};
+      byComp.push(seenComp[t.compId]);
+    }
+    seenComp[t.compId].teams.push(t);
+  });
+
+  const jumpBtns=teamsArr.map(t=>{
+    const pt=prevInfo&&prevInfo.teamMap[t.label];
+    const lgeMv=pt&&pt.pos!==t.pos?(pt.pos>t.pos?`<span class="mv up">▲${pt.pos-t.pos}</span>`:`<span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
+    return `<button data-jump-div="div-${esc(t.compId)}">${esc(t.label)} <b>#${t.pos}/${t.of}</b>${lgeMv}</button>`;
+  }).join("");
+
+  const cardsHtml=byComp.map(g=>{
+    const secLbl=g.section==="men"?"Men’s":"Ladies’";
+    const teamBtns=g.teams.map(t=>`<button class="btn-sm" data-lt-team="${esc(t.label)}">${esc(t.label)} squad →</button>`).join("");
+    return `<article class="div-card" id="div-${esc(g.compId)}">
+      <div class="div-card-head">
+        <div>
+          <div class="eye" style="letter-spacing:.14em">${secLbl} · ${g.teams.map(t=>`${esc(t.label)} (#${t.pos}/${t.of})`).join(" & ")}</div>
+          <h3>${esc(g.div.name)}</h3>
+        </div>
+        <div class="div-card-teams">${teamBtns}</div>
+      </div>
+      <div class="div-tbl-wrap">
+        <table class="div-tbl">
+          <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+          <tbody>${g.div.rows.map(r=>`
+            <tr class="${r.us?"is-us":""}">
+              <td>${r.pos}</td>
+              <td>${esc(r.team)}${r.us?` <span class="tag-pill hi">SHC</span>`:""}</td>
+              <td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
+              <td>${r.gf}</td><td>${r.ga}</td><td>${r.gd>0?`+${r.gd}`:r.gd}</td><td><b>${r.pts}</b></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </article>`;
+  }).join("");
+
+  panel.innerHTML=`
+    <div class="strip-title"><span>League Standings (${byComp.length} division${byComp.length===1?"":"s"})</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a team badge to jump to its division</span></div>
+    <div class="div-jump">${jumpBtns}</div>
+    <div class="div-cards">${cardsHtml}</div>`;
+
+  panel.querySelectorAll("[data-jump-div]").forEach(b=>b.onclick=()=>{
+    const el=document.getElementById(b.dataset.jumpDiv);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  panel.querySelectorAll("[data-lt-team]").forEach(b=>b.onclick=()=>{
+    view="players";team=b.dataset.ltTeam;syncControls();pills();render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
 const seasonCache={};
+let activePlayerModalId="",activePlayerCardData=null;
+
+function buildPlayerCareerRows(id){
+  const list=seasonsList.length?seasonsList:[{slug:"cur",season:data.season,file:curSeasonFile}];
+  const rows=[];
+  list.forEach(s=>{
+    const d=(s.file===curSeasonFile||(curIsDefault&&s.season===data.season))?data:seasonCache[s.file];
+    if(!d)return;
+    const agg=aggregatePlayers(d.players,"all","all").find(r=>r.id===id);
+    if(agg)rows.push({season:d.season,file:s.file,isDef:s.file===(seasonsList[0]?seasonsList[0].file:curSeasonFile),...agg});
+  });
+  return rows;
+}
+
+function renderPlayerCareerSection(id){
+  const box=document.getElementById("pmCareerBox");
+  if(!box||activePlayerModalId!==id)return;
+  const rows=buildPlayerCareerRows(id);
+  if(activePlayerCardData)activePlayerCardData.careerRows=rows;
+  if(!rows.length){
+    box.innerHTML=`<div style="color:var(--mute);font-size:.84rem">No multi-season history available yet.</div>`;
+    return;
+  }
+  const tot={apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0};
+  rows.forEach(r=>["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>tot[f]+=r[f]));
+  const totGapp=tot.apps?tot.goals/tot.apps:0;
+  const z=v=>v?v:`<span class="z">0</span>`;
+  box.innerHTML=`
+    <div class="pm-tbl-wrap">
+      <table class="pm-tbl">
+        <thead><tr><th>Season</th><th style="text-align:left">Teams</th><th>Apps</th><th class="k-goals">Goals</th><th>G/App</th><th>G</th><th>Y</th><th>R</th></tr></thead>
+        <tbody>
+          ${rows.map(r=>`<tr>
+            <td><button class="team-link" data-pm-season="${esc(r.file)}" data-pm-def="${r.isDef?"1":"0"}">${esc(r.season)}</button></td>
+            <td style="text-align:left;color:var(--mute);font-size:.8rem">${esc(r.t.join(", "))}</td>
+            <td>${r.apps}</td>
+            <td class="k-goals">${r.goals}</td>
+            <td>${fmtRate(r.gapp)}</td>
+            <td>${z(r.green)}</td><td>${z(r.yellow)}</td><td>${z(r.red)}</td>
+          </tr>`).join("")}
+          ${rows.length>1?`<tr class="pm-tot">
+            <td>Career (${rows.length})</td>
+            <td style="text-align:left;color:var(--mute);font-size:.78rem">${tot.fg} FG · ${tot.pc} PC · ${tot.ps} PS</td>
+            <td>${tot.apps}</td>
+            <td class="k-goals">${tot.goals}</td>
+            <td>${fmtRate(totGapp)}</td>
+            <td>${z(tot.green)}</td><td>${z(tot.yellow)}</td><td>${z(tot.red)}</td>
+          </tr>`:""}
+        </tbody>
+      </table>
+    </div>`;
+  box.querySelectorAll("[data-pm-season]").forEach(b=>b.onclick=()=>{
+    const f=b.dataset.pmSeason,isDef=b.dataset.pmDef==="1";
+    document.getElementById("playerModal").hidden=true;
+    const sel=document.getElementById("seasonSel");
+    if(!sel.hidden)sel.value=f;
+    view="players";
+    loadSeason(f,isDef);
+  });
+}
+
+function downloadPlayerCardPng(info){
+  if(!info)return;
+  const W=1080,H=640;
+  const cv=document.createElement("canvas");
+  cv.width=W;cv.height=H;
+  const ctx=cv.getContext("2d");
+  if(!ctx)return;
+
+  const bgGrad=ctx.createLinearGradient(0,0,W,H);
+  bgGrad.addColorStop(0,"#1c0d10");
+  bgGrad.addColorStop(0.55,"#120b0c");
+  bgGrad.addColorStop(1,"#180d0f");
+  ctx.fillStyle=bgGrad;
+  ctx.fillRect(0,0,W,H);
+
+  const glow=ctx.createRadialGradient(180,100,20,180,100,480);
+  glow.addColorStop(0,"rgba(124,38,41,0.34)");
+  glow.addColorStop(1,"rgba(124,38,41,0)");
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle="#7c2629";
+  ctx.lineWidth=4;
+  ctx.strokeRect(18,18,W-36,H-36);
+  ctx.strokeStyle="#2f1d1f";
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(28,28,W-56,H-56);
+
+  // SHC shield crest
+  ctx.save();
+  ctx.translate(56,52);
+  ctx.beginPath();
+  ctx.moveTo(0,0);ctx.lineTo(64,0);ctx.lineTo(64,34);
+  ctx.quadraticCurveTo(64,56,32,70);
+  ctx.quadraticCurveTo(0,56,0,34);
+  ctx.closePath();
+  ctx.fillStyle="#7c2629";ctx.fill();
+  ctx.strokeStyle="#f2878b";ctx.lineWidth=3.5;ctx.stroke();
+  ctx.fillStyle="#f6efef";
+  ctx.font="700 26px 'Bebas Neue', Impact, sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("SHC",32,37);
+  ctx.restore();
+
+  // Eyebrow + Name + Teams
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#f2878b";
+  ctx.font="700 18px Barlow, system-ui, sans-serif";
+  ctx.fillText(`SALISBURY HOCKEY CLUB  ·  ${info.seasonLabel.toUpperCase()}`,142,76);
+
+  ctx.fillStyle="#f6efef";
+  let nameSize=64;
+  ctx.font=`400 ${nameSize}px 'Bebas Neue', Impact, sans-serif`;
+  while(ctx.measureText(info.name).width>860&&nameSize>38){
+    nameSize-=4;
+    ctx.font=`400 ${nameSize}px 'Bebas Neue', Impact, sans-serif`;
+  }
+  ctx.fillText(info.name,142,134);
+
+  ctx.fillStyle="#a89395";
+  ctx.font="600 22px Barlow, system-ui, sans-serif";
+  ctx.fillText(info.teamsLine,142,166);
+
+  // Divider
+  ctx.strokeStyle="#2f1d1f";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(56,192);ctx.lineTo(W-56,192);ctx.stroke();
+
+  // 4 KPI Tiles
+  const kpis=info.kpis;
+  const tileW=(W-112-36)/4,tileH=146,tileY=214;
+  kpis.forEach((k,i)=>{
+    const x=56+i*(tileW+12);
+    ctx.fillStyle="#1a1112";
+    ctx.fillRect(x,tileY,tileW,tileH);
+    ctx.strokeStyle=k.accent?"#7c2629":"#2f1d1f";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x,tileY,tileW,tileH);
+    ctx.fillStyle="#a89395";
+    ctx.font="700 15px Barlow, system-ui, sans-serif";
+    ctx.fillText(k.label.toUpperCase(),x+18,tileY+30);
+    ctx.fillStyle=k.accent?"#f2878b":"#f6efef";
+    ctx.font="400 58px 'Bebas Neue', Impact, sans-serif";
+    ctx.fillText(String(k.val),x+18,tileY+96);
+    ctx.fillStyle="#a89395";
+    ctx.font="500 16px Barlow, system-ui, sans-serif";
+    ctx.fillText(k.sub,x+18,tileY+126);
+  });
+
+  // Lower breakdown box (per-team split or career seasons)
+  const boxY=384,boxH=168;
+  ctx.fillStyle="#1a1112";
+  ctx.fillRect(56,boxY,W-112,boxH);
+  ctx.strokeStyle="#2f1d1f";ctx.lineWidth=1.5;
+  ctx.strokeRect(56,boxY,W-112,boxH);
+
+  ctx.fillStyle="#f2878b";
+  ctx.font="700 15px Barlow, system-ui, sans-serif";
+  ctx.fillText(info.lowerTitle.toUpperCase(),78,boxY+30);
+
+  const lines=info.lowerRows.slice(0,4);
+  lines.forEach((ln,i)=>{
+    const y=boxY+64+i*28;
+    ctx.fillStyle="#f6efef";
+    ctx.font="600 19px Barlow, system-ui, sans-serif";
+    ctx.textAlign="left";
+    ctx.fillText(ln.left,78,y);
+    ctx.fillStyle="#a89395";
+    ctx.textAlign="right";
+    ctx.fillText(ln.right,W-78,y);
+  });
+
+  // Footer
+  ctx.textAlign="left";
+  ctx.fillStyle="#a89395";
+  ctx.font="600 17px Barlow, system-ui, sans-serif";
+  ctx.fillText("hockey.dave-hillier.co.uk",56,H-42);
+  ctx.textAlign="right";
+  ctx.fillStyle="#5e4a4c";
+  ctx.font="500 16px Barlow, system-ui, sans-serif";
+  ctx.fillText("England Hockey League Stats",W-56,H-42);
+
+  const slug=info.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"player";
+  const sSlug=info.seasonSlug||"stats";
+  const a=document.createElement("a");
+  a.download=`shc-${slug}-${sSlug}.png`;
+  a.href=cv.toDataURL("image/png");
+  a.click();
+}
+
+async function openPlayerModal(id){
+  activePlayerModalId=id;
+  const clubList=sortRows(aggregatePlayers(data.players,"all","all"),"goals",-1);
+  const cur=clubList.find(r=>r.id===id);
+  const teamRows=data.players.filter(p=>p.id===id).sort((a,b)=>b.apps-a.apps||a.ord-b.ord||a.label.localeCompare(b.label));
+  const cachedCareer=buildPlayerCareerRows(id);
+  const fallback=cur||cachedCareer[0];
+  if(!fallback)return;
+
+  const isPin=id===pinnedId;
+  const secLabel=fallback.section==="men"?"Men’s":"Ladies’";
+  const seasonTxt=cur?`Season ${data.season.replace("/","-20")}`:"Club Career Archive";
+  document.getElementById("pmSub").textContent=`${secLabel} · ${seasonTxt}`;
+  document.getElementById("pmName").textContent=fallback.name;
+
+  const pinBtn=document.getElementById("pmPinBtn");
+  pinBtn.textContent=isPin?"★ Pinned":"☆ Pin";
+  pinBtn.hidden=!cur;
+  pinBtn.onclick=()=>{
+    pinnedId=pinnedId===id?"":id;
+    if(pinnedId)localStorage.setItem(PIN_KEY,pinnedId);else localStorage.removeItem(PIN_KEY);
+    pinBtn.textContent=pinnedId===id?"★ Pinned":"☆ Pin";
+    render();
+  };
+
+  const cmpBtn=document.getElementById("pmCmpBtn");
+  cmpBtn.hidden=!cur||fallback.junior;
+  cmpBtn.onclick=()=>{
+    document.getElementById("playerModal").hidden=true;
+    if(!cmpOpen){cmpA=id;cmpOpen=true;}else if(cmpA!==id){cmpB=id;}
+    syncControls();render();
+    document.getElementById("compareBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+
+  const z=v=>v?v:`<span class="z">0</span>`;
+  let html="";
+  if(cur){
+    const pct=Math.max(1,Math.round((cur.rank/clubList.length)*100));
+    const secList=sortRows(aggregatePlayers(data.players,cur.section,"all"),"goals",-1);
+    const secMe=secList.find(r=>r.id===id);
+    html+=`
+      <div class="pm-kpis">
+        <div class="pm-kpi accent"><span>Goals</span><b>${cur.goals}</b><small>${cur.fg} open · ${cur.pc} PC · ${cur.ps} PS</small></div>
+        <div class="pm-kpi"><span>Appearances</span><b>${cur.apps}</b><small>${fmtRate(cur.gapp)} goals / app</small></div>
+        <div class="pm-kpi accent"><span>Club Rank</span><b>#${cur.rank}</b><small>of ${clubList.length} (Top ${pct}%)</small></div>
+        <div class="pm-kpi"><span>${secLabel} Rank</span><b>#${secMe?secMe.rank:"-"}</b><small>Cards: ${cur.green}G · ${cur.yellow}Y · ${cur.red}R</small></div>
+      </div>
+      <div class="pm-sec"><span>${esc(data.season)} Team Breakdown</span><span style="font:.74rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a team to view squad</span></div>
+      <div class="pm-tbl-wrap">
+        <table class="pm-tbl">
+          <thead><tr><th>Team</th><th>Apps</th><th class="k-goals">Goals</th><th>G/App</th><th>Open</th><th>PC</th><th>PS</th><th>G</th><th>Y</th><th>R</th></tr></thead>
+          <tbody>
+            ${teamRows.map((tr,idx)=>`<tr>
+              <td><button class="team-link" data-pm-team="${esc(tr.label)}">${esc(tr.label)}</button>${idx===0&&teamRows.length>1?` <span class="tag-pill">Default</span>`:""}</td>
+              <td>${tr.apps}</td>
+              <td class="k-goals">${tr.goals}</td>
+              <td>${fmtRate(tr.apps?tr.goals/tr.apps:0)}</td>
+              <td>${z(tr.fg)}</td><td>${z(tr.pc)}</td><td>${z(tr.ps)}</td>
+              <td>${z(tr.green)}</td><td>${z(tr.yellow)}</td><td>${z(tr.red)}</td>
+            </tr>`).join("")}
+            ${teamRows.length>1?`<tr class="pm-tot">
+              <td>Season Total</td>
+              <td>${cur.apps}</td>
+              <td class="k-goals">${cur.goals}</td>
+              <td>${fmtRate(cur.gapp)}</td>
+              <td>${z(cur.fg)}</td><td>${z(cur.pc)}</td><td>${z(cur.ps)}</td>
+              <td>${z(cur.green)}</td><td>${z(cur.yellow)}</td><td>${z(cur.red)}</td>
+            </tr>`:""}
+          </tbody>
+        </table>
+      </div>`;
+
+    const lowerRows=teamRows.length>1
+      ?teamRows.map(tr=>({left:tr.label+(tr===teamRows[0]?" (Default)":""),right:`${tr.apps} apps  ·  ${tr.goals} goal${tr.goals===1?"":"s"} (${tr.fg} FG, ${tr.pc} PC, ${tr.ps} PS)  ·  ${tr.green}G/${tr.yellow}Y/${tr.red}R`}))
+      :[
+        {left:"Goal Breakdown",right:`${cur.fg} Open Play  ·  ${cur.pc} Penalty Corner  ·  ${cur.ps} Penalty Stroke`},
+        {left:"Discipline",right:`${cur.green} Green  ·  ${cur.yellow} Yellow  ·  ${cur.red} Red`},
+        {left:"Section Standing",right:`#${secMe?secMe.rank:"-"} of ${secList.length} in ${secLabel}`}
+      ];
+    activePlayerCardData={
+      name:cur.name,
+      seasonLabel:seasonTxt,
+      seasonSlug:data.season.replace(/[^a-zA-Z0-9]+/g,"-"),
+      teamsLine:cur.t.join("  ·  "),
+      kpis:[
+        {label:"Goals",val:cur.goals,sub:`${cur.fg} FG · ${cur.pc} PC · ${cur.ps} PS`,accent:true},
+        {label:"Appearances",val:cur.apps,sub:`${teamRows.length} team${teamRows.length===1?"":"s"}`,accent:false},
+        {label:"Goals / App",val:fmtRate(cur.gapp),sub:`${cur.green}G · ${cur.yellow}Y · ${cur.red}R cards`,accent:false},
+        {label:"Club Rank",val:`#${cur.rank}`,sub:`Top ${pct}% of ${clubList.length}`,accent:true}
+      ],
+      lowerTitle:teamRows.length>1?`${data.season} Per-Team Split`:`${data.season} Season Summary`,
+      lowerRows
+    };
+  }else{
+    const tot={apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0};
+    cachedCareer.forEach(r=>["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>tot[f]+=r[f]));
+    const totGapp=tot.apps?tot.goals/tot.apps:0;
+    html+=`
+      <div class="pm-kpis">
+        <div class="pm-kpi accent"><span>Career Goals</span><b>${tot.goals}</b><small>${tot.fg} open · ${tot.pc} PC · ${tot.ps} PS</small></div>
+        <div class="pm-kpi"><span>Career Apps</span><b>${tot.apps}</b><small>${fmtRate(totGapp)} goals / app</small></div>
+        <div class="pm-kpi"><span>Seasons</span><b>${cachedCareer.length}</b><small>${cachedCareer.map(r=>r.season).join(", ")}</small></div>
+        <div class="pm-kpi"><span>Cards</span><b>${tot.green+tot.yellow+tot.red}</b><small>${tot.green}G · ${tot.yellow}Y · ${tot.red}R</small></div>
+      </div>`;
+    activePlayerCardData={
+      name:fallback.name,
+      seasonLabel:"All-Time Career Stats",
+      seasonSlug:"career",
+      teamsLine:[...new Set(cachedCareer.flatMap(r=>r.t))].join("  ·  "),
+      kpis:[
+        {label:"Career Goals",val:tot.goals,sub:`${tot.fg} FG · ${tot.pc} PC · ${tot.ps} PS`,accent:true},
+        {label:"Career Apps",val:tot.apps,sub:`Across ${cachedCareer.length} seasons`,accent:false},
+        {label:"Goals / App",val:fmtRate(totGapp),sub:`${tot.green}G · ${tot.yellow}Y · ${tot.red}R cards`,accent:false},
+        {label:"Seasons",val:cachedCareer.length,sub:cachedCareer.map(r=>r.season).slice(0,3).join(", "),accent:true}
+      ],
+      lowerTitle:"Season-by-Season Record",
+      lowerRows:cachedCareer.map(r=>({left:`${r.season}  (${r.t.join(", ")})`,right:`${r.apps} apps  ·  ${r.goals} goal${r.goals===1?"":"s"}  ·  ${fmtRate(r.gapp)} G/App`}))
+    };
+  }
+
+  html+=`<div class="pm-sec"><span>Season-by-Season Career</span></div><div id="pmCareerBox"><div style="color:var(--mute);font-size:.84rem">Loading career seasons…</div></div>`;
+  const bodyEl=document.getElementById("pmBody");
+  bodyEl.innerHTML=html;
+  bodyEl.querySelectorAll("[data-pm-team]").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.pmTeam;
+    document.getElementById("playerModal").hidden=true;
+    if(sec!=="all"&&cur&&cur.section!==sec)sec="all";
+    view="players";team=t;syncControls();pills();render();
+  });
+
+  document.getElementById("pmPngBtn").onclick=()=>{
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>downloadPlayerCardPng(activePlayerCardData));
+    else downloadPlayerCardPng(activePlayerCardData);
+  };
+
+  document.getElementById("playerModal").hidden=false;
+
+  const list=seasonsList.length?seasonsList:[{slug:"cur",season:data.season,file:curSeasonFile}];
+  const missing=list.filter(s=>s.file!==curSeasonFile&&!(curIsDefault&&s.season===data.season)&&!seasonCache[s.file]);
+  if(missing.length){
+    await Promise.all(missing.map(async s=>{
+      const d=await fetchOpt(s.file);
+      if(d)seasonCache[s.file]=normalizePlayers(d);
+    }));
+  }
+  renderPlayerCareerSection(id);
+}
+
 let histSort="goals",histDir=-1,histQuery="";
 
 async function renderHistory(){
@@ -902,7 +1400,7 @@ async function renderHistory(){
           <thead><tr>${HCOLS.map(([c,l])=>`<th class="k-${c}" aria-sort="${c===histSort?(histDir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-hk="${c}">${l}</button>`}</th>`).join("")}</tr></thead>
           <tbody>${allTime.slice(0,250).map(r=>`<tr>
             <td>${r.rank}</td>
-            <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr">${esc(r.name)}</span>`:esc(r.name)}<small>${esc(r.teams)}</small></div></div></td>
+            <td><div class="p-cell"><div class="p-main"><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}">${esc(r.name)}</button><small>${esc(r.teams)}</small></div></div></td>
             <td>${r.sn}</td><td>${r.apps}</td><td class="k-goals">${r.goals}</td><td>${fmtRate(r.gapp)}</td>
             <td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
             <td>${z(r.green)}</td><td>${z(r.yellow)}</td><td>${z(r.red)}</td>
@@ -913,7 +1411,7 @@ async function renderHistory(){
         <div class="mob-card">
           <div class="mob-top">
             <div class="mob-id">
-              <div class="mob-name-row"><span class="mob-rank">#${r.rank}</span><span>${esc(r.name)}</span><span class="tag-pill">${r.sn} ${r.sn>1?"seasons":"season"}</span></div>
+              <div class="mob-name-row"><span class="mob-rank">#${r.rank}</span><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}">${esc(r.name)}</button><span class="tag-pill">${r.sn} ${r.sn>1?"seasons":"season"}</span></div>
               <div class="mob-sub">${esc(r.teams)}</div>
             </div>
             <div class="mob-stat-col"><div class="mob-big">${r.goals}</div><div class="mob-rate">${r.apps} apps · ${fmtRate(r.gapp)}/g</div></div>
@@ -931,6 +1429,7 @@ async function renderHistory(){
   panel.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{
     const c=b.dataset.hk;histDir=c===histSort?-histDir:(c==="name"?1:-1);histSort=c;renderHistory();
   });
+  panel.querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>openPlayerModal(b.dataset.player));
   const hq=document.getElementById("histQ");
   if(hq)hq.oninput=e=>{
     histQuery=e.target.value;
@@ -1156,9 +1655,10 @@ function buildTeamRows(){
     const topArr=Object.values(t.scorers).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name));
     const topSc=topArr[0]&&topArr[0].goals>0?`${topArr[0].name} (${topArr[0].goals})`:"—";
     const st=stMap[t.name];
+    const noPlayerStats=t.players.size===0&&Boolean(st&&st.played>0);
     return {
-      name:t.name,ord:t.ord,section:t.section,squad:t.players.size,
-      apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
+      name:t.name,ord:t.ord,section:t.section,squad:t.players.size,noPlayerStats,
+      apps:t.apps,goals:noPlayerStats?st.gf:t.goals,gapp:t.apps?t.goals/t.apps:0,
       fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
       green:t.green,yellow:t.yellow,red:t.red,cards:(t.green||0)+(t.yellow||0)*2+(t.red||0)*5,
       division:st?st.division:"",compId:st?st.compId:"",pos:st?st.pos:999,of:st?st.of:0,
@@ -1186,6 +1686,7 @@ function renderMobSort(cols){
 }
 
 function wireRowActions(){
+  document.querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>openPlayerModal(b.dataset.player));
   document.querySelectorAll("[data-subteam]").forEach(b=>b.onclick=()=>{
     const t=b.dataset.subteam;
     team=team===t?"all":t;
@@ -1217,7 +1718,13 @@ function render(){
   renderCompare();
   const moverIds=renderMovers(prevInfo);
   renderShowdown();
+  renderTeamBanner(prevInfo);
 
+  if(view==="tables"){
+    document.getElementById("awardsBox").hidden=true;
+    renderLeagueTables(prevInfo);
+    return;
+  }
   if(view==="fixtures"){
     document.getElementById("awardsBox").hidden=true;
     renderFixtures();
@@ -1258,16 +1765,16 @@ function render(){
         const dash=`<span class="z">—</span>`;
         const pt=prevInfo&&prevInfo.teamMap[t.name];
         const lgeMv=pt&&t.of&&pt.pos!==t.pos?(pt.pos>t.pos?` <span class="mv up">▲${pt.pos-t.pos}</span>`:` <span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
-        const posCell=t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}" title="View full division table">${t.pos}<span class="z">/${t.of}</span>${lgeMv}</button>`:`${t.pos}<span class="z">/${t.of}</span>${lgeMv}`):dash;
+        const posCell=t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}" title="View full division table">${t.pos}<span class="z">/${t.of}</span>${lgeMv} <span style="font-size:.7rem;color:var(--hi)">↗</span></button>`:`${t.pos}<span class="z">/${t.of}</span>${lgeMv}`):dash;
         return `<tr>
           <td>${t.rank}</td>
           <td><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button><small>${esc(divShort)}${t.played?` · ${t.won}W-${t.drawn}D-${t.lost}L`:""}</small></td>
           <td>${posCell}</td>
           <td>${t.of?t.played:dash}</td>
           <td>${t.of?`<b>${t.lpts}</b>`:dash}</td>
-          <td class="k-goals">${t.goals}<small>${share}% of ${sec==="all"?"club":"section"}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td>
+          <td class="k-goals">${t.goals}<small>${t.noPlayerStats?`${share}% · League GF`:`${share}% of ${sec==="all"?"club":"section"}`}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td>
           <td>${t.of?t.ga:dash}</td><td>${t.of?fmtRate(t.gag):dash}</td><td>${t.of?(t.gd>0?`+${t.gd}`:t.gd):dash}</td>
-          <td>${t.squad}</td>
+          <td>${t.noPlayerStats?dash:t.squad}</td>
           <td style="text-align:left;color:var(--mute);font-size:.84rem">${esc(t.top)}</td>
           <td>${z(t.green)}</td><td>${z(t.yellow)}</td><td>${z(t.red)}</td>
         </tr>`;
@@ -1297,7 +1804,7 @@ function render(){
         :`Squad ${t.squad} · ${t.apps} apps · ${fmtRate(t.gapp)} G/App`;
       let teamStatHtml="";
       if(posBtn){
-        teamStatHtml=`${posBtn}<div class="mob-rate">${t.goals} goals (${share}%)</div>`;
+        teamStatHtml=`${posBtn}<div class="mob-rate">${t.goals} goals${t.noPlayerStats?" (Lge GF)":` (${share}%)`}</div>`;
       }else if(sortKey==="apps"){
         teamStatHtml=`<div class="mob-big">${t.apps}</div><div class="mob-rate">apps · ${t.goals}G (${share}%)</div>`;
       }else if(sortKey==="gapp"){
@@ -1305,7 +1812,7 @@ function render(){
       }else if(sortKey==="cards"){
         teamStatHtml=`<div class="mob-big">${t.green+t.yellow+t.red}</div><div class="mob-rate">cards · ${t.goals}G</div>`;
       }else{
-        teamStatHtml=`<div class="mob-big">${t.goals}</div><div class="mob-rate">${t.goals} goals (${share}%)</div>`;
+        teamStatHtml=`<div class="mob-big">${t.goals}</div><div class="mob-rate">${t.goals} goals${t.noPlayerStats?" (Lge GF)":` (${share}%)`}</div>`;
       }
       return `<div class="mob-card">
         <div class="mob-top">
@@ -1352,6 +1859,10 @@ function render(){
     const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"?1:-1);sortKey=c;render();
   });
 
+  const emptySt=team!=="all"&&!allUnfiltered.length?teamStandingsMap()[team]:null;
+  const emptyPlayersMsg=emptySt&&emptySt.played>0&&!ql&&!moversOnly
+    ?`Individual player stats aren’t currently published on England Hockey GMS for ${esc(team)} (${emptySt.played} played, ${emptySt.gf} league goals) — standings &amp; fixtures are available under Teams and Results &amp; Fixtures.`
+    :"No players match.";
   const usePrev=prevInfo&&prevInfo.teamDiffValid;
   document.getElementById("body").innerHTML=R.length?R.map(r=>{
     const pr=usePrev?prevInfo.viewById[r.id]:null;
@@ -1382,7 +1893,7 @@ function render(){
     }
     return `<tr data-id="${esc(r.id)}" class="${isPin?"is-pinned":""} ${isHl?"is-hl":""}">
       <td>${r.rank}${mv}</td>
-      <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr" title="Name hidden to protect a junior player’s privacy">${esc(r.name)}</span>`:esc(r.name)}${badge}<small>${teamLinks}</small></div>${actions}</div></td>
+      <td><div class="p-cell"><div class="p-main"><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}"${r.junior?` title="Name hidden to protect a junior player’s privacy"`:""}>${esc(r.name)}</button>${badge}<small>${teamLinks}</small></div>${actions}</div></td>
       <td>${r.apps}${dA}</td>
       <td class="k-goals">${r.goals}${dG}</td>
       <td>${fmtRate(r.gapp)}</td>
@@ -1390,7 +1901,7 @@ function render(){
       <td>${z(r.green)}${dC("green")}</td><td>${z(r.yellow)}${dC("yellow")}</td><td>${z(r.red)}${dC("red")}</td>
     </tr>`;
   }).join("")
-  :`<tr><td colspan="11" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
+  :`<tr><td colspan="11" style="text-align:center;color:var(--mute);white-space:normal;padding:18px 14px">${emptyPlayersMsg}</td></tr>`;
 
   renderMobSort(MOB_PCOLS);
   document.getElementById("mobList").innerHTML=R.length?R.map(r=>{
@@ -1430,7 +1941,7 @@ function render(){
     return `<div data-id="${esc(r.id)}" class="mob-card${isPin?" is-pinned":""}${isHl?" is-hl":""}">
       <div class="mob-top">
         <div class="mob-id">
-          <div class="mob-name-row"><span class="mob-rank">#${r.rank}${mv}</span>${r.junior?`<span class="jr">${esc(r.name)}</span>`:`<span>${esc(r.name)}</span>`}${badge}</div>
+          <div class="mob-name-row"><span class="mob-rank">#${r.rank}${mv}</span><button class="player-link${r.junior?" jr":""}" data-player="${esc(r.id)}">${esc(r.name)}</button>${badge}</div>
           <div class="mob-sub">${teamLinks}${actions}</div>
         </div>
         <div class="mob-stat-col">
@@ -1440,7 +1951,7 @@ function render(){
       </div>
       ${gBits.length||cardChips?`<div class="mob-foot"><span>${gBits.length?gBits.join(" · "):"No goals"}</span>${cardChips?`<span class="mob-cards-pills">${cardChips}</span>`:""}</div>`:""}
     </div>`;
-  }).join(""):`<div class="mob-card" style="text-align:center;color:var(--mute)">No players match.</div>`;
+  }).join(""):`<div class="mob-card" style="text-align:center;color:var(--mute)">${emptyPlayersMsg}</div>`;
 
   wireRowActions();
 }
@@ -1508,7 +2019,9 @@ document.getElementById("divModalClose").onclick=()=>document.getElementById("di
 document.getElementById("divModal").onclick=e=>{if(e.target.id==="divModal")document.getElementById("divModal").hidden=true};
 document.getElementById("installClose").onclick=()=>document.getElementById("installModal").hidden=true;
 document.getElementById("installModal").onclick=e=>{if(e.target.id==="installModal")document.getElementById("installModal").hidden=true};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("divModal").hidden=true;document.getElementById("installModal").hidden=true;}});
+document.getElementById("pmClose").onclick=()=>document.getElementById("playerModal").hidden=true;
+document.getElementById("playerModal").onclick=e=>{if(e.target.id==="playerModal")document.getElementById("playerModal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("divModal").hidden=true;document.getElementById("installModal").hidden=true;document.getElementById("playerModal").hidden=true;}});
 
 (function initInstall(){
   const btn=document.getElementById("installBtn");
