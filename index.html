@@ -7,6 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHC Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Salisbury Hockey Club – Player stats</title>
 <meta name="description" content="Salisbury Hockey Club adult league player stats, leaderboards, team comparisons, and weekly movers from England Hockey.">
 <meta property="og:title" content="Salisbury Hockey Club – Player Stats">
@@ -181,6 +186,90 @@ tr:hover .p-act,.p-act.active{opacity:1}
 .t-goal-bar{width:64px;height:4px;background:var(--bg);border:1px solid var(--line);margin:3px 0 0 auto;overflow:hidden}
 .t-goal-fill{height:100%;background:var(--hi)}
 
+.tag-pill{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.tag-pill.hi{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.tag-pill.gr{border-color:var(--gr);color:var(--gr)}
+.tag-pill.cy{border-color:var(--cy);color:var(--cy)}
+
+.showdown{background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin-bottom:18px}
+.sd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.sd-item{font-size:.82rem}
+.sd-top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:5px}
+.sd-bar{height:8px;background:var(--bg);border:1px solid var(--line);display:flex;overflow:hidden}
+.sd-m{background:var(--cy)}
+.sd-w{background:var(--hi)}
+.sd-sub{color:var(--mute);font-size:.74rem;margin-top:4px}
+
+.pos-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:3px 8px;font:600 .82rem Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.pos-btn:hover{border-color:var(--hi);color:var(--hi)}
+
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.fx-card{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.fx-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.fx-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.fx-teams{font-size:.9rem;font-weight:600}
+.fx-us{color:var(--hi)}
+.fx-meta{font-size:.75rem;color:var(--mute);margin-top:2px}
+.fx-right{display:flex;align-items:center;gap:8px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.fx-score{font:400 1.45rem/1 var(--disp);letter-spacing:.03em}
+.res-pill{font-size:.68rem;font-weight:700;padding:2px 6px;border:1px solid var(--line);text-transform:uppercase}
+.res-pill.w{border-color:var(--gr);color:var(--gr)}
+.res-pill.d{border-color:var(--ye);color:var(--ye)}
+.res-pill.l{border-color:var(--rd);color:var(--rd)}
+
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{background:var(--panel);border:1px solid var(--maroon);width:100%;max-width:740px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal-body{overflow:auto;padding:0 12px 12px}
+.modal-body table{min-width:560px}
+.modal-body tr.is-us td{background:rgba(124,38,41,.22);font-weight:700}
+
+/* Mobile sort bar & card list (replaces wide table on <=700px) */
+.mob-sort{display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.mob-sort label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.mob-sort-ctl{display:flex;align-items:center;gap:6px}
+.mob-sort select{background:var(--bg);color:var(--ink);border:1px solid var(--line);font:600 .84rem Barlow,sans-serif;padding:5px 8px}
+.mob-list{display:none}
+.mob-card{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.mob-card:last-child{border-bottom:0}
+.mob-card.is-pinned{background:#2a1619}
+.mob-card.is-hl{outline:1px solid var(--hi);outline-offset:-1px}
+.mob-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mob-id{min-width:0;flex:1}
+.mob-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-weight:600;font-size:.96rem}
+.mob-rank{color:var(--mute);font-variant-numeric:tabular-nums;font-size:.86rem}
+.mob-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:.76rem;color:var(--mute)}
+.mob-stat-col{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.mob-big{font:400 1.7rem/.95 var(--disp);color:var(--hi);letter-spacing:.02em}
+.mob-rate{font-size:.74rem;color:var(--mute);margin-top:2px}
+.mob-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(47,29,31,.65);font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.mob-cards-pills{display:inline-flex;align-items:center;gap:8px}
+.mob-dot{display:inline-flex;align-items:center;gap:4px}
+.mob-dot i{display:inline-block;width:7px;height:10px;border-radius:1.5px;background:var(--c)}
+
+@media (max-width:700px){
+  header{padding:16px 0 14px}
+  header .in{align-items:flex-start}
+  .meta-wrap{justify-content:flex-start}
+  #meta{text-align:left;font-size:.78rem}
+  main{padding:14px 12px 44px}
+  .tabs button,.seg button{padding:9px 12px;font-size:1rem}
+  .pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+  .pills button{flex-shrink:0;padding:5px 11px;font-size:.8rem}
+  .search-wrap{max-width:none;flex:1 1 100%}
+  .cards-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .award{padding:10px 11px}
+  .award-v{font-size:1.3rem}
+  .stats{grid-template-columns:repeat(6,1fr)}
+  .stats>div:nth-child(1),.stats>div:nth-child(2){grid-column:span 3}
+  .stats>div:nth-child(3),.stats>div:nth-child(4),.stats>div:nth-child(5){grid-column:span 2;padding:10px 10px}
+  .stats b{font-size:2rem}
+  .stats .goals b{font-size:2.4rem}
+  .wrap{display:none}
+  .mob-sort{display:flex}
+  .mob-list{display:block}
+}
+
 .note{color:var(--mute);font-size:.8rem;margin-top:14px}
 [hidden]{display:none !important}
 </style>
@@ -217,6 +306,7 @@ tr:hover .p-act,.p-act.active{opacity:1}
       <div class="seg" id="viewTabs" role="group" aria-label="View">
         <button data-v="players" aria-pressed="true">Players</button>
         <button data-v="teams" aria-pressed="false">Teams</button>
+        <button data-v="fixtures" aria-pressed="false">Results &amp; Fixtures</button>
       </div>
       <button class="chip" id="cmpToggle" aria-pressed="false">Compare</button>
       <button class="chip" id="shareBtn" title="Copy link to current view">Share view</button>
@@ -228,14 +318,15 @@ tr:hover .p-act,.p-act.active{opacity:1}
   <section id="mySeason" class="my-card" hidden></section>
   <section id="compareBox" class="compare-box" hidden></section>
   <section id="moversBox" class="movers-box" hidden></section>
+  <section id="showdownBox" class="showdown" hidden></section>
   <section id="awardsBox" hidden></section>
 
-  <div class="stats-wrap">
+  <div class="stats-wrap" id="statsWrap">
     <div class="stats" id="stats"></div>
     <div class="split-bar-box" id="splitBar" hidden></div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="tablePanel">
     <div class="panel-head">
       <div class="panel-title-wrap">
         <h2 id="title">All teams</h2>
@@ -252,9 +343,36 @@ tr:hover .p-act,.p-act.active{opacity:1}
         <tbody id="body"></tbody>
       </table>
     </div>
+    <div class="mob-sort" id="mobSort">
+      <label for="mobSortSel">Sort by</label>
+      <div class="mob-sort-ctl">
+        <select id="mobSortSel"></select>
+        <button class="btn-sm" id="mobSortDir" aria-label="Toggle sort direction">↓</button>
+      </div>
+    </div>
+    <div class="mob-list" id="mobList"></div>
   </div>
+  <section id="fixturesPanel" hidden></section>
   <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
 </main>
+
+<div id="divModal" class="modal-bg" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="divModalTitle">
+    <div class="modal-head">
+      <div>
+        <div class="eye" id="divModalSub" style="letter-spacing:.14em">Division Table</div>
+        <h2 id="divModalTitle" style="font-size:1.4rem;margin-top:2px"></h2>
+      </div>
+      <button class="btn-sm" id="divModalClose">Close</button>
+    </div>
+    <div class="modal-body">
+      <table>
+        <thead><tr><th style="text-align:center">#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+        <tbody id="divModalBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
 <script>
 const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"]];
@@ -264,7 +382,7 @@ const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
 const PIN_KEY="salisbury_pinned_player";
 
 let data=null,prev=null,seasonsList=[],curSeasonFile="data/stats.json";
-let sec="all",team="all",view="players",sortKey="goals",dir=-1,query="";
+let sec="all",team="all",view="players",sortKey="goals",dir=-1,query="",moversOnly=false;
 let pinnedId=localStorage.getItem(PIN_KEY)||"";
 let cmpOpen=false,cmpA="",cmpB="",hlId="";
 
@@ -301,11 +419,12 @@ function readUrlState(){
   const u=new URLSearchParams(location.search);
   if(["all","men","women"].includes(u.get("sec")))sec=u.get("sec");
   if(u.get("team"))team=u.get("team");
-  if(["players","teams"].includes(u.get("view")))view=u.get("view");
+  if(["players","teams","fixtures"].includes(u.get("view")))view=u.get("view");
   if(u.get("sort"))sortKey=u.get("sort");
   if(u.get("dir")==="1")dir=1; else if(u.get("dir")==="-1")dir=-1;
   else if(sortKey==="name"||sortKey==="top")dir=1;
   if(u.get("q"))query=u.get("q");
+  if(u.get("movers")==="1")moversOnly=true;
   if(u.get("c1"))cmpA=u.get("c1");
   if(u.get("c2"))cmpB=u.get("c2");
   if(cmpA||cmpB)cmpOpen=true;
@@ -319,6 +438,7 @@ function writeUrlState(){
   if(sortKey!=="goals")u.set("sort",sortKey);
   if(dir!==(sortKey==="name"||sortKey==="top"?1:-1))u.set("dir",String(dir));
   if(query)u.set("q",query);
+  if(moversOnly)u.set("movers","1");
   if(cmpOpen&&cmpA)u.set("c1",cmpA);
   if(cmpOpen&&cmpB)u.set("c2",cmpB);
   const qs=u.toString();
@@ -331,9 +451,12 @@ function syncControls(){
   document.getElementById("cmpToggle").setAttribute("aria-pressed",cmpOpen);
   document.getElementById("q").value=query;
   document.getElementById("qClear").hidden=!query;
-  const isPlayers=view==="players";
+  const isPlayers=view==="players",isFixtures=view==="fixtures";
   document.getElementById("pills").hidden=!isPlayers;
   document.getElementById("searchWrap").hidden=!isPlayers;
+  document.getElementById("statsWrap").hidden=isFixtures;
+  document.getElementById("tablePanel").hidden=isFixtures;
+  document.getElementById("fixturesPanel").hidden=!isFixtures;
   document.getElementById("tableWrap").className=isPlayers?"wrap players-wrap":"wrap";
   document.getElementById("mainTable").className=isPlayers?"players-table":"teams-table";
 }
@@ -376,12 +499,17 @@ function buildPrevLookup(){
   const allPrev=aggregatePlayers(prev.players,"all","all");
   const byId={};
   allPrev.forEach(r=>byId[r.id]=r);
+  const goalPrev=sortRows(aggregatePlayers(prev.players,sec,team),"goals",-1);
+  const goalRankMap={};
+  goalPrev.forEach(r=>goalRankMap[r.id]=r.rank);
   const rankMap={};
   if(view==="players"){
     const filteredPrev=sortRows(aggregatePlayers(prev.players,sec,team),sortKey,dir);
     filteredPrev.forEach(r=>rankMap[r.id]=r.rank);
   }
-  return {byId,rankMap};
+  const teamMap={};
+  (prev.teams||[]).forEach(t=>teamMap[t.label]=t);
+  return {byId,goalRankMap,rankMap,teamMap};
 }
 
 function pills(){
@@ -468,15 +596,23 @@ function renderMySeason(prevInfo){
 
 function renderMovers(prevInfo){
   const box=document.getElementById("moversBox");
-  if(!prevInfo){box.hidden=true;return}
-  const cur=aggregatePlayers(data.players,sec,team);
-  const scorers=[],cards=[],milestones=[];
+  if(!prevInfo||view==="fixtures"){box.hidden=true;return new Set()}
+  const cur=sortRows(aggregatePlayers(data.players,sec,team),"goals",-1);
+  const scorers=[],firstGoals=[],debuts=[],climbers=[],cards=[],milestones=[];
+  const moverIds=new Set();
+
   cur.forEach(r=>{
     const p=prevInfo.byId[r.id];
     const dg=r.goals-(p?p.goals:0);
     const da=r.apps-(p?p.apps:0);
     const dGreen=r.green-(p?p.green:0),dYellow=r.yellow-(p?p.yellow:0),dRed=r.red-(p?p.red:0);
+    if(dg>0||da>0||dGreen>0||dYellow>0||dRed>0||!p)moverIds.add(r.id);
+
     if(dg>0)scorers.push({name:r.name,team:r.t[0],dg});
+    if(p&&p.goals===0&&r.goals>0)firstGoals.push(`${r.name} (${r.t[0]})`);
+    if(!p)debuts.push(`${r.name} (${r.t[0]})`);
+    const prRank=prevInfo.goalRankMap[r.id];
+    if(prRank&&prRank>r.rank)climbers.push({name:r.name,jump:prRank-r.rank,from:prRank,to:r.rank});
     if(dGreen>0||dYellow>0||dRed>0)cards.push({name:r.name,g:dGreen,y:dYellow,r:dRed});
     if(p){
       [5,10,15,20,25].forEach(m=>{
@@ -485,9 +621,39 @@ function renderMovers(prevInfo){
       });
     }
   });
-  if(!scorers.length&&!cards.length&&!milestones.length){box.hidden=true;return}
+
+  const cleanSheets=[],leagueClimbers=[];
+  (data.teams||[]).filter(t=>(sec==="all"||t.section===sec)&&(team==="all"||t.label===team)).forEach(t=>{
+    const pt=prevInfo.teamMap[t.label];
+    if(!pt)return;
+    if(t.played>pt.played&&t.ga===pt.ga)cleanSheets.push(t.label);
+    if(pt.pos>t.pos)leagueClimbers.push({name:t.label,jump:pt.pos-t.pos,from:pt.pos,to:t.pos});
+  });
+
+  if(!moverIds.size&&!cleanSheets.length&&!leagueClimbers.length){
+    box.hidden=true;
+    return moverIds;
+  }
+
   scorers.sort((a,b)=>b.dg-a.dg||a.name.localeCompare(b.name));
-  const topScorerStr=scorers.length?scorers.slice(0,3).map(s=>`${esc(s.name)} (+${s.dg})`).join(", "):"None logged yet";
+  climbers.sort((a,b)=>b.jump-a.jump||a.to-b.to);
+  leagueClimbers.sort((a,b)=>b.jump-a.jump||a.to-b.to);
+
+  const scorerTags=scorers.slice(0,4).map(s=>{
+    const tag=s.dg>=3?` <span class="tag-pill hi">HAT-TRICK</span>`:s.dg===2?` <span class="tag-pill">BRACE</span>`:"";
+    return `${esc(s.name)} (+${s.dg})${tag}`;
+  });
+  const topScorerStr=scorerTags.length?scorerTags.join(", "):"None logged yet";
+
+  const firstDebBits=[];
+  if(firstGoals.length)firstDebBits.push(`1st goal: ${firstGoals.slice(0,3).map(esc).join(", ")}`);
+  if(debuts.length)firstDebBits.push(`Debut: ${debuts.slice(0,3).map(esc).join(", ")}`);
+  const firstDebStr=firstDebBits.length?firstDebBits.join(" · "):"—";
+
+  const climbStr=climbers.length?climbers.slice(0,2).map(c=>`${esc(c.name)} (▲${c.jump}: #${c.from}→#${c.to})`).join(", "):"—";
+  const cleanStr=cleanSheets.length?cleanSheets.map(esc).join(", "):"—";
+  const lgeClimbStr=leagueClimbers.length?leagueClimbers.slice(0,2).map(c=>`${esc(c.name)} (▲${c.jump}: ${c.from}→${c.to})`).join(", "):"—";
+
   const cardStr=cards.length?cards.slice(0,4).map(c=>{
     const bits=[];if(c.g>0)bits.push(`${c.g}G`);if(c.y>0)bits.push(`${c.y}Y`);if(c.r>0)bits.push(`${c.r}R`);
     return `${esc(c.name)} (${bits.join("/")})`;
@@ -495,14 +661,141 @@ function renderMovers(prevInfo){
   const mileStr=milestones.length?milestones.slice(0,4).map(esc).join(", "):"—";
   const since=new Date(prev.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 
+  const tiles=[
+    `<div class="mover-item"><strong>Top Scorers</strong>${topScorerStr}</div>`,
+    firstGoals.length||debuts.length?`<div class="mover-item"><strong>First Goals &amp; Debuts</strong>${firstDebStr}</div>`:"",
+    climbers.length?`<div class="mover-item"><strong>Biggest Rank Climber</strong>${climbStr}</div>`:"",
+    cleanSheets.length?`<div class="mover-item"><strong>Clean Sheets</strong>${cleanStr}</div>`:"",
+    leagueClimbers.length?`<div class="mover-item"><strong>League Climbers</strong>${lgeClimbStr}</div>`:"",
+    `<div class="mover-item"><strong>Milestones &amp; Cards</strong>${milestones.length?mileStr+" · ":""}${cardStr}</div>`
+  ].filter(Boolean).join("");
+
   box.hidden=false;
   box.innerHTML=`
-    <div class="strip-title"><span>Weekend & Weekly Movers</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">vs ${since}</span></div>
-    <div class="movers-grid">
-      <div class="mover-item"><strong>Top Scorers This Week</strong>${topScorerStr}</div>
-      <div class="mover-item"><strong>New Cards</strong>${cardStr}</div>
-      <div class="mover-item"><strong>Milestones Hit</strong>${mileStr}</div>
+    <div class="strip-title">
+      <span>Weekend &amp; Weekly Movers <span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">vs ${since}</span></span>
+      <span class="tools">
+        ${moverIds.size?`<button class="chip" id="moversOnlyBtn" aria-pressed="${moversOnly}" style="padding:3px 9px;font-size:.75rem">Movers only (${moverIds.size})</button>`:""}
+        <button class="btn-sm" id="copyRoundupBtn">Copy weekly roundup</button>
+      </span>
+    </div>
+    <div class="movers-grid">${tiles}</div>`;
+
+  const mBtn=document.getElementById("moversOnlyBtn");
+  if(mBtn)mBtn.onclick=()=>{moversOnly=!moversOnly;view="players";syncControls();render()};
+  document.getElementById("copyRoundupBtn").onclick=e=>{
+    const lines=["Salisbury HC — Weekly Roundup"];
+    if(scorers.length)lines.push("Top Scorers: "+scorers.slice(0,4).map(s=>`${s.name} (+${s.dg}${s.dg>=3?" hat-trick":s.dg===2?" brace":""})`).join(", "));
+    if(firstGoals.length)lines.push("1st Goal of Season: "+firstGoals.slice(0,4).join(", "));
+    if(debuts.length)lines.push("Debuts: "+debuts.slice(0,4).join(", "));
+    if(climbers.length)lines.push("Biggest Climber: "+climbers.slice(0,2).map(c=>`${c.name} (+${c.jump} to #${c.to})`).join(", "));
+    if(cleanSheets.length)lines.push("Clean Sheets: "+cleanSheets.join(", "));
+    if(leagueClimbers.length)lines.push("League Climbers: "+leagueClimbers.slice(0,2).map(c=>`${c.name} (+${c.jump} to #${c.to})`).join(", "));
+    if(milestones.length)lines.push("Milestones: "+milestones.slice(0,4).join(", "));
+    lines.push(location.origin+location.pathname);
+    copyText(e.currentTarget,lines.join("\n"),"Copy weekly roundup");
+  };
+  return moverIds;
+}
+
+function renderShowdown(){
+  const box=document.getElementById("showdownBox");
+  if(sec!=="all"||view==="fixtures"){box.hidden=true;return}
+  const allP=aggregatePlayers(data.players,"all","all");
+  const menP=allP.filter(r=>r.section==="men"),womenP=allP.filter(r=>r.section==="women");
+  const sum=(arr,f)=>arr.reduce((n,r)=>n+r[f],0);
+  const mG=sum(menP,"goals"),wG=sum(womenP,"goals"),totG=Math.max(1,mG+wG);
+  const mPc=sum(menP,"pc"),wPc=sum(womenP,"pc");
+  const mPcPct=mG?Math.round((mPc/mG)*100):0,wPcPct=wG?Math.round((wPc/wG)*100):0;
+  const mCards=sum(menP,"green")+sum(menP,"yellow")+sum(menP,"red");
+  const wCards=sum(womenP,"green")+sum(womenP,"yellow")+sum(womenP,"red");
+
+  const teamsArr=data.teams||[];
+  const mTeams=teamsArr.filter(t=>t.section==="men"&&t.played>0),wTeams=teamsArr.filter(t=>t.section==="women"&&t.played>0);
+  const mGa=sum(mTeams,"ga"),mPl=sum(mTeams,"played"),wGa=sum(wTeams,"ga"),wPl=sum(wTeams,"played");
+  const hasGa=mPl>0&&wPl>0;
+  const mGag=mPl?mGa/mPl:0,wGag=wPl?wGa/wPl:0;
+
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="strip-title"><span>Section Showdown — Men’s vs Ladies’</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Club-wide split</span></div>
+    <div class="sd-grid">
+      <div class="sd-item">
+        <div class="sd-top"><span>Men’s: ${mG} goals</span><span>Ladies’: ${wG} goals</span></div>
+        <div class="sd-bar"><div class="sd-m" style="width:${(mG/totG)*100}%"></div><div class="sd-w" style="width:${(wG/totG)*100}%"></div></div>
+        <div class="sd-sub">${Math.round((mG/totG)*100)}% Men’s · ${Math.round((wG/totG)*100)}% Ladies’</div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-top"><span>Men’s PC: ${mPcPct}%</span><span>Ladies’ PC: ${wPcPct}%</span></div>
+        <div class="sd-bar"><div class="sd-m" style="width:${(mPcPct/Math.max(1,mPcPct+wPcPct))*100}%"></div><div class="sd-w" style="width:${(wPcPct/Math.max(1,mPcPct+wPcPct))*100}%"></div></div>
+        <div class="sd-sub">Penalty corner share (${mPc} vs ${wPc} PC goals)</div>
+      </div>
+      <div class="sd-item">
+        <div class="sd-top"><span>${hasGa?`Men’s GA/g: ${fmtRate(mGag)}`:`Men’s Cards: ${mCards}`}</span><span>${hasGa?`Ladies’ GA/g: ${fmtRate(wGag)}`:`Ladies’ Cards: ${wCards}`}</span></div>
+        <div class="sd-bar"><div class="sd-m" style="width:${hasGa?(mGag/Math.max(0.01,mGag+wGag))*100:(mCards/Math.max(1,mCards+wCards))*100}%"></div><div class="sd-w" style="width:${hasGa?(wGag/Math.max(0.01,mGag+wGag))*100:(wCards/Math.max(1,mCards+wCards))*100}%"></div></div>
+        <div class="sd-sub">${hasGa?`Goals conceded/game · ${mCards} vs ${wCards} cards`:`${menP.length} vs ${womenP.length} players`}</div>
+      </div>
     </div>`;
+}
+
+function openDivModal(compId,teamName){
+  const div=(data.divisions||{})[compId];
+  if(!div)return;
+  document.getElementById("divModalSub").textContent=teamName+" · Division Table";
+  document.getElementById("divModalTitle").textContent=div.name;
+  document.getElementById("divModalBody").innerHTML=div.rows.map(r=>`
+    <tr class="${r.us?"is-us":""}">
+      <td style="text-align:center">${r.pos}</td>
+      <td style="text-align:left">${esc(r.team)}${r.us?` <span class="tag-pill hi">SHC</span>`:""}</td>
+      <td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
+      <td>${r.gf}</td><td>${r.ga}</td><td>${r.gd>0?`+${r.gd}`:r.gd}</td><td><b>${r.pts}</b></td>
+    </tr>`).join("");
+  document.getElementById("divModal").hidden=false;
+}
+
+function renderFixtures(){
+  const panel=document.getElementById("fixturesPanel");
+  const fx=data.fixtures||{};
+  const res=(fx.results||[]).filter(f=>sec==="all"||f.section===sec);
+  const up=(fx.upcoming||[]).filter(f=>sec==="all"||f.section===sec);
+  if(!fx.results&&!fx.upcoming){
+    panel.innerHTML=`<div class="panel" style="padding:20px;color:var(--mute)">Results &amp; Fixtures will appear automatically after the next scheduled stats update.</div>`;
+    return;
+  }
+  const fmtD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):"";
+  const renderRow=(f,isRes)=>{
+    const hCls=f.homeUs?"fx-us":"",aCls=f.awayUs?"fx-us":"";
+    let badge="";
+    if(isRes&&f.homeScore!=null&&f.awayScore!=null){
+      let cls="d",lbl="D";
+      if(f.homeUs&&f.awayUs){cls="d";lbl="DERBY";}
+      else{
+        const us=f.homeUs?f.homeScore:f.awayScore,them=f.homeUs?f.awayScore:f.homeScore;
+        if(us>them){cls="w";lbl="W";}else if(us<them){cls="l";lbl="L";}
+      }
+      badge=`<span class="fx-score">${f.homeScore} – ${f.awayScore}</span><span class="res-pill ${cls}">${lbl}</span>`;
+    }else{
+      const status=f.status&&f.status!=="Active"&&f.status!=="Result"?`<span class="res-pill">${esc(f.status)}</span>`:"";
+      badge=`${status}<span class="tag-pill" style="margin:0">${esc(f.time||"TBC")}</span>`;
+    }
+    return `<div class="fx-row">
+      <div>
+        <div class="fx-teams"><span class="${hCls}">${esc(f.homeTeam)}</span> vs <span class="${aCls}">${esc(f.awayTeam)}</span></div>
+        <div class="fx-meta">${fmtD(f.date)}${f.venue?` · ${esc(f.venue)}`:""}</div>
+      </div>
+      <div class="fx-right">${badge}</div>
+    </div>`;
+  };
+  panel.innerHTML=`<div class="fx-grid">
+    <div class="fx-card">
+      <div class="strip-title" style="margin:0"><span>Latest Results</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">${res.length} matches</span></div>
+      <div class="fx-list">${res.length?res.map(f=>renderRow(f,true)).join(""):`<div style="color:var(--mute);font-size:.85rem">No recent results in this filter.</div>`}</div>
+    </div>
+    <div class="fx-card">
+      <div class="strip-title" style="margin:0"><span>Upcoming Fixtures</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">${up.length} scheduled</span></div>
+      <div class="fx-list">${up.length?up.map(f=>renderRow(f,false)).join(""):`<div style="color:var(--mute);font-size:.85rem">No upcoming fixtures listed yet.</div>`}</div>
+    </div>
+  </div>`;
 }
 
 function renderAwards(list){
@@ -545,7 +838,7 @@ function renderAwards(list){
     }
     hlId=b.dataset.id;
     render();
-    const row=document.querySelector(`tr[data-id="${CSS.escape(hlId)}"]`);
+    const row=[...document.querySelectorAll(`[data-id="${CSS.escape(hlId)}"]`)].find(el=>el.offsetParent!==null);
     if(row)row.scrollIntoView({behavior:"smooth",block:"center"});
   });
 }
@@ -679,10 +972,46 @@ function buildTeamRows(){
       apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
       fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
       green:t.green,yellow:t.yellow,red:t.red,
-      division:st?st.division:"",pos:st?st.pos:999,of:st?st.of:0,
+      division:st?st.division:"",compId:st?st.compId:"",pos:st?st.pos:999,of:st?st.of:0,
       played:st?st.played:0,won:st?st.won:0,drawn:st?st.drawn:0,lost:st?st.lost:0,
       ga:st?st.ga:0,gag:st?st.gag:0,gd:st?st.gd:0,lpts:st?st.pts:0
     };
+  });
+}
+
+function renderMobSort(cols){
+  const sel=document.getElementById("mobSortSel");
+  const dirBtn=document.getElementById("mobSortDir");
+  sel.innerHTML=cols.filter(([c])=>c!=="rank").map(([c,l])=>`<option value="${c}"${c===sortKey?" selected":""}>${esc(l)}</option>`).join("");
+  dirBtn.textContent=dir<0?"↓ High":"↑ Low";
+  if(sortKey==="name"||sortKey==="top")dirBtn.textContent=dir>0?"↑ A–Z":"↓ Z–A";
+  sel.onchange=()=>{
+    const c=sel.value;
+    dir=(c==="name"||c==="top"||c==="pos"||c==="ga"||c==="gag")?1:-1;
+    sortKey=c;
+    render();
+  };
+  dirBtn.onclick=()=>{dir=-dir;render()};
+}
+
+function wireRowActions(){
+  document.querySelectorAll("[data-subteam]").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.subteam;
+    team=team===t?"all":t;
+    pills();render();
+  });
+  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.pin;
+    pinnedId=pinnedId===id?"":id;
+    if(pinnedId)localStorage.setItem(PIN_KEY,pinnedId);else localStorage.removeItem(PIN_KEY);
+    render();
+  });
+  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.cmp;
+    if(!cmpOpen){cmpA=id;cmpOpen=true;}
+    else if(cmpA!==id){cmpB=id;}
+    syncControls();render();
+    document.getElementById("compareBox").scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 }
 
@@ -695,7 +1024,14 @@ function render(){
   const prevInfo=buildPrevLookup();
   renderMySeason(prevInfo);
   renderCompare();
-  renderMovers(prevInfo);
+  const moverIds=renderMovers(prevInfo);
+  renderShowdown();
+
+  if(view==="fixtures"){
+    document.getElementById("awardsBox").hidden=true;
+    renderFixtures();
+    return;
+  }
 
   const z=v=>v?v:`<span class="z">0</span>`;
   const k=sortKey;
@@ -705,7 +1041,7 @@ function render(){
     const T=buildTeamRows();
     sortRows(T,sortKey,dir);
     document.getElementById("title").textContent=(sec==="men"?"Men’s":sec==="women"?"Ladies’":"All")+" — Teams";
-    document.getElementById("countNote").textContent=`${T.length} teams · click a team to view squad`;
+    document.getElementById("countNote").textContent=`${T.length} teams · click team for squad or Pos for division table`;
     renderKPIs(T,true);
 
     document.getElementById("head").innerHTML=activeTCOLS.map(([c,l])=>{
@@ -717,16 +1053,20 @@ function render(){
     });
     const totalTeamGoals=T.reduce((n,t)=>n+t.goals,0);
     const maxTeamGoals=Math.max(1,...T.map(t=>t.goals));
+    const divs=data.divisions||{};
     document.getElementById("body").innerHTML=T.length?T.map(t=>{
       const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
       const barW=Math.round((t.goals/maxTeamGoals)*100);
       if(hasStandings){
         const divShort=t.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
         const dash=`<span class="z">—</span>`;
+        const pt=prevInfo&&prevInfo.teamMap[t.label];
+        const lgeMv=pt&&t.of&&pt.pos!==t.pos?(pt.pos>t.pos?` <span class="mv up">▲${pt.pos-t.pos}</span>`:` <span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
+        const posCell=t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}" title="View full division table">${t.pos}<span class="z">/${t.of}</span>${lgeMv}</button>`:`${t.pos}<span class="z">/${t.of}</span>${lgeMv}`):dash;
         return `<tr>
           <td>${t.rank}</td>
           <td><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button><small>${esc(divShort)}${t.played?` · ${t.won}W-${t.drawn}D-${t.lost}L`:""}</small></td>
-          <td>${t.of?`${t.pos}<span class="z">/${t.of}</span>`:dash}</td>
+          <td>${posCell}</td>
           <td>${t.of?t.played:dash}</td>
           <td>${t.of?`<b>${t.lpts}</b>`:dash}</td>
           <td class="k-goals">${t.goals}<small>${share}% of ${sec==="all"?"club":"section"}</small><div class="t-goal-bar"><div class="t-goal-fill" style="width:${barW}%"></div></div></td>
@@ -748,8 +1088,40 @@ function render(){
     }).join("")
       :`<tr><td colspan="${activeTCOLS.length}" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
 
+    renderMobSort(activeTCOLS);
+    document.getElementById("mobList").innerHTML=T.length?T.map(t=>{
+      const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
+      const pt=prevInfo&&prevInfo.teamMap[t.label];
+      const lgeMv=pt&&t.of&&pt.pos!==t.pos?(pt.pos>t.pos?` <span class="mv up">▲${pt.pos-t.pos}</span>`:` <span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
+      const posBtn=hasStandings&&t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}">Pos ${t.pos}/${t.of}${lgeMv} ↗</button>`:`<span class="tag-pill">Pos ${t.pos}/${t.of}${lgeMv}</span>`):"";
+      const divShort=t.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
+      const cardChips=[t.green?`<span class="mob-dot"><i style="--c:var(--gr)"></i>${t.green}</span>`:"",t.yellow?`<span class="mob-dot"><i style="--c:var(--ye)"></i>${t.yellow}</span>`:"",t.red?`<span class="mob-dot"><i style="--c:var(--rd)"></i>${t.red}</span>`:""].filter(Boolean).join("");
+      const statsLine=hasStandings&&t.of
+        ?`P ${t.played} · Pts <b>${t.lpts}</b> · GA ${t.ga} (${fmtRate(t.gag)}/g) · GD ${t.gd>0?"+"+t.gd:t.gd}`
+        :`Squad ${t.squad} · ${t.apps} apps · ${fmtRate(t.gapp)} G/App`;
+      return `<div class="mob-card">
+        <div class="mob-top">
+          <div class="mob-id">
+            <div class="mob-name-row"><span class="mob-rank">#${t.rank}</span><button class="team-link" data-team="${esc(t.name)}">${esc(t.name)}</button></div>
+            <div class="mob-sub">${hasStandings&&t.division?`${esc(divShort)}${t.played?` · ${t.won}W-${t.drawn}D-${t.lost}L`:""}`:`Top: ${esc(t.top)}`}</div>
+          </div>
+          <div class="mob-stat-col">
+            ${posBtn||`<div class="mob-big">${t.goals}</div>`}
+            <div class="mob-rate">${t.goals} goals (${share}%)</div>
+          </div>
+        </div>
+        <div class="mob-foot">
+          <span>${statsLine}${hasStandings?` · Top: ${esc(t.top)}`:""}</span>
+          ${cardChips?`<span class="mob-cards-pills">${cardChips}</span>`:""}
+        </div>
+      </div>`;
+    }).join(""):`<div class="mob-card" style="text-align:center;color:var(--mute)">No teams match.</div>`;
+
     document.querySelectorAll(".team-link").forEach(b=>b.onclick=()=>{
       view="players";team=b.dataset.team;syncControls();pills();render();
+    });
+    document.querySelectorAll(".pos-btn").forEach(b=>b.onclick=()=>{
+      openDivModal(b.dataset.comp,b.dataset.tname);
     });
     return;
   }
@@ -761,10 +1133,11 @@ function render(){
   renderKPIs(allUnfiltered,false);
 
   const ql=query.trim().toLowerCase();
-  const R=ql?allUnfiltered.filter(r=>r.name.toLowerCase().includes(ql)||r.t.some(t=>t.toLowerCase().includes(ql))):allUnfiltered;
+  if(moversOnly&&!moverIds.size)moversOnly=false;
+  const R=allUnfiltered.filter(r=>(!moversOnly||moverIds.has(r.id))&&(!ql||r.name.toLowerCase().includes(ql)||r.t.some(t=>t.toLowerCase().includes(ql))));
 
-  document.getElementById("title").textContent=team!=="all"?team:sec==="men"?"Men’s":sec==="women"?"Ladies’":"All teams";
-  document.getElementById("countNote").textContent=`Showing ${R.length}${ql?` of ${allUnfiltered.length}`:""} players`;
+  document.getElementById("title").textContent=(team!=="all"?team:sec==="men"?"Men’s":sec==="women"?"Ladies’":"All teams")+(moversOnly?" — Movers":"");
+  document.getElementById("countNote").textContent=`Showing ${R.length}${ql||moversOnly?` of ${allUnfiltered.length}`:""} players`;
 
   document.getElementById("head").innerHTML=PCOLS.map(([c,l])=>{
     const sq=CARD[c]?` class="sq" style="--c:var(${CARD[c]})"`:"";
@@ -793,9 +1166,17 @@ function render(){
     </span>`;
 
     const teamLinks=r.t.map(t=>`<button class="sub-team-link" data-subteam="${esc(t)}">${esc(t)}</button>`).join(", ");
+    let badge="";
+    if(prevInfo){
+      const dg=r.goals-(pr?pr.goals:0);
+      if(dg>=3)badge=`<span class="tag-pill hi">HAT-TRICK</span>`;
+      else if(dg===2)badge=`<span class="tag-pill">BRACE</span>`;
+      else if(pr&&pr.goals===0&&r.goals>0)badge=`<span class="tag-pill gr">1st Goal</span>`;
+      else if(!pr)badge=`<span class="tag-pill cy">DEBUT</span>`;
+    }
     return `<tr data-id="${esc(r.id)}" class="${isPin?"is-pinned":""} ${isHl?"is-hl":""}">
       <td>${r.rank}${mv}</td>
-      <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr" title="Name hidden to protect a junior player’s privacy">${esc(r.name)}</span>`:esc(r.name)}<small>${teamLinks}</small></div>${actions}</div></td>
+      <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr" title="Name hidden to protect a junior player’s privacy">${esc(r.name)}</span>`:esc(r.name)}${badge}<small>${teamLinks}</small></div>${actions}</div></td>
       <td>${r.apps}${dA}</td>
       <td class="k-goals">${r.goals}${dG}</td>
       <td>${fmtRate(r.gapp)}</td>
@@ -805,24 +1186,53 @@ function render(){
   }).join("")
   :`<tr><td colspan="11" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
 
-  document.querySelectorAll("[data-subteam]").forEach(b=>b.onclick=()=>{
-    const t=b.dataset.subteam;
-    team=team===t?"all":t;
-    pills();render();
-  });
-  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{
-    const id=b.dataset.pin;
-    pinnedId=pinnedId===id?"":id;
-    if(pinnedId)localStorage.setItem(PIN_KEY,pinnedId);else localStorage.removeItem(PIN_KEY);
-    render();
-  });
-  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{
-    const id=b.dataset.cmp;
-    if(!cmpOpen){cmpA=id;cmpOpen=true;}
-    else if(cmpA!==id){cmpB=id;}
-    syncControls();render();
-    document.getElementById("compareBox").scrollIntoView({behavior:"smooth",block:"nearest"});
-  });
+  renderMobSort(PCOLS);
+  document.getElementById("mobList").innerHTML=R.length?R.map(r=>{
+    const pr=prevInfo?prevInfo.byId[r.id]:null;
+    const prevRank=prevInfo?prevInfo.rankMap[r.id]:null;
+    let mv="";
+    if(prevInfo&&sortKey!=="name"){
+      if(!prevRank)mv=`<span class="mv nw">NEW</span>`;
+      else if(prevRank>r.rank)mv=`<span class="mv up">▲${prevRank-r.rank}</span>`;
+      else if(prevRank<r.rank)mv=`<span class="mv dn">▼${r.rank-prevRank}</span>`;
+    }
+    const dA=pr&&r.apps>pr.apps?`<span class="delta">+${r.apps-pr.apps}</span>`:"";
+    const dG=pr&&r.goals>pr.goals?`<span class="delta">+${r.goals-pr.goals}</span>`:"";
+    const isPin=r.id===pinnedId,isCmp=cmpOpen&&(r.id===cmpA||r.id===cmpB),isHl=r.id===hlId;
+    const actions=`<span class="p-act active">
+      <button class="ico-btn${isPin?" on":""}" data-pin="${esc(r.id)}" title="${isPin?"Unpin My Season":"Pin as My Season"}">${isPin?"★":"☆"}</button>
+      ${r.junior?"":`<button class="ico-btn${isCmp?" cmp-on":""}" data-cmp="${esc(r.id)}" title="Compare player">VS</button>`}
+    </span>`;
+    const teamLinks=r.t.map(t=>`<button class="sub-team-link" data-subteam="${esc(t)}">${esc(t)}</button>`).join(", ");
+    let badge="";
+    if(prevInfo){
+      const dg=r.goals-(pr?pr.goals:0);
+      if(dg>=3)badge=`<span class="tag-pill hi">HAT-TRICK</span>`;
+      else if(dg===2)badge=`<span class="tag-pill">BRACE</span>`;
+      else if(pr&&pr.goals===0&&r.goals>0)badge=`<span class="tag-pill gr">1st Goal</span>`;
+      else if(!pr)badge=`<span class="tag-pill cy">DEBUT</span>`;
+    }
+    const gBits=[];
+    if(r.fg)gBits.push(`Open ${r.fg}`);
+    if(r.pc)gBits.push(`PC ${r.pc}`);
+    if(r.ps)gBits.push(`PS ${r.ps}`);
+    const cardChips=[r.green?`<span class="mob-dot"><i style="--c:var(--gr)"></i>${r.green}</span>`:"",r.yellow?`<span class="mob-dot"><i style="--c:var(--ye)"></i>${r.yellow}</span>`:"",r.red?`<span class="mob-dot"><i style="--c:var(--rd)"></i>${r.red}</span>`:""].filter(Boolean).join("");
+    return `<div data-id="${esc(r.id)}" class="mob-card${isPin?" is-pinned":""}${isHl?" is-hl":""}">
+      <div class="mob-top">
+        <div class="mob-id">
+          <div class="mob-name-row"><span class="mob-rank">#${r.rank}${mv}</span>${r.junior?`<span class="jr">${esc(r.name)}</span>`:`<span>${esc(r.name)}</span>`}${badge}</div>
+          <div class="mob-sub">${teamLinks}${actions}</div>
+        </div>
+        <div class="mob-stat-col">
+          <div class="mob-big">${r.goals}${dG}</div>
+          <div class="mob-rate">${r.apps}${dA} apps · ${fmtRate(r.gapp)}/g</div>
+        </div>
+      </div>
+      ${gBits.length||cardChips?`<div class="mob-foot"><span>${gBits.length?gBits.join(" · "):"No goals"}</span>${cardChips?`<span class="mob-cards-pills">${cardChips}</span>`:""}</div>`:""}
+    </div>`;
+  }).join(""):`<div class="mob-card" style="text-align:center;color:var(--mute)">No players match.</div>`;
+
+  wireRowActions();
 }
 
 let lastFetchAt=0,curIsDefault=true;
@@ -883,6 +1293,10 @@ document.addEventListener("visibilitychange",()=>{
     loadSeason(curSeasonFile,curIsDefault);
   }
 });
+
+document.getElementById("divModalClose").onclick=()=>document.getElementById("divModal").hidden=true;
+document.getElementById("divModal").onclick=e=>{if(e.target.id==="divModal")document.getElementById("divModal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("divModal").hidden=true});
 
 (async()=>{
   const manifest=await fetchOpt("data/seasons.json");

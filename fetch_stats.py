@@ -49,6 +49,7 @@ def update_weekly_snapshot(new_out, now_utc):
                 "week_id": cur_week,
                 "updated": existing_stats["updated"],
                 "season": existing_stats["season"],
+                "teams": existing_stats.get("teams", []),
                 "players": existing_stats["players"],
             }
             save_json(prev_path, snapshot)
@@ -57,6 +58,7 @@ def update_weekly_snapshot(new_out, now_utc):
             "week_id": cur_week,
             "updated": new_out["updated"],
             "season": new_out["season"],
+            "teams": new_out.get("teams", []),
             "players": new_out["players"],
         }
         save_json(prev_path, snapshot)
@@ -87,6 +89,8 @@ def build(get=get, pause=0.5):
     # adult groups only; team id -> men/women (women checked first: "WOMENS" contains "MEN")
     teams = {}
     team_tables = {}
+    divisions = {}
+    fixtures_by_id = {}
     for g in get(f"/seasons/{sid}/clubs/{CLUB_ID}/competitiongroups"):
         if JUNIOR.search(g["name"]):
             continue
@@ -105,6 +109,27 @@ def build(get=get, pause=0.5):
                     break
                 for comp in tb.get("data") or []:
                     rows_tbl = comp.get("table") or []
+                    has_us = any(r.get("teamId") in group_teams for r in rows_tbl)
+                    comp_id = comp.get("id") or (rows_tbl[0].get("competitionId") if rows_tbl else None) or comp.get("name")
+                    if has_us and comp_id:
+                        divisions[comp_id] = {
+                            "id": comp_id,
+                            "name": comp.get("name") or "",
+                            "rows": [{
+                                "pos": p,
+                                "id": r.get("teamId"),
+                                "team": r.get("teamName") or "",
+                                "us": r.get("teamId") in group_teams,
+                                "p": r.get("gamesPlayed", 0),
+                                "w": r.get("gamesWon", 0),
+                                "d": r.get("gamesDrawn", 0),
+                                "l": r.get("gamesLost", 0),
+                                "gf": r.get("goalsFor", 0),
+                                "ga": r.get("goalsAgainst", 0),
+                                "gd": r.get("goalsDifference", 0),
+                                "pts": r.get("totalPoints", 0),
+                            } for p, r in enumerate(rows_tbl, 1)]
+                        }
                     for pos, row in enumerate(rows_tbl, 1):
                         tid = row.get("teamId")
                         if tid in group_teams:
@@ -112,6 +137,7 @@ def build(get=get, pause=0.5):
                                 "id": tid,
                                 "team": row.get("teamName") or "",
                                 "section": sex,
+                                "compId": comp_id,
                                 "division": comp.get("name") or "",
                                 "pos": pos,
                                 "of": len(rows_tbl),
@@ -131,6 +157,52 @@ def build(get=get, pause=0.5):
                     break
                 tpage += 1
                 time.sleep(pause)
+
+            # Recent results & upcoming fixtures from matchdays
+            try:
+                md_resp = get(f"/competitiongroups/{g['id']}/matchdays")
+                md_list = md_resp.get("matchDays") if isinstance(md_resp, dict) else (md_resp or [])
+                md_dates = set()
+                def collect_fx(fx_list, fallback_comp=""):
+                    for f in fx_list or []:
+                        ht_id = f.get("homeTeamId")
+                        at_id = f.get("awayTeamId")
+                        if ht_id not in group_teams and at_id not in group_teams:
+                            continue
+                        fid = f.get("id") or f"{f.get('fixtureDate')}_{ht_id}_{at_id}"
+                        fixtures_by_id[fid] = {
+                            "id": fid,
+                            "date": (f.get("fixtureDate") or "")[:10],
+                            "time": f.get("fixtureTime") or "",
+                            "section": sex,
+                            "homeTeam": (f.get("homeTeam") or {}).get("teamName") or "",
+                            "awayTeam": (f.get("awayTeam") or {}).get("teamName") or "",
+                            "homeUs": ht_id in group_teams,
+                            "awayUs": at_id in group_teams,
+                            "homeScore": f.get("homeTeamScore"),
+                            "awayScore": f.get("awayTeamScore"),
+                            "isResult": bool(f.get("isResult")),
+                            "status": f.get("statusDescription") or f.get("status") or "",
+                            "venue": f.get("venue") or "",
+                            "division": f.get("competitionName") or fallback_comp,
+                        }
+                for m in md_list:
+                    d_raw = (m.get("matchDay") or m.get("id") or "")[:10]
+                    if d_raw:
+                        md_dates.add(d_raw)
+                    collect_fx(m.get("fixtures"))
+                past_dates = sorted([d for d in md_dates if d <= today], reverse=True)[:3]
+                future_dates = sorted([d for d in md_dates if d > today])[:2]
+                for d_str in past_dates + future_dates:
+                    time.sleep(pause)
+                    day_data = get(f"/competitiongroups/{g['id']}/matchdays/{d_str}")
+                    for item in day_data or []:
+                        if isinstance(item, dict) and "fixtures" in item:
+                            collect_fx(item.get("fixtures"), item.get("competitionName") or "")
+                        elif isinstance(item, dict):
+                            collect_fx([item])
+            except Exception:
+                pass
     players, page = [], 1
     while True:
         d = get(f"/seasons/{sid}/clubs/{CLUB_ID}/playerstatistics?pageNo={page}&pageSize=20&orderBy=playername&orderDir=asc")
@@ -145,9 +217,14 @@ def build(get=get, pause=0.5):
             break
         page += 1
         time.sleep(pause)
+    all_fx = list(fixtures_by_id.values())
+    results = sorted([f for f in all_fx if f["isResult"]], key=lambda x: (x["date"], x["time"]), reverse=True)[:24]
+    upcoming = sorted([f for f in all_fx if not f["isResult"] and f["date"] >= today], key=lambda x: (x["date"], x["time"]))[:24]
     return {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "season": season["clubPortalSeasonDescription"],
             "teams": sorted(team_tables.values(), key=lambda x: (x["section"], x["team"])),
+            "divisions": divisions,
+            "fixtures": {"results": results, "upcoming": upcoming},
             "players": players}
 
 if __name__ == "__main__":
