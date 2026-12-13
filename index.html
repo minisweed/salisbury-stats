@@ -1462,8 +1462,15 @@ function renderFixtures(){
     return;
   }
   const fmtD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):"";
+  const fxUsName=(name,section)=>"Salisbury "+label({team:name,section});
   const renderRow=(f,isRes)=>{
     const hCls=f.homeUs?"fx-us":"",aCls=f.awayUs?"fx-us":"";
+    const hDisp=f.homeUs?fxUsName(f.homeTeam,f.section):f.homeTeam;
+    const aDisp=f.awayUs?fxUsName(f.awayTeam,f.section):f.awayTeam;
+    const secPill=f.section==="women"
+      ?`<span class="tag-pill hi" style="margin:0 6px 0 0">Ladies’</span>`
+      :`<span class="tag-pill cy" style="margin:0 6px 0 0">Men’s</span>`;
+    const divShort=(f.division||"").replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"").replace(/^South Masters (Open - )?(Men's|Women's)\s*/i,"");
     let badge="";
     if(isRes&&f.homeScore!=null&&f.awayScore!=null){
       let cls="d",lbl="D";
@@ -1479,8 +1486,8 @@ function renderFixtures(){
     }
     return `<div class="fx-row">
       <div>
-        <div class="fx-teams"><span class="${hCls}">${esc(f.homeTeam)}</span> vs <span class="${aCls}">${esc(f.awayTeam)}</span></div>
-        <div class="fx-meta">${fmtD(f.date)}${f.venue?` · ${esc(f.venue)}`:""}</div>
+        <div class="fx-teams">${secPill}<span class="${hCls}">${esc(hDisp)}</span> vs <span class="${aCls}">${esc(aDisp)}</span></div>
+        <div class="fx-meta">${fmtD(f.date)}${divShort?` · ${esc(divShort)}`:""}${f.venue?` · ${esc(f.venue)}`:""}</div>
       </div>
       <div class="fx-right">${badge}</div>
     </div>`;
