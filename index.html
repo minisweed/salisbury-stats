@@ -340,6 +340,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
         <button data-v="players" aria-pressed="true">Players</button>
         <button data-v="teams" aria-pressed="false">Teams</button>
         <button data-v="fixtures" aria-pressed="false">Results &amp; Fixtures</button>
+        <button data-v="history" aria-pressed="false">History</button>
       </div>
       <button class="chip" id="cmpToggle" aria-pressed="false">Compare</button>
       <button class="chip" id="shareBtn" title="Copy link to current view">Share view</button>
@@ -386,6 +387,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
     <div class="mob-list" id="mobList"></div>
   </div>
   <section id="fixturesPanel" hidden></section>
+  <section id="historyPanel" hidden></section>
   <p class="note">League matches only. Juniors playing in adult teams show as “Junior player” to protect their privacy; their stats still count.</p>
 </main>
 
@@ -468,7 +470,7 @@ function readUrlState(){
   const u=new URLSearchParams(location.search);
   if(["all","men","women"].includes(u.get("sec")))sec=u.get("sec");
   if(u.get("team"))team=u.get("team");
-  if(["players","teams","fixtures"].includes(u.get("view")))view=u.get("view");
+  if(["players","teams","fixtures","history"].includes(u.get("view")))view=u.get("view");
   if(u.get("sort"))sortKey=u.get("sort");
   if(u.get("dir")==="1")dir=1; else if(u.get("dir")==="-1")dir=-1;
   else if(sortKey==="name"||sortKey==="top")dir=1;
@@ -502,12 +504,13 @@ function syncControls(){
   document.getElementById("cmpToggle").setAttribute("aria-pressed",cmpOpen);
   document.getElementById("q").value=query;
   document.getElementById("qClear").hidden=!query;
-  const isPlayers=view==="players",isFixtures=view==="fixtures";
+  const isPlayers=view==="players",isFixtures=view==="fixtures",isHistory=view==="history";
   document.getElementById("pills").hidden=!isPlayers;
   document.getElementById("searchWrap").hidden=!isPlayers;
-  document.getElementById("statsWrap").hidden=isFixtures;
-  document.getElementById("tablePanel").hidden=isFixtures;
+  document.getElementById("statsWrap").hidden=isFixtures||isHistory;
+  document.getElementById("tablePanel").hidden=isFixtures||isHistory;
   document.getElementById("fixturesPanel").hidden=!isFixtures;
+  document.getElementById("historyPanel").hidden=!isHistory;
   document.getElementById("tableWrap").className=isPlayers?"wrap players-wrap":"wrap";
   document.getElementById("mainTable").className=isPlayers?"players-table":"teams-table";
 }
@@ -648,7 +651,7 @@ function renderMySeason(prevInfo){
 
 function renderMovers(prevInfo){
   const box=document.getElementById("moversBox");
-  if(!prevInfo||view==="fixtures"){box.hidden=true;return new Set()}
+  if(!prevInfo||view==="fixtures"||view==="history"){box.hidden=true;return new Set()}
   const cur=sortRows(aggregatePlayers(data.players,sec,team),"goals",-1);
   const scorers=[],firstGoals=[],debuts=[],climbers=[],cards=[],milestones=[];
   const moverIds=new Set();
@@ -752,7 +755,7 @@ function renderMovers(prevInfo){
 
 function renderShowdown(){
   const box=document.getElementById("showdownBox");
-  if(sec!=="all"||view==="fixtures"){box.hidden=true;return}
+  if(sec!=="all"||view==="fixtures"||view==="history"){box.hidden=true;return}
   const allP=aggregatePlayers(data.players,"all","all");
   const menP=allP.filter(r=>r.section==="men"),womenP=allP.filter(r=>r.section==="women");
   const sum=(arr,f)=>arr.reduce((n,r)=>n+r[f],0);
@@ -803,6 +806,118 @@ function openDivModal(compId,teamName){
       <td>${r.gf}</td><td>${r.ga}</td><td>${r.gd>0?`+${r.gd}`:r.gd}</td><td><b>${r.pts}</b></td>
     </tr>`).join("");
   document.getElementById("divModal").hidden=false;
+}
+
+const seasonCache={};
+let histSort="goals",histDir=-1,histQuery="";
+
+async function renderHistory(){
+  const panel=document.getElementById("historyPanel");
+  const list=seasonsList.length?seasonsList:[{slug:"cur",season:data.season,file:curSeasonFile}];
+  const missing=list.filter(s=>!seasonCache[s.file]);
+  if(missing.length){
+    panel.innerHTML=`<div class="panel" style="padding:20px;color:var(--mute)">Loading archived seasons…</div>`;
+    await Promise.all(missing.map(async s=>{
+      const d=s.file===curSeasonFile?data:await fetchOpt(s.file);
+      if(d)seasonCache[s.file]=normalizePlayers(d);
+    }));
+  }
+  const seasons=list.map(s=>({meta:s,d:seasonCache[s.file]})).filter(x=>x.d);
+  if(!seasons.length){
+    panel.innerHTML=`<div class="panel" style="padding:20px;color:var(--mute)">No archived seasons found yet.</div>`;
+    return;
+  }
+
+  const seasonCards=seasons.map(({meta,d})=>{
+    const pList=sortRows(aggregatePlayers(d.players,sec,"all"),"goals",-1);
+    const top=pList[0];
+    const totG=pList.reduce((n,r)=>n+r.goals,0);
+    const tList=(d.teams||[]).filter(t=>(sec==="all"||t.section===sec)&&t.played>0).sort((a,b)=>a.pos-b.pos||b.pts-a.pts);
+    const bestT=tList[0];
+    return `<button class="award" data-load-season="${esc(meta.file)}">
+      <div class="award-k"><span>${esc(d.season)}</span><span>Open ↗</span></div>
+      <div class="award-v">${top&&top.goals>0?esc(top.name):`${totG} goals`}</div>
+      <div class="award-s">${top&&top.goals>0?`Golden Stick: ${top.goals}G · ${totG} club goals`:`${pList.length} players`}${bestT?` · Best: ${esc(bestT.label)} (#${bestT.pos})`:""}</div>
+    </button>`;
+  }).join("");
+
+  const career={};
+  seasons.forEach(({d})=>{
+    const perSeason=aggregatePlayers(d.players,sec,"all");
+    perSeason.forEach(p=>{
+      const c=career[p.id]||(career[p.id]={id:p.id,name:p.name,junior:p.junior,seasons:new Set(),t:new Set(),apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
+      c.seasons.add(d.season);
+      p.t.forEach(tm=>c.t.add(tm));
+      ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>c[f]+=p[f]);
+    });
+  });
+  let allTime=Object.values(career).map(c=>({...c,sn:c.seasons.size,teams:[...c.t].join(", "),gapp:c.apps?c.goals/c.apps:0}));
+  const ql=histQuery.trim().toLowerCase();
+  if(ql)allTime=allTime.filter(r=>r.name.toLowerCase().includes(ql)||r.teams.toLowerCase().includes(ql));
+  allTime.sort((a,b)=>(histSort==="name"?a.name.localeCompare(b.name)*histDir:(a[histSort]-b[histSort])*histDir)||b.goals-a.goals||b.apps-a.apps);
+  allTime.forEach((r,i)=>r.rank=histSort!=="name"&&i&&r[histSort]===allTime[i-1][histSort]?allTime[i-1].rank:i+1);
+
+  const HCOLS=[["rank","#"],["name","Player"],["sn","Seasons"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"]];
+  const z=v=>v?v:`<span class="z">0</span>`;
+
+  panel.innerHTML=`
+    <div style="margin-bottom:18px">
+      <div class="strip-title"><span>Season Archive &amp; Honours (${seasons.length} season${seasons.length>1?"s":""})</span><span style="font:.75rem Barlow,sans-serif;text-transform:none;letter-spacing:0">Click a season to view full tables</span></div>
+      <div class="cards-row">${seasonCards}</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h2>All-Time Club Career Totals</h2>
+          <div class="count-note">${allTime.length} players across ${seasons.length} season${seasons.length>1?"s":""}</div>
+        </div>
+        <div class="search-wrap">
+          <input id="histQ" type="search" value="${esc(histQuery)}" placeholder="Search career stats…" aria-label="Search career stats">
+        </div>
+      </div>
+      <div class="wrap players-wrap">
+        <table class="players-table">
+          <thead><tr>${HCOLS.map(([c,l])=>`<th class="k-${c}" aria-sort="${c===histSort?(histDir<0?"descending":"ascending"):"none"}">${c==="rank"?l:`<button data-hk="${c}">${l}</button>`}</th>`).join("")}</tr></thead>
+          <tbody>${allTime.slice(0,250).map(r=>`<tr>
+            <td>${r.rank}</td>
+            <td><div class="p-cell"><div class="p-main">${r.junior?`<span class="jr">${esc(r.name)}</span>`:esc(r.name)}<small>${esc(r.teams)}</small></div></div></td>
+            <td>${r.sn}</td><td>${r.apps}</td><td class="k-goals">${r.goals}</td><td>${fmtRate(r.gapp)}</td>
+            <td>${z(r.fg)}</td><td>${z(r.pc)}</td><td>${z(r.ps)}</td>
+            <td>${z(r.green)}</td><td>${z(r.yellow)}</td><td>${z(r.red)}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>
+      <div class="mob-list">${allTime.slice(0,150).map(r=>`
+        <div class="mob-card">
+          <div class="mob-top">
+            <div class="mob-id">
+              <div class="mob-name-row"><span class="mob-rank">#${r.rank}</span><span>${esc(r.name)}</span><span class="tag-pill">${r.sn} ${r.sn>1?"seasons":"season"}</span></div>
+              <div class="mob-sub">${esc(r.teams)}</div>
+            </div>
+            <div class="mob-stat-col"><div class="mob-big">${r.goals}</div><div class="mob-rate">${r.apps} apps · ${fmtRate(r.gapp)}/g</div></div>
+          </div>
+        </div>`).join("")}</div>
+    </div>`;
+
+  panel.querySelectorAll("[data-load-season]").forEach(b=>b.onclick=()=>{
+    const f=b.dataset.loadSeason;
+    const sel=document.getElementById("seasonSel");
+    if(!sel.hidden)sel.value=f;
+    view="players";
+    loadSeason(f,!seasonsList.length||f===seasonsList[0].file);
+  });
+  panel.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{
+    const c=b.dataset.hk;histDir=c===histSort?-histDir:(c==="name"?1:-1);histSort=c;renderHistory();
+  });
+  const hq=document.getElementById("histQ");
+  if(hq)hq.oninput=e=>{
+    histQuery=e.target.value;
+    const pos=e.target.selectionStart;
+    renderHistory().then(()=>{
+      const inp=document.getElementById("histQ");
+      if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
+    });
+  };
 }
 
 function renderFixtures(){
@@ -1084,6 +1199,11 @@ function render(){
   if(view==="fixtures"){
     document.getElementById("awardsBox").hidden=true;
     renderFixtures();
+    return;
+  }
+  if(view==="history"){
+    document.getElementById("awardsBox").hidden=true;
+    renderHistory();
     return;
   }
 

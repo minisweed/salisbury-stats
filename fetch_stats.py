@@ -81,10 +81,7 @@ def update_season_archive(new_out):
     ordered = sorted(by_slug.values(), key=lambda x: x["season"], reverse=True)
     save_json(manifest_path, ordered)
 
-def build(get=get, pause=0.5):
-    today = datetime.now().strftime("%Y-%m-%d")
-    seasons = get("/seasons")
-    season = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
+def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
     sid = season["id"]
     # adult groups only; team id -> men/women (women checked first: "WOMENS" contains "MEN")
     teams = {}
@@ -159,7 +156,8 @@ def build(get=get, pause=0.5):
                 time.sleep(pause)
 
             # Recent results & upcoming fixtures from matchdays
-            try:
+            if include_fixtures:
+              try:
                 md_resp = get(f"/competitiongroups/{g['id']}/matchdays")
                 md_list = md_resp.get("matchDays") if isinstance(md_resp, dict) else (md_resp or [])
                 md_dates = set()
@@ -201,7 +199,7 @@ def build(get=get, pause=0.5):
                             collect_fx(item.get("fixtures"), item.get("competitionName") or "")
                         elif isinstance(item, dict):
                             collect_fx([item])
-            except Exception:
+              except Exception:
                 pass
     players, page = [], 1
     while True:
@@ -217,21 +215,59 @@ def build(get=get, pause=0.5):
             break
         page += 1
         time.sleep(pause)
-    all_fx = list(fixtures_by_id.values())
-    results = sorted([f for f in all_fx if f["isResult"]], key=lambda x: (x["date"], x["time"]), reverse=True)[:24]
-    upcoming = sorted([f for f in all_fx if not f["isResult"] and f["date"] >= today], key=lambda x: (x["date"], x["time"]))[:24]
-    return {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "season": season["clubPortalSeasonDescription"],
-            "teams": sorted(team_tables.values(), key=lambda x: (x["section"], x["team"])),
-            "divisions": divisions,
-            "fixtures": {"results": results, "upcoming": upcoming},
-            "players": players}
+    out = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+           "season": season["clubPortalSeasonDescription"],
+           "teams": sorted(team_tables.values(), key=lambda x: (x["section"], x["team"])),
+           "divisions": divisions,
+           "players": players}
+    if include_fixtures:
+        all_fx = list(fixtures_by_id.values())
+        out["fixtures"] = {
+            "results": sorted([f for f in all_fx if f["isResult"]], key=lambda x: (x["date"], x["time"]), reverse=True)[:24],
+            "upcoming": sorted([f for f in all_fx if not f["isResult"] and f["date"] >= today], key=lambda x: (x["date"], x["time"]))[:24],
+        }
+    return out
+
+def build(get=get, pause=0.5):
+    today = datetime.now().strftime("%Y-%m-%d")
+    seasons = get("/seasons")
+    season = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
+    return build_season(season, today, get=get, pause=pause, include_fixtures=True)
+
+def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
+    """Archive any missing past GMS seasons once so players can browse club history."""
+    skip_path = "data/seasons_skip.json"
+    skipped = set(load_json(skip_path) or [])
+    changed_skip = False
+    for s in seasons:
+        if s["id"] == current_sid or s["toDate"][:10] >= today:
+            continue
+        desc = s.get("clubPortalSeasonDescription") or s.get("description") or ""
+        slug = season_slug(desc)
+        if not slug or slug in skipped or os.path.exists(f"data/seasons/{slug}.json"):
+            continue
+        try:
+            archived = build_season(s, today, get=get, pause=pause, include_fixtures=False)
+            if archived["players"] or archived["teams"]:
+                update_season_archive(archived)
+                print(f"Archived past season {archived['season']} ({len(archived['players'])} rows)")
+            else:
+                skipped.add(slug)
+                changed_skip = True
+        except Exception as e:
+            print(f"Skipped past season {desc}: {e}")
+    if changed_skip:
+        save_json(skip_path, sorted(skipped))
 
 if __name__ == "__main__":
     now_utc = datetime.now(timezone.utc)
-    out = build()
+    today = datetime.now().strftime("%Y-%m-%d")
+    seasons = get("/seasons")
+    current = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
+    out = build_season(current, today, include_fixtures=True)
     os.makedirs("data", exist_ok=True)
     update_weekly_snapshot(out, now_utc)
     save_json("data/stats.json", out)
     update_season_archive(out)
+    backfill_past_seasons(seasons, current["id"], today)
     print(f"{len(out['players'])} player rows for {out['season']}")
