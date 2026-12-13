@@ -402,6 +402,9 @@ html.xmas .tabs button[aria-pressed=true]::before,html.xmas .seg button[aria-pre
 const PCOLS=[["rank","#"],["name","Player"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["green","Green"],["yellow","Yellow"],["red","Red"]];
 const TCOLS=[["rank","#"],["name","Team"],["squad","Squad"],["apps","Apps"],["goals","Goals"],["gapp","G/App"],["fg","Open"],["pc","Corner"],["ps","Stroke"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"]];
 const TCOLS_STD=[["rank","#"],["name","Team"],["pos","Pos"],["played","P"],["lpts","Lge Pts"],["goals","Goals"],["ga","GA"],["gag","GA/G"],["gd","GD"],["squad","Squad"],["top","Top Scorer"],["green","Green"],["yellow","Yellow"],["red","Red"]];
+const MOB_PCOLS=[["goals","Goals"],["gapp","G/App"],["apps","Apps"],["cards","Cards"],["name","Player (A–Z)"]];
+const MOB_TCOLS=[["goals","Goals"],["apps","Apps"],["gapp","G/App"],["cards","Cards"],["name","Team (A–Z)"]];
+const MOB_TCOLS_STD=[["goals","Goals"],["pos","League Pos"],["lpts","League Pts"],["ga","Goals Against"],["gag","GA / Game"],["gd","Goal Diff"],["cards","Cards"],["name","Team (A–Z)"]];
 const CARD={green:"--gr",yellow:"--ye",red:"--rd"};
 const PIN_KEY="salisbury_pinned_player";
 
@@ -504,7 +507,7 @@ function aggregatePlayers(srcPlayers,filterSec=sec,filterTeam=team){
     ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>r[f]+=p[f]);
   });
   const list=Object.values(by);
-  list.forEach(r=>{r.gapp=gPerApp(r)});
+  list.forEach(r=>{r.gapp=gPerApp(r);r.cards=(r.green||0)+(r.yellow||0)*2+(r.red||0)*5});
   return list;
 }
 
@@ -512,7 +515,8 @@ function sortRows(list,k,d){
   const str=k==="name"||k==="top";
   list.sort((a,b)=>{
     const cmp=str?String(a[k]).localeCompare(String(b[k]))*d:(a[k]-b[k])*d;
-    return cmp||b.goals-a.goals||b.apps-a.apps||a.name.localeCompare(b.name);
+    const cardTie=k==="cards"?((b.red-a.red)||(b.yellow-a.yellow)||(b.green-a.green))*(-d):0;
+    return cmp||cardTie||b.goals-a.goals||b.apps-a.apps||a.name.localeCompare(b.name);
   });
   list.forEach((r,i)=>r.rank=!str&&i&&r[k]===list[i-1][k]?list[i-1].rank:i+1);
   return list;
@@ -995,7 +999,7 @@ function buildTeamRows(){
       name:t.name,ord:t.ord,section:t.section,squad:t.players.size,
       apps:t.apps,goals:t.goals,gapp:t.apps?t.goals/t.apps:0,
       fg:t.fg,pc:t.pc,ps:t.ps,top:topSc,
-      green:t.green,yellow:t.yellow,red:t.red,
+      green:t.green,yellow:t.yellow,red:t.red,cards:(t.green||0)+(t.yellow||0)*2+(t.red||0)*5,
       division:st?st.division:"",compId:st?st.compId:"",pos:st?st.pos:999,of:st?st.of:0,
       played:st?st.played:0,won:st?st.won:0,drawn:st?st.drawn:0,lost:st?st.lost:0,
       ga:st?st.ga:0,gag:st?st.gag:0,gd:st?st.gd:0,lpts:st?st.pts:0
@@ -1006,7 +1010,9 @@ function buildTeamRows(){
 function renderMobSort(cols){
   const sel=document.getElementById("mobSortSel");
   const dirBtn=document.getElementById("mobSortDir");
-  sel.innerHTML=cols.filter(([c])=>c!=="rank").map(([c,l])=>`<option value="${c}"${c===sortKey?" selected":""}>${esc(l)}</option>`).join("");
+  const opts=cols.filter(([c])=>c!=="rank");
+  const cur=opts.some(([c])=>c===sortKey)?sortKey:opts[0][0];
+  sel.innerHTML=opts.map(([c,l])=>`<option value="${c}"${c===cur?" selected":""}>${esc(l)}</option>`).join("");
   dirBtn.textContent=dir<0?"↓ High":"↑ Low";
   if(sortKey==="name"||sortKey==="top")dirBtn.textContent=dir>0?"↑ A–Z":"↓ Z–A";
   sel.onchange=()=>{
@@ -1042,8 +1048,8 @@ function wireRowActions(){
 function render(){
   const hasStandings=Array.isArray(data.teams)&&data.teams.length>0;
   const activeTCOLS=hasStandings?TCOLS_STD:TCOLS;
-  if(view==="teams"&&!activeTCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
-  if(view==="players"&&!PCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
+  if(view==="teams"&&sortKey!=="cards"&&!activeTCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
+  if(view==="players"&&sortKey!=="cards"&&!PCOLS.some(([c])=>c===sortKey)){sortKey="goals";dir=-1;}
   writeUrlState();
   const prevInfo=buildPrevLookup();
   renderMySeason(prevInfo);
@@ -1112,7 +1118,7 @@ function render(){
     }).join("")
       :`<tr><td colspan="${activeTCOLS.length}" style="text-align:center;color:var(--mute)">No teams match.</td></tr>`;
 
-    renderMobSort(activeTCOLS);
+    renderMobSort(hasStandings?MOB_TCOLS_STD:MOB_TCOLS);
     document.getElementById("mobList").innerHTML=T.length?T.map(t=>{
       const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
       const pt=prevInfo&&prevInfo.teamMap[t.label];
@@ -1210,7 +1216,7 @@ function render(){
   }).join("")
   :`<tr><td colspan="11" style="text-align:center;color:var(--mute)">No players match.</td></tr>`;
 
-  renderMobSort(PCOLS);
+  renderMobSort(MOB_PCOLS);
   document.getElementById("mobList").innerHTML=R.length?R.map(r=>{
     const pr=prevInfo?prevInfo.byId[r.id]:null;
     const prevRank=prevInfo?prevInfo.rankMap[r.id]:null;
