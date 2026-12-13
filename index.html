@@ -531,13 +531,19 @@ async function copyText(btn,text,orig){
 function aggregatePlayers(srcPlayers,filterSec=sec,filterTeam=team){
   const by={};
   srcPlayers.filter(p=>(filterSec==="all"||p.section===filterSec)&&(filterTeam==="all"||p.label===filterTeam)).forEach(p=>{
-    const r=by[p.id]||(by[p.id]={id:p.id,name:p.name,junior:p.junior,t:[],ord:p.ord,section:p.section,apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
+    const r=by[p.id]||(by[p.id]={id:p.id,name:p.name,junior:p.junior,t:[],tApps:{},tOrd:{},ord:p.ord,section:p.section,apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
     if(!r.t.includes(p.label))r.t.push(p.label);
+    r.tApps[p.label]=(r.tApps[p.label]||0)+p.apps;
+    r.tOrd[p.label]=p.ord;
     r.ord=Math.min(r.ord,p.ord);
     ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>r[f]+=p[f]);
   });
   const list=Object.values(by);
-  list.forEach(r=>{r.gapp=gPerApp(r);r.cards=(r.green||0)+(r.yellow||0)*2+(r.red||0)*5});
+  list.forEach(r=>{
+    r.t.sort((a,b)=>(r.tApps[b]-r.tApps[a])||(r.tOrd[a]-r.tOrd[b])||a.localeCompare(b));
+    r.gapp=gPerApp(r);
+    r.cards=(r.green||0)+(r.yellow||0)*2+(r.red||0)*5;
+  });
   return list;
 }
 
@@ -557,17 +563,23 @@ function buildPrevLookup(){
   const allPrev=aggregatePlayers(prev.players,"all","all");
   const byId={};
   allPrev.forEach(r=>byId[r.id]=r);
-  const goalPrev=sortRows(aggregatePlayers(prev.players,sec,team),"goals",-1);
+  const teamDiffValid=team==="all"||!data.perTeam||Boolean(prev.perTeam);
+  const viewById={};
   const goalRankMap={};
-  goalPrev.forEach(r=>goalRankMap[r.id]=r.rank);
   const rankMap={};
-  if(view==="players"){
-    const filteredPrev=sortRows(aggregatePlayers(prev.players,sec,team),sortKey,dir);
-    filteredPrev.forEach(r=>rankMap[r.id]=r.rank);
+  if(teamDiffValid){
+    const viewPrev=aggregatePlayers(prev.players,sec,team);
+    viewPrev.forEach(r=>viewById[r.id]=r);
+    const goalPrev=sortRows([...viewPrev],"goals",-1);
+    goalPrev.forEach(r=>goalRankMap[r.id]=r.rank);
+    if(view==="players"){
+      const filteredPrev=sortRows([...viewPrev],sortKey,dir);
+      filteredPrev.forEach(r=>rankMap[r.id]=r.rank);
+    }
   }
   const teamMap={};
   (prev.teams||[]).forEach(t=>teamMap[t.label]=t);
-  return {byId,goalRankMap,rankMap,teamMap};
+  return {byId,viewById,teamDiffValid,goalRankMap,rankMap,teamMap};
 }
 
 function pills(){
@@ -654,13 +666,13 @@ function renderMySeason(prevInfo){
 
 function renderMovers(prevInfo){
   const box=document.getElementById("moversBox");
-  if(!prevInfo||view==="fixtures"||view==="history"){box.hidden=true;return new Set()}
+  if(!prevInfo||!prevInfo.teamDiffValid||view==="fixtures"||view==="history"){box.hidden=true;return new Set()}
   const cur=sortRows(aggregatePlayers(data.players,sec,team),"goals",-1);
   const scorers=[],firstGoals=[],debuts=[],climbers=[],cards=[],milestones=[];
   const moverIds=new Set();
 
   cur.forEach(r=>{
-    const p=prevInfo.byId[r.id];
+    const p=prevInfo.viewById[r.id];
     const dg=r.goals-(p?p.goals:0);
     const da=r.apps-(p?p.apps:0);
     const dGreen=r.green-(p?p.green:0),dYellow=r.yellow-(p?p.yellow:0),dRed=r.red-(p?p.red:0);
@@ -848,13 +860,20 @@ async function renderHistory(){
   seasons.forEach(({d})=>{
     const perSeason=aggregatePlayers(d.players,sec,"all");
     perSeason.forEach(p=>{
-      const c=career[p.id]||(career[p.id]={id:p.id,name:p.name,junior:p.junior,seasons:new Set(),t:new Set(),apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
+      const c=career[p.id]||(career[p.id]={id:p.id,name:p.name,junior:p.junior,seasons:new Set(),t:new Set(),tApps:{},tOrd:{},apps:0,goals:0,fg:0,pc:0,ps:0,green:0,yellow:0,red:0});
       c.seasons.add(d.season);
-      p.t.forEach(tm=>c.t.add(tm));
+      p.t.forEach(tm=>{
+        c.t.add(tm);
+        c.tApps[tm]=(c.tApps[tm]||0)+(p.tApps?p.tApps[tm]||0:0);
+        if(p.tOrd&&p.tOrd[tm]!=null)c.tOrd[tm]=p.tOrd[tm];
+      });
       ["apps","goals","fg","pc","ps","green","yellow","red"].forEach(f=>c[f]+=p[f]);
     });
   });
-  let allTime=Object.values(career).map(c=>({...c,sn:c.seasons.size,teams:[...c.t].join(", "),gapp:c.apps?c.goals/c.apps:0}));
+  let allTime=Object.values(career).map(c=>{
+    const sortedT=[...c.t].sort((a,b)=>((c.tApps[b]||0)-(c.tApps[a]||0))||((c.tOrd[a]??999)-(c.tOrd[b]??999))||a.localeCompare(b));
+    return {...c,sn:c.seasons.size,teams:sortedT.join(", "),gapp:c.apps?c.goals/c.apps:0};
+  });
   const ql=histQuery.trim().toLowerCase();
   if(ql)allTime=allTime.filter(r=>r.name.toLowerCase().includes(ql)||r.teams.toLowerCase().includes(ql));
   allTime.sort((a,b)=>(histSort==="name"?a.name.localeCompare(b.name)*histDir:(a[histSort]-b[histSort])*histDir)||b.goals-a.goals||b.apps-a.apps);
@@ -1237,7 +1256,7 @@ function render(){
       if(hasStandings){
         const divShort=t.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
         const dash=`<span class="z">—</span>`;
-        const pt=prevInfo&&prevInfo.teamMap[t.label];
+        const pt=prevInfo&&prevInfo.teamMap[t.name];
         const lgeMv=pt&&t.of&&pt.pos!==t.pos?(pt.pos>t.pos?` <span class="mv up">▲${pt.pos-t.pos}</span>`:` <span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
         const posCell=t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}" title="View full division table">${t.pos}<span class="z">/${t.of}</span>${lgeMv}</button>`:`${t.pos}<span class="z">/${t.of}</span>${lgeMv}`):dash;
         return `<tr>
@@ -1268,7 +1287,7 @@ function render(){
     renderMobSort(hasStandings?MOB_TCOLS_STD:MOB_TCOLS);
     document.getElementById("mobList").innerHTML=T.length?T.map(t=>{
       const share=totalTeamGoals?Math.round((t.goals/totalTeamGoals)*100):0;
-      const pt=prevInfo&&prevInfo.teamMap[t.label];
+      const pt=prevInfo&&prevInfo.teamMap[t.name];
       const lgeMv=pt&&t.of&&pt.pos!==t.pos?(pt.pos>t.pos?` <span class="mv up">▲${pt.pos-t.pos}</span>`:` <span class="mv dn">▼${t.pos-pt.pos}</span>`):"";
       const posBtn=hasStandings&&t.of?(divs[t.compId]?`<button class="pos-btn" data-comp="${esc(t.compId)}" data-tname="${esc(t.name)}">Pos ${t.pos}/${t.of}${lgeMv} ↗</button>`:`<span class="tag-pill">Pos ${t.pos}/${t.of}${lgeMv}</span>`):"";
       const divShort=t.division.replace(/^South Central (Open - )?(Men's|Women's)\s*/i,"");
@@ -1333,11 +1352,12 @@ function render(){
     const c=b.dataset.k;dir=c===sortKey?-dir:(c==="name"?1:-1);sortKey=c;render();
   });
 
+  const usePrev=prevInfo&&prevInfo.teamDiffValid;
   document.getElementById("body").innerHTML=R.length?R.map(r=>{
-    const pr=prevInfo?prevInfo.byId[r.id]:null;
-    const prevRank=prevInfo?prevInfo.rankMap[r.id]:null;
+    const pr=usePrev?prevInfo.viewById[r.id]:null;
+    const prevRank=usePrev?prevInfo.rankMap[r.id]:null;
     let mv="";
-    if(prevInfo&&sortKey!=="name"){
+    if(usePrev&&sortKey!=="name"){
       if(!prevRank)mv=`<span class="mv nw" title="New to this table this week">NEW</span>`;
       else if(prevRank>r.rank)mv=`<span class="mv up" title="Up ${prevRank-r.rank} since last week">▲${prevRank-r.rank}</span>`;
       else if(prevRank<r.rank)mv=`<span class="mv dn" title="Down ${r.rank-prevRank} since last week">▼${r.rank-prevRank}</span>`;
@@ -1353,7 +1373,7 @@ function render(){
 
     const teamLinks=r.t.map(t=>`<button class="sub-team-link" data-subteam="${esc(t)}">${esc(t)}</button>`).join(", ");
     let badge="";
-    if(prevInfo){
+    if(usePrev){
       const dg=r.goals-(pr?pr.goals:0);
       if(dg>=3)badge=`<span class="tag-pill hi">HAT-TRICK</span>`;
       else if(dg===2)badge=`<span class="tag-pill">BRACE</span>`;
@@ -1374,10 +1394,10 @@ function render(){
 
   renderMobSort(MOB_PCOLS);
   document.getElementById("mobList").innerHTML=R.length?R.map(r=>{
-    const pr=prevInfo?prevInfo.byId[r.id]:null;
-    const prevRank=prevInfo?prevInfo.rankMap[r.id]:null;
+    const pr=usePrev?prevInfo.viewById[r.id]:null;
+    const prevRank=usePrev?prevInfo.rankMap[r.id]:null;
     let mv="";
-    if(prevInfo&&sortKey!=="name"){
+    if(usePrev&&sortKey!=="name"){
       if(!prevRank)mv=`<span class="mv nw">NEW</span>`;
       else if(prevRank>r.rank)mv=`<span class="mv up">▲${prevRank-r.rank}</span>`;
       else if(prevRank<r.rank)mv=`<span class="mv dn">▼${r.rank-prevRank}</span>`;
@@ -1391,7 +1411,7 @@ function render(){
     </span>`;
     const teamLinks=r.t.map(t=>`<button class="sub-team-link" data-subteam="${esc(t)}">${esc(t)}</button>`).join(", ");
     let badge="";
-    if(prevInfo){
+    if(usePrev){
       const dg=r.goals-(pr?pr.goals:0);
       if(dg>=3)badge=`<span class="tag-pill hi">HAT-TRICK</span>`;
       else if(dg===2)badge=`<span class="tag-pill">BRACE</span>`;

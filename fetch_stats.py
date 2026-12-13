@@ -62,6 +62,7 @@ def update_weekly_snapshot(new_out, now_utc):
                 "week_id": cur_week,
                 "updated": existing_stats["updated"],
                 "season": existing_stats["season"],
+                "perTeam": bool(existing_stats.get("perTeam")),
                 "teams": existing_stats.get("teams", []),
                 "players": existing_stats["players"],
             }
@@ -71,6 +72,7 @@ def update_weekly_snapshot(new_out, now_utc):
             "week_id": cur_week,
             "updated": new_out["updated"],
             "season": new_out["season"],
+            "perTeam": bool(new_out.get("perTeam")),
             "teams": new_out.get("teams", []),
             "players": new_out["players"],
         }
@@ -98,6 +100,7 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
     sid = season["id"]
     # adult groups only; team id -> men/women (women checked first: "WOMENS" contains "MEN")
     teams = {}
+    team_names = {}
     team_tables = {}
     divisions = {}
     fixtures_by_id = {}
@@ -109,6 +112,7 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
         for t in get(f"/competitiongroups/{g['id']}/teams"):
             if t.get("clubId") == CLUB_ID:
                 teams[t["id"]] = sex
+                team_names[t["id"]] = t.get("name") or t.get("teamName") or team_names.get(t["id"], "")
                 group_teams.add(t["id"])
         if group_teams:
             tpage = 1
@@ -214,22 +218,36 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
                             collect_fx([item])
               except Exception:
                 pass
-    players, page = [], 1
-    while True:
-        d = get(f"/seasons/{sid}/clubs/{CLUB_ID}/playerstatistics?pageNo={page}&pageSize=20&orderBy=playername&orderDir=asc")
-        for r in d["data"]:
-            if r["teamId"] in teams:
+    players = []
+    seen_player_team = set()
+    for tid, sex in sorted(teams.items()):
+        page = 1
+        while True:
+            try:
+                d = get(f"/seasons/{sid}/teams/{tid}/playerstatistics?pageNo={page}&pageSize=20&orderBy=playername&orderDir=asc")
+            except Exception as e:
+                print(f"Skipped player stats for team {tid}: {e}")
+                break
+            for r in (d.get("data") or []):
+                key = (r["memberId"], tid)
+                if key in seen_player_team:
+                    continue
+                seen_player_team.add(key)
+                tname = r.get("teamName") or (team_tables.get(tid) or {}).get("team") or team_names.get(tid, "")
                 players.append({"id": r["memberId"], "name": " ".join(r["displayName"].split()),
-                    "team": r["teamName"], "section": teams[r["teamId"]], "apps": r["appearances"],
+                    "team": tname, "section": sex, "apps": r["appearances"],
                     "goals": r["goals"], "fg": r["fieldGoals"], "pc": r["penaltyCornerGoals"],
                     "ps": r["penaltyStrokeGoals"], "yellow": r["yellowCards"],
                     "green": r["greenCards"], "red": r["redCards"]})
-        if not d.get("hasMoreData"):
-            break
-        page += 1
+            if not d.get("hasMoreData"):
+                break
+            page += 1
+            time.sleep(pause)
         time.sleep(pause)
+    players.sort(key=lambda p: (p["name"].lower(), p["section"], p["team"], p["id"]))
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
            "season": season["clubPortalSeasonDescription"],
+           "perTeam": True,
            "teams": sorted(team_tables.values(), key=lambda x: (x["section"], x["team"])),
            "divisions": divisions,
            "players": players}
@@ -287,7 +305,8 @@ def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
         if not is_supported_season(desc, s.get("fromDate", "")):
             continue
         slug = season_slug(desc)
-        if not slug or slug in skipped or os.path.exists(f"data/seasons/{slug}.json"):
+        existing_arc = load_json(f"data/seasons/{slug}.json") if slug else None
+        if not slug or slug in skipped or (existing_arc and existing_arc.get("perTeam")):
             continue
         try:
             archived = build_season(s, today, get=get, pause=pause, include_fixtures=False)
