@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pull Salisbury HC adult player stats from England Hockey into data/stats.json.
-Also maintains data/prev_week.json (Tuesday baseline for weekend diffs) and
+Also maintains data/prev_week.json (Monday-to-Sunday hockey week, cutting off Sunday midnight) and
 data/seasons/<slug>.json + data/seasons.json for multi-season browsing.
 Needs env var EH_API_KEY (the key England Hockey's own site sends; keep it as a secret)."""
 import json, os, re, time, urllib.request
@@ -17,10 +17,9 @@ def get(path):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
-def week_start_tuesday(dt):
-    """Return the YYYY-MM-DD of the most recent Tuesday (UTC) for Tue-Mon hockey weeks."""
-    days_since_tue = (dt.weekday() - 1) % 7
-    return (dt - timedelta(days=days_since_tue)).strftime("%Y-%m-%d")
+def week_start_monday(dt):
+    """Return the YYYY-MM-DD of the most recent Monday (UTC) for Mon-Sun hockey weeks."""
+    return (dt - timedelta(days=dt.weekday())).strftime("%Y-%m-%d")
 
 def season_slug(desc):
     return re.sub(r"[^a-zA-Z0-9]+", "-", desc).strip("-")
@@ -37,15 +36,15 @@ def save_json(path, obj):
         json.dump(obj, f, indent=1)
 
 def update_weekly_snapshot(new_out, now_utc):
-    """Roll data/prev_week.json forward once per Tue-Mon week before overwriting stats.json."""
-    cur_week = week_start_tuesday(now_utc)
+    """Roll data/prev_week.json forward once per Mon-Sun week (cutting off at Sunday midnight UTC)."""
+    cur_week = week_start_monday(now_utc)
     prev_path = "data/prev_week.json"
     existing_stats = load_json("data/stats.json")
     existing_prev = load_json(prev_path)
 
     if existing_stats and existing_stats.get("season") == new_out["season"]:
         prev_week_id = existing_prev.get("week_id") if existing_prev else None
-        if prev_week_id != cur_week:
+        if not prev_week_id or prev_week_id < cur_week:
             snapshot = {
                 "week_id": cur_week,
                 "updated": existing_stats["updated"],
