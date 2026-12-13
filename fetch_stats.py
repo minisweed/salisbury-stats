@@ -322,13 +322,15 @@ def backfill_past_seasons(seasons, current_sid, today, get=get, pause=0.5):
         save_json(skip_path, sorted(skipped))
 
 def apply_manual_overrides(out, path="data/manual_stats.json"):
-    """Merge manual goal/stat overrides (e.g. Strollers) when GMS has fewer goals than recorded."""
+    """Merge manual goal/stat overrides and +/- delta adjustments from data/manual_stats.json."""
     cfg = load_json(path)
     if not isinstance(cfg, dict):
         return out
     overrides = cfg.get("overrides") or []
+    default_backfill = cfg.get("backfillUntil", "")
     players = out.get("players") or []
     changed = False
+    delta_fields = (("appsDelta", "apps"), ("goalDelta", "goals"), ("fgDelta", "fg"), ("pcDelta", "pc"), ("psDelta", "ps"))
     for ov in overrides:
         if ov.get("season") != out.get("season"):
             continue
@@ -336,17 +338,48 @@ def apply_manual_overrides(out, path="data/manual_stats.json"):
         ov_sec = ov.get("section", "men")
         ov_id = ov.get("id", "")
         ov_name = " ".join((ov.get("name") or "").split())
-        ov_goals = int(ov.get("goals", 0))
         if not ov_team or not ov_name:
             continue
+        has_deltas = any(k in ov for k, _ in delta_fields)
         match = next(
             (p for p in players if p["team"] == ov_team and p["section"] == ov_sec
              and ((ov_id and p["id"] == ov_id) or p["name"].lower() == ov_name.lower())),
             None
         )
+        if has_deltas:
+            if match:
+                for dk, fld in delta_fields:
+                    if dk in ov:
+                        match[fld] = max(0, match[fld] + int(ov[dk]))
+                changed = True
+            else:
+                new_row = {
+                    "id": ov_id or f"manual-{season_slug(ov_team).lower()}-{season_slug(ov_name).lower()}",
+                    "name": ov_name,
+                    "team": ov_team,
+                    "section": ov_sec,
+                    "apps": max(0, int(ov.get("appsDelta", 0))),
+                    "goals": max(0, int(ov.get("goalDelta", 0))),
+                    "fg": max(0, int(ov.get("fgDelta", 0))),
+                    "pc": max(0, int(ov.get("pcDelta", 0))),
+                    "ps": max(0, int(ov.get("psDelta", 0))),
+                    "yellow": 0,
+                    "green": 0,
+                    "red": 0,
+                    "backfillUntil": ov.get("backfillUntil", default_backfill),
+                }
+                if new_row["apps"] or new_row["goals"]:
+                    players.append(new_row)
+                    changed = True
+            continue
+
+        ov_goals = int(ov.get("goals", 0))
+        bf = ov.get("backfillUntil", default_backfill)
         if match:
             if ov_goals > match["goals"]:
                 match["goals"] = ov_goals
+                if bf:
+                    match["backfillUntil"] = bf
                 if "apps" in ov:
                     match["apps"] = max(match["apps"], int(ov["apps"]))
                 else:
@@ -359,6 +392,8 @@ def apply_manual_overrides(out, path="data/manual_stats.json"):
                 changed = True
             elif "apps" in ov and int(ov["apps"]) > match["apps"]:
                 match["apps"] = int(ov["apps"])
+                if bf:
+                    match["backfillUntil"] = bf
                 changed = True
         else:
             players.append({
@@ -374,6 +409,7 @@ def apply_manual_overrides(out, path="data/manual_stats.json"):
                 "yellow": int(ov.get("yellow", 0)),
                 "green": int(ov.get("green", 0)),
                 "red": int(ov.get("red", 0)),
+                "backfillUntil": bf,
             })
             changed = True
     if changed:
