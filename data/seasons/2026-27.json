@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T11:37+00:00",
+ "updated": "2026-12-13T11:51+00:00",
  "season": "2026/27",
  "teams": [
   {
@@ -1962,6 +1962,20 @@
     },
     {
      "pos": 13,
+     "id": "b31027bc-de27-4166-9b54-5e314539a54d",
+     "team": "Teddington Tigers",
+     "us": false,
+     "p": 9,
+     "w": 2,
+     "d": 2,
+     "l": 5,
+     "gf": 17,
+     "ga": 20,
+     "gd": -3,
+     "pts": 8
+    },
+    {
+     "pos": 14,
      "id": "25abee7f-e6be-47a3-8f19-4eb87a1b6808",
      "team": "Camberley & Farnborough Owls O60",
      "us": false,
@@ -1975,7 +1989,7 @@
      "pts": 7
     },
     {
-     "pos": 14,
+     "pos": 15,
      "id": "d8aa1e93-dddf-4fb8-aa22-2876bbee1d09",
      "team": "Winchester Wanderers ",
      "us": false,
@@ -1989,21 +2003,21 @@
      "pts": 6
     },
     {
-     "pos": 15,
+     "pos": 16,
      "id": "e5883bf4-fde4-437e-b838-01e24d58e785",
      "team": "Amersham & Chalfont Grand Maestros",
      "us": false,
-     "p": 10,
+     "p": 11,
      "w": 2,
      "d": 0,
-     "l": 8,
-     "gf": 15,
-     "ga": 42,
-     "gd": -27,
+     "l": 9,
+     "gf": 16,
+     "ga": 48,
+     "gd": -32,
      "pts": 6
     },
     {
-     "pos": 16,
+     "pos": 17,
      "id": "ef868f51-6974-49b4-8e48-6fa4e6292268",
      "team": "Epsom Vagabonds",
      "us": false,
@@ -2015,20 +2029,6 @@
      "ga": 50,
      "gd": -40,
      "pts": 6
-    },
-    {
-     "pos": 17,
-     "id": "b31027bc-de27-4166-9b54-5e314539a54d",
-     "team": "Teddington Tigers",
-     "us": false,
-     "p": 8,
-     "w": 1,
-     "d": 2,
-     "l": 5,
-     "gf": 11,
-     "ga": 19,
-     "gd": -8,
-     "pts": 5
     }
    ]
   },
