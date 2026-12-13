@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:50+00:00",
+ "updated": "2026-12-13T17:17+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -2179,7 +2179,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "937a43e4-2201-481a-9a40-2afaf20636b5",
@@ -2292,6 +2293,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "943d21ce-c064-4224-ba16-1e7d8dfd16a4",
+   "name": "Andrew Cowling",
+   "team": "Salisbury 1",
+   "section": "men",
+   "apps": 1,
+   "goals": 2,
+   "fg": 2,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "943d21ce-c064-4224-ba16-1e7d8dfd16a4",
@@ -2501,7 +2517,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "002c4003-2a1a-4ee0-98e9-435591bd898b",
@@ -2530,6 +2547,21 @@
    "yellow": 0,
    "green": 1,
    "red": 0
+  },
+  {
+   "id": "manual-salisbury-1-ben-malltezi",
+   "name": "Ben Malltezi",
+   "team": "Salisbury 1",
+   "section": "men",
+   "apps": 1,
+   "goals": 1,
+   "fg": 1,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "5581afb0-746c-4402-b3da-8c725e6a7763",
@@ -2599,7 +2631,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "d298cb24-f27d-4ca4-be32-a10cccfcef5a",
@@ -3551,7 +3584,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "2351d736-7394-43dc-ac6c-102c4a044665",
@@ -3957,7 +3991,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "b6d18b08-3af9-4d29-bd77-9cca77cf9f49",
@@ -4111,7 +4146,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "699a52b5-21a0-4918-a24f-443fdb139093",
@@ -4867,7 +4903,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "712faaff-4bb1-4649-95d8-211f9603b346",
@@ -4902,9 +4939,9 @@
    "name": "Oscar Barnes",
    "team": "Salisbury 1",
    "section": "men",
-   "apps": 10,
-   "goals": 7,
-   "fg": 4,
+   "apps": 8,
+   "goals": 4,
+   "fg": 1,
    "pc": 2,
    "ps": 1,
    "yellow": 0,
@@ -5175,7 +5212,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "f9134314-bf2d-4136-a8b2-75f9233d0ea6",
@@ -5413,7 +5451,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "4f611445-d3b8-4637-a1fb-cdc20f92b685",
@@ -5679,7 +5718,8 @@
    "ps": 0,
    "yellow": 0,
    "green": 0,
-   "red": 0
+   "red": 0,
+   "backfillUntil": "2026-12-13"
   },
   {
    "id": "ca773e30-be34-4e54-a239-1109b6afd148",
