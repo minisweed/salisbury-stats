@@ -3,6 +3,7 @@
 Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hosted on GitHub Pages).
 
 ## Repository & Data Rules
+- **Keep this file updated**: Whenever project rules, automation/schedules, known data caveats, or key UI decisions change on either desktop or laptop, update `GEMINI.md` in the same edit so both devices stay in sync.
 - **Code & assets**: `index.html` (single-file frontend + inline CSS/JS), `fetch_stats.py` (England Hockey GMS scraper), `manifest.json`, `icon-192.png`, `icon-512.png`, `.github/workflows/update-stats.yml`.
 - **Auto-generated data (`data/`)**: `data/stats.json`, `data/prev_week.json`, `data/seasons.json`, and `data/seasons/*.json` are generated and committed automatically by GitHub Actions (`fetch_stats.py` with secret `EH_API_KEY`). **Do not edit those generated JSON files manually.**
 - **Manual overrides (`data/manual_stats.json`)**: Human-maintained overrides/deltas (e.g. Strollers backfill and goal reallocations) applied by `apply_manual_overrides()` in `fetch_stats.py`. Uses `backfillUntil` so manual additions are suppressed from Weekly Movers until that week passes.
