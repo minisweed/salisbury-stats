@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:22+00:00",
+ "updated": "2026-12-17T10:34+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -2253,6 +2253,21 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-alice-chadwick",
+   "name": "Alice Chadwick",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 2,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "837d3324-7985-4656-b782-704d713f4d29",
    "name": "Alice Goodthwaite",
    "team": "Salisbury 1",
@@ -2406,6 +2421,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "6ccecc86-912a-4bae-a152-48220354b793",
+   "name": "Anji Whittamore",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 5,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "6ccecc86-912a-4bae-a152-48220354b793",
@@ -2620,6 +2650,21 @@
    "red": 0
   },
   {
+   "id": "b559bcd5-274d-4550-bcff-2f8d88d8a54f",
+   "name": "Camilla Cornish",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 3,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "manual-strollers-carl-hendy",
    "name": "Carl Hendy",
    "team": "Salisbury Strollers",
@@ -2635,6 +2680,21 @@
    "backfillUntil": "2026-12-13"
   },
   {
+   "id": "94088c2d-44ff-48e8-9618-e8ce94fd4503",
+   "name": "Catherine Rickards",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 5,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "d298cb24-f27d-4ca4-be32-a10cccfcef5a",
    "name": "Charles Bagshaw",
    "team": "Salisbury 4",
@@ -2647,6 +2707,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "8231f107-211a-4d0d-ad87-7f8be913df51",
+   "name": "Charlotte Moore",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 13,
+   "goals": 3,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 1,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "b2387bd4-e061-46ca-bf73-733e6b73fa44",
@@ -2775,6 +2850,21 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-deborah-bush",
+   "name": "Deborah Bush",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 13,
+   "goals": 3,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "2804902f-b7b9-42e7-81aa-c148dd9c35b6",
    "name": "Deborah Payne",
    "team": "Salisbury 5",
@@ -2845,6 +2935,21 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-eliza-mcmaster",
+   "name": "Eliza McMaster",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "aa526218-4c5b-4ee7-9404-185bf35c5f31",
    "name": "Elliot Godden",
    "team": "Salisbury 3",
@@ -2857,6 +2962,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "manual-salisbury-2-elsa-hawling",
+   "name": "Elsa Hawling",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 5,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "d2562aa2-302c-4a09-a1c8-eaac0531096f",
@@ -2887,6 +3007,21 @@
    "red": 0
   },
   {
+   "id": "b31d689a-fcfc-49f2-b946-cba6c3314899",
+   "name": "Emily Rowlands",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "b1750c29-71a3-4dbf-8518-788598367c60",
    "name": "Emma Lewis",
    "team": "Salisbury 4",
@@ -2899,6 +3034,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "0ec2e1eb-55f3-41a5-851f-6e9093338f9e",
+   "name": "Emma ONeill",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 7,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "0ec2e1eb-55f3-41a5-851f-6e9093338f9e",
@@ -2927,6 +3077,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "fd6d4695-d5ec-4d89-8567-682fcdf8a114",
+   "name": "Erin Oliver",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 6,
+   "goals": 4,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "b232b51b-65da-4c8f-8847-93e2ffed50a1",
@@ -2997,6 +3162,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "d1d9cff6-fd9b-48b3-914b-be5000967b26",
+   "name": "Gabriella Placidi",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 3,
+   "goals": 1,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "d1d9cff6-fd9b-48b3-914b-be5000967b26",
@@ -3109,6 +3289,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "a5f7482f-a798-4e02-ad36-94838701f099",
+   "name": "Harriet Gaunt",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "a5f7482f-a798-4e02-ad36-94838701f099",
@@ -3361,6 +3556,21 @@
    "yellow": 1,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "0710c286-f65d-4d2c-9e26-c8d3e1c5a408",
+   "name": "Jaime Field",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 7,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "557a44f7-ee1b-46d7-bfce-f4226c07590c",
@@ -3616,6 +3826,21 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-jess-fowle",
+   "name": "Jess Fowle",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 8,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "492d131f-6bfa-4ac7-a903-5d0fe256f93d",
    "name": "Jessica Hirst",
    "team": "Salisbury 1",
@@ -3656,6 +3881,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "76aee437-0fa5-4502-9c54-ecd4acb106f9",
+   "name": "Jilly Tovey",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 2,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "76aee437-0fa5-4502-9c54-ecd4acb106f9",
@@ -3742,6 +3982,21 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-julie-selbie",
+   "name": "Julie Selbie",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 13,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "13f896ff-742e-40a3-a367-03ae49354cfe",
    "name": "Karen Stanton",
    "team": "Salisbury 5",
@@ -3754,6 +4009,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "9d7eaf4c-f016-4539-bb1e-08ce5e353e07",
+   "name": "Kate Bramley",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 5,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "9d7eaf4c-f016-4539-bb1e-08ce5e353e07",
@@ -3856,6 +4126,21 @@
   {
    "id": "7db9c743-024a-41cb-990c-e677b2eff73c",
    "name": "Lisa Lovatt",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
+   "id": "7db9c743-024a-41cb-990c-e677b2eff73c",
+   "name": "Lisa Lovatt",
    "team": "Salisbury 3",
    "section": "women",
    "apps": 6,
@@ -3866,6 +4151,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "manual-salisbury-2-lois-thornton",
+   "name": "Lois Thornton",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 4,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "517c1125-0604-469a-9164-c0cdbc1d4474",
@@ -3924,6 +4224,36 @@
    "red": 0
   },
   {
+   "id": "manual-salisbury-2-lucy-chadwick",
+   "name": "Lucy Chadwick",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 13,
+   "goals": 1,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
+   "id": "manual-salisbury-2-lucy-welfare",
+   "name": "Lucy Welfare",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 2,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "12bc25cf-fd83-4e81-ba3d-6eb6617041ef",
    "name": "Lyndsey Smith",
    "team": "Salisbury 3",
@@ -3936,6 +4266,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "1d19d7d1-270d-438c-813c-6e0cf8d9464c",
+   "name": "Macey Harris",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 11,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "4758a245-5e12-42b8-a860-a4189a67827a",
@@ -3964,6 +4309,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "manual-salisbury-2-mariam-mohiddin-jones",
+   "name": "Mariam Mohiddin Jones",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 6,
+   "goals": 1,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "1353338d-dcb4-4dbd-b114-ac56a8f673a3",
@@ -4150,6 +4510,21 @@
    "backfillUntil": "2026-12-13"
   },
   {
+   "id": "manual-salisbury-2-millie-edwards",
+   "name": "Millie Edwards",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 2,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "699a52b5-21a0-4918-a24f-443fdb139093",
    "name": "Millie Reeve",
    "team": "Salisbury 1",
@@ -4218,6 +4593,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "fd1eaf2b-03b8-4ca7-852e-177e8914bc16",
+   "name": "Molly Morrison",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "207c6635-1b8b-4557-9706-c4b904dc9695",
@@ -5035,6 +5425,21 @@
   {
    "id": "e3a49af8-0327-4f4e-a902-0f6c621e2186",
    "name": "Phanice Teka",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 4,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
+   "id": "e3a49af8-0327-4f4e-a902-0f6c621e2186",
+   "name": "Phanice Teka",
    "team": "Salisbury 3",
    "section": "women",
    "apps": 3,
@@ -5073,6 +5478,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "516417ea-f784-410d-b913-d1070a214b5c",
+   "name": "Rebekah Ball",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 2,
+   "goals": 1,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "516417ea-f784-410d-b913-d1070a214b5c",
@@ -5426,6 +5846,36 @@
    "red": 0
   },
   {
+   "id": "4e88ed00-b60c-4c03-94d7-a8bca5ec9673",
+   "name": "Susanna Ribeiro Gallagher",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 9,
+   "goals": 2,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
+   "id": "manual-salisbury-2-tabitha-farrell",
+   "name": "Tabitha Farrell",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 6,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
+  },
+  {
    "id": "71e318ea-02a0-4de9-8936-0f712d034e34",
    "name": "Tanith Jones",
    "team": "Salisbury 3",
@@ -5621,6 +6071,21 @@
    "yellow": 0,
    "green": 0,
    "red": 0
+  },
+  {
+   "id": "manual-salisbury-2-verity-plummer",
+   "name": "Verity Plummer",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 12,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0,
+   "backfillUntil": "2027-01-03"
   },
   {
    "id": "6ed64d89-ff57-4c67-80e4-77fd0cdd987e",
