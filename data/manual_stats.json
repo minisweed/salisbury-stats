@@ -122,6 +122,317 @@
       "id": "fc15d669-36d6-4c01-828d-3cfc9de36f39",
       "name": "Nigel Conduit",
       "goals": 1
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "516417ea-f784-410d-b913-d1070a214b5c",
+      "name": "Rebekah Ball",
+      "apps": 2,
+      "goals": 1,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "9d7eaf4c-f016-4539-bb1e-08ce5e353e07",
+      "name": "Kate Bramley",
+      "apps": 5,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-deborah-bush",
+      "name": "Deborah Bush",
+      "apps": 13,
+      "goals": 3,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-alice-chadwick",
+      "name": "Alice Chadwick",
+      "apps": 2,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-lucy-chadwick",
+      "name": "Lucy Chadwick",
+      "apps": 13,
+      "goals": 1,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "b559bcd5-274d-4550-bcff-2f8d88d8a54f",
+      "name": "Camilla Cornish",
+      "apps": 3,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-millie-edwards",
+      "name": "Millie Edwards",
+      "apps": 2,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-tabitha-farrell",
+      "name": "Tabitha Farrell",
+      "apps": 6,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "0710c286-f65d-4d2c-9e26-c8d3e1c5a408",
+      "name": "Jaime Field",
+      "apps": 7,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-jess-fowle",
+      "name": "Jess Fowle",
+      "apps": 8,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "a5f7482f-a798-4e02-ad36-94838701f099",
+      "name": "Harriet Gaunt",
+      "apps": 1,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "1d19d7d1-270d-438c-813c-6e0cf8d9464c",
+      "name": "Macey Harris",
+      "apps": 11,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-elsa-hawling",
+      "name": "Elsa Hawling",
+      "apps": 5,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "7db9c743-024a-41cb-990c-e677b2eff73c",
+      "name": "Lisa Lovatt",
+      "apps": 1,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-eliza-mcmaster",
+      "name": "Eliza McMaster",
+      "apps": 1,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-mariam-mohiddin-jones",
+      "name": "Mariam Mohiddin Jones",
+      "apps": 6,
+      "goals": 1,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "8231f107-211a-4d0d-ad87-7f8be913df51",
+      "name": "Charlotte Moore",
+      "apps": 13,
+      "goals": 3,
+      "yellow": 1,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "fd1eaf2b-03b8-4ca7-852e-177e8914bc16",
+      "name": "Molly Morrison",
+      "apps": 1,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "fd6d4695-d5ec-4d89-8567-682fcdf8a114",
+      "name": "Erin Oliver",
+      "apps": 6,
+      "goals": 4,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "0ec2e1eb-55f3-41a5-851f-6e9093338f9e",
+      "name": "Emma ONeill",
+      "apps": 7,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "d1d9cff6-fd9b-48b3-914b-be5000967b26",
+      "name": "Gabriella Placidi",
+      "apps": 3,
+      "goals": 1,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-verity-plummer",
+      "name": "Verity Plummer",
+      "apps": 12,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "4e88ed00-b60c-4c03-94d7-a8bca5ec9673",
+      "name": "Susanna Ribeiro Gallagher",
+      "apps": 9,
+      "goals": 2,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "94088c2d-44ff-48e8-9618-e8ce94fd4503",
+      "name": "Catherine Rickards",
+      "apps": 5,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "b31d689a-fcfc-49f2-b946-cba6c3314899",
+      "name": "Emily Rowlands",
+      "apps": 1,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-julie-selbie",
+      "name": "Julie Selbie",
+      "apps": 13,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "e3a49af8-0327-4f4e-a902-0f6c621e2186",
+      "name": "Phanice Teka",
+      "apps": 4,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-lois-thornton",
+      "name": "Lois Thornton",
+      "apps": 4,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "76aee437-0fa5-4502-9c54-ecd4acb106f9",
+      "name": "Jilly Tovey",
+      "apps": 2,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "manual-salisbury-2-lucy-welfare",
+      "name": "Lucy Welfare",
+      "apps": 2,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
+    },
+    {
+      "season": "2026/27",
+      "section": "women",
+      "team": "Salisbury 2",
+      "id": "6ccecc86-912a-4bae-a152-48220354b793",
+      "name": "Anji Whittamore",
+      "apps": 5,
+      "goals": 0,
+      "backfillUntil": "2027-01-03"
     }
   ]
 }
