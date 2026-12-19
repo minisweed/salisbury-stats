@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:54+00:00",
+ "updated": "2026-12-19T18:18+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -1865,6 +1865,20 @@
     },
     {
      "pos": 6,
+     "id": "ac1ad630-3bd2-45da-a1e5-d2761aed089b",
+     "team": "Trojans Masters",
+     "us": false,
+     "p": 9,
+     "w": 5,
+     "d": 2,
+     "l": 2,
+     "gf": 29,
+     "ga": 17,
+     "gd": 12,
+     "pts": 17
+    },
+    {
+     "pos": 7,
      "id": "4535fed0-19da-4ce9-bedf-aff1b758415f",
      "team": "Southampton Cockburns",
      "us": false,
@@ -1878,21 +1892,21 @@
      "pts": 15
     },
     {
-     "pos": 7,
+     "pos": 8,
      "id": "70c1fcd1-b7f3-433f-bb6d-99b783eaafea",
      "team": "South Berkshire Hornets",
      "us": false,
-     "p": 10,
+     "p": 11,
      "w": 5,
      "d": 0,
-     "l": 5,
-     "gf": 34,
-     "ga": 24,
-     "gd": 10,
+     "l": 6,
+     "gf": 35,
+     "ga": 28,
+     "gd": 7,
      "pts": 15
     },
     {
-     "pos": 8,
+     "pos": 9,
      "id": "88eba31b-6204-470c-bab6-9b6713b378cf",
      "team": "Warlock Mens O60",
      "us": false,
@@ -1906,7 +1920,7 @@
      "pts": 15
     },
     {
-     "pos": 9,
+     "pos": 10,
      "id": "c1afe524-c399-4dc6-9cbb-af9f6ca94b2b",
      "team": "Haslemere Vets",
      "us": false,
@@ -1918,20 +1932,6 @@
      "ga": 37,
      "gd": -15,
      "pts": 15
-    },
-    {
-     "pos": 10,
-     "id": "ac1ad630-3bd2-45da-a1e5-d2761aed089b",
-     "team": "Trojans Masters",
-     "us": false,
-     "p": 8,
-     "w": 4,
-     "d": 2,
-     "l": 2,
-     "gf": 25,
-     "ga": 16,
-     "gd": 9,
-     "pts": 14
     },
     {
      "pos": 11,
