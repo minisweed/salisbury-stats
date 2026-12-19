@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:56+00:00",
+ "updated": "2026-12-19T12:18+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -2253,7 +2253,7 @@
    "red": 0
   },
   {
-   "id": "manual-salisbury-2-alice-chadwick",
+   "id": "a336bd3f-c2ff-487c-bb08-62a6b633cb3f",
    "name": "Alice Chadwick",
    "team": "Salisbury 2",
    "section": "women",
@@ -2718,7 +2718,7 @@
    "fg": 0,
    "pc": 0,
    "ps": 0,
-   "yellow": 1,
+   "yellow": 0,
    "green": 0,
    "red": 0,
    "backfillUntil": "2027-01-03"
@@ -2850,14 +2850,14 @@
    "red": 0
   },
   {
-   "id": "manual-salisbury-2-deborah-bush",
+   "id": "d922d42d-563f-4841-88c6-b4346d53107d",
    "name": "Deborah Bush",
    "team": "Salisbury 2",
    "section": "women",
    "apps": 13,
    "goals": 3,
    "fg": 0,
-   "pc": 0,
+   "pc": 1,
    "ps": 0,
    "yellow": 0,
    "green": 0,
@@ -3085,7 +3085,7 @@
    "section": "women",
    "apps": 6,
    "goals": 4,
-   "fg": 0,
+   "fg": 1,
    "pc": 0,
    "ps": 0,
    "yellow": 0,
@@ -3982,7 +3982,7 @@
    "red": 0
   },
   {
-   "id": "manual-salisbury-2-julie-selbie",
+   "id": "59db86c1-1f91-433d-a9f5-0bfa7303cf98",
    "name": "Julie Selbie",
    "team": "Salisbury 2",
    "section": "women",
@@ -4946,6 +4946,34 @@
    "red": 0
   },
   {
+   "id": "ac73bba3-f23f-48e0-bcec-be46620aed6e",
+   "name": "Name Withheld",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0
+  },
+  {
+   "id": "c39e4156-7e2b-4bc7-95bd-27642a527222",
+   "name": "Name Withheld",
+   "team": "Salisbury 2",
+   "section": "women",
+   "apps": 1,
+   "goals": 0,
+   "fg": 0,
+   "pc": 0,
+   "ps": 0,
+   "yellow": 0,
+   "green": 0,
+   "red": 0
+  },
+  {
    "id": "94088c2d-44ff-48e8-9618-e8ce94fd4503",
    "name": "Name Withheld",
    "team": "Salisbury 3",
@@ -5487,7 +5515,7 @@
    "apps": 2,
    "goals": 1,
    "fg": 0,
-   "pc": 0,
+   "pc": 1,
    "ps": 0,
    "yellow": 0,
    "green": 0,
@@ -6073,7 +6101,7 @@
    "red": 0
   },
   {
-   "id": "manual-salisbury-2-verity-plummer",
+   "id": "7dbc5298-6833-4880-8115-a395ca5ea0ef",
    "name": "Verity Plummer",
    "team": "Salisbury 2",
    "section": "women",
@@ -6428,6 +6456,70 @@
     "status": "Active",
     "venue": "Salisbury & S. Wilts Sports Club",
     "division": "South Central Open - Men's Division 4 South"
+   },
+   {
+    "id": "6d554000-6712-4d62-adb0-d942f7e6c973",
+    "date": "2027-01-16",
+    "time": "10:00",
+    "section": "women",
+    "homeTeam": "Salisbury 5",
+    "awayTeam": "Salisbury 6",
+    "homeUs": true,
+    "awayUs": true,
+    "homeScore": null,
+    "awayScore": null,
+    "isResult": false,
+    "status": "Active",
+    "venue": "Salisbury & S. Wilts Sports Club",
+    "division": "South Central Women's Division 2 Forest"
+   },
+   {
+    "id": "72c87a84-2d4f-4137-a833-ca2eaba3c8f8",
+    "date": "2027-01-16",
+    "time": "11:30",
+    "section": "women",
+    "homeTeam": "Salisbury 3",
+    "awayTeam": "Salisbury 4",
+    "homeUs": true,
+    "awayUs": true,
+    "homeScore": null,
+    "awayScore": null,
+    "isResult": false,
+    "status": "Active",
+    "venue": "Salisbury & S. Wilts Sports Club",
+    "division": "South Central Women's Division 1 Forest"
+   },
+   {
+    "id": "f48532ea-2cfc-4e22-a299-88f6b8e0f34b",
+    "date": "2027-01-16",
+    "time": "12:30",
+    "section": "women",
+    "homeTeam": "Leighton Buzzard 1",
+    "awayTeam": "Salisbury 1",
+    "homeUs": false,
+    "awayUs": true,
+    "homeScore": null,
+    "awayScore": null,
+    "isResult": false,
+    "status": "Active",
+    "venue": "Leighton Buzzard Hockey Club",
+    "division": "South Central Women's Premier Division 2"
+   },
+   {
+    "id": "5b9b2327-8db7-4589-9112-845958224f30",
+    "date": "2027-01-16",
+    "time": "13:00",
+    "section": "women",
+    "homeTeam": "Isle Of Wight 1",
+    "awayTeam": "Salisbury 2",
+    "homeUs": false,
+    "awayUs": true,
+    "homeScore": null,
+    "awayScore": null,
+    "isResult": false,
+    "status": "Active",
+    "venue": "Smallbrook Stadium",
+    "division": "South Central Women's Division 1 South"
    }
   ]
  }
