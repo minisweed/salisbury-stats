@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:18+00:00",
+ "updated": "2026-12-20T17:22+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -1837,6 +1837,20 @@
     },
     {
      "pos": 4,
+     "id": "dd495f4e-4c51-4fab-8377-ed690da6dd9a",
+     "team": "Trojans Troopers",
+     "us": false,
+     "p": 12,
+     "w": 7,
+     "d": 1,
+     "l": 4,
+     "gf": 37,
+     "ga": 19,
+     "gd": 18,
+     "pts": 22
+    },
+    {
+     "pos": 5,
      "id": "1936dbc9-e5c2-4cf0-9ad9-2e9d3d5017e9",
      "team": "Guildford Weysiders",
      "us": false,
@@ -1850,31 +1864,17 @@
      "pts": 20
     },
     {
-     "pos": 5,
-     "id": "dd495f4e-4c51-4fab-8377-ed690da6dd9a",
-     "team": "Trojans Troopers",
-     "us": false,
-     "p": 11,
-     "w": 6,
-     "d": 1,
-     "l": 4,
-     "gf": 35,
-     "ga": 18,
-     "gd": 17,
-     "pts": 19
-    },
-    {
      "pos": 6,
      "id": "ac1ad630-3bd2-45da-a1e5-d2761aed089b",
      "team": "Trojans Masters",
      "us": false,
-     "p": 9,
+     "p": 10,
      "w": 5,
      "d": 2,
-     "l": 2,
-     "gf": 29,
-     "ga": 17,
-     "gd": 12,
+     "l": 3,
+     "gf": 30,
+     "ga": 19,
+     "gd": 11,
      "pts": 17
     },
     {
