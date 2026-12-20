@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:21+00:00",
+ "updated": "2026-12-20T12:18+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -622,14 +622,14 @@
      "id": "9d229cc8-18f6-49d8-82d2-26a60fb3a5ba",
      "team": "Fareham 4",
      "us": false,
-     "p": 10,
-     "w": 6,
+     "p": 11,
+     "w": 7,
      "d": 1,
      "l": 3,
-     "gf": 41,
+     "gf": 42,
      "ga": 21,
-     "gd": 20,
-     "pts": 19
+     "gd": 21,
+     "pts": 22
     },
     {
      "pos": 6,
@@ -678,13 +678,13 @@
      "id": "739898d9-66d8-4a89-99ee-d752363ca114",
      "team": "Southampton 2",
      "us": false,
-     "p": 10,
+     "p": 11,
      "w": 3,
      "d": 0,
-     "l": 7,
+     "l": 8,
      "gf": 20,
-     "ga": 35,
-     "gd": -15,
+     "ga": 36,
+     "gd": -16,
      "pts": 9
     },
     {
@@ -6189,22 +6189,6 @@
     "division": "South Central Women's Division 1 South"
    },
    {
-    "id": "1299e397-9c46-47f5-814a-1036e57f8772",
-    "date": "2026-12-12",
-    "time": "13:15",
-    "section": "men",
-    "homeTeam": "South Berkshire Hornets",
-    "awayTeam": "Salisbury Strollers",
-    "homeUs": false,
-    "awayUs": true,
-    "homeScore": "1",
-    "awayScore": "2",
-    "isResult": true,
-    "status": "Result",
-    "venue": "Cantley Park",
-    "division": "South Masters Open - Men's O60 South"
-   },
-   {
     "id": "5503d13d-db90-40f1-9811-cece18cc52bc",
     "date": "2026-12-12",
     "time": "13:00",
@@ -6397,6 +6381,22 @@
     "status": "Active",
     "venue": "Salisbury & S. Wilts Sports Club",
     "division": "South Central Open - Men's Division 4 South"
+   },
+   {
+    "id": "47506ee9-0b97-491f-8b7a-15a7fba62272",
+    "date": "2027-01-10",
+    "time": "00:00",
+    "section": "men",
+    "homeTeam": "Warlock Mens O60",
+    "awayTeam": "Salisbury Strollers",
+    "homeUs": false,
+    "awayUs": true,
+    "homeScore": null,
+    "awayScore": null,
+    "isResult": false,
+    "status": "Active",
+    "venue": "",
+    "division": "South Masters Open - Men's O60 South"
    },
    {
     "id": "6d554000-6712-4d62-adb0-d942f7e6c973",
