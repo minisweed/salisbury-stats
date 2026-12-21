@@ -3,7 +3,7 @@
 Also maintains data/prev_week.json (Monday-to-Sunday hockey week, cutting off Sunday midnight) and
 data/seasons/<slug>.json + data/seasons.json for multi-season browsing.
 Needs env var EH_API_KEY (the key England Hockey's own site sends; keep it as a secret)."""
-import json, os, re, time, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
 BASE = "https://ehdwapi.englandhockey.co.uk/api"
@@ -24,11 +24,21 @@ def is_supported_season(desc, from_date=""):
     return yr is None or yr >= MIN_SEASON_YEAR
 
 def get(path):
+    api_key = os.environ.get("EH_API_KEY", "").strip()
+    if not api_key:
+        print("::error::EH_API_KEY secret is missing or empty. Set it under GitHub Settings -> Secrets and variables -> Actions.", flush=True)
+        sys.exit(1)
     req = urllib.request.Request(BASE + path, headers={
-        "x-api-key": os.environ["EH_API_KEY"],
+        "x-api-key": api_key,
         "User-Agent": "SalisburyHC-stats-page (weekly club stats)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            print("::error::England Hockey API returned HTTP 401 Unauthorized — EH_API_KEY has likely been rotated. Update the EH_API_KEY secret in GitHub Settings -> Secrets and variables -> Actions.", flush=True)
+            sys.exit(1)
+        raise
 
 def week_start_monday(dt):
     """Return the YYYY-MM-DD of the most recent Monday (UTC) for Mon-Sun hockey weeks."""
