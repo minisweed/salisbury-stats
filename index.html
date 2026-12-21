@@ -353,6 +353,35 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
 #paddyScene{display:flex;align-items:flex-end;flex-shrink:0;pointer-events:none}
 #paddyScene svg{width:118px;height:62px;display:block}
 @media (max-width:700px){#paddyScene svg{width:92px;height:48px}}
+
+/* Sports TV Broadcast Diagonal Stinger Transition */
+.tv-stinger{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden}
+.tv-stinger.active{visibility:visible}
+.stinger-band{position:absolute;top:-15%;bottom:-15%;left:-20%;width:140%;transform:translateX(-115%) skewX(-18deg);will-change:transform}
+.band-1{background:linear-gradient(90deg,#58151c,#8b2630 50%,#a9323e);box-shadow:0 0 40px rgba(0,0,0,.55)}
+.band-2{background:linear-gradient(90deg,#c89332,#f5d076 50%,#e6b85c);width:155%}
+.band-3{background:radial-gradient(circle at 50% 50%,rgba(139,38,48,.58),transparent 60%),linear-gradient(135deg,#160c0f 0%,#0d090a 100%);border-left:6px solid #e6b85c;border-right:6px solid #a9323e}
+.tv-stinger.active .band-1{animation:tvWipeBand 1.05s cubic-bezier(.76,0,.24,1) 0s forwards}
+.tv-stinger.active .band-2{animation:tvWipeBand 1.00s cubic-bezier(.76,0,.24,1) .05s forwards}
+.tv-stinger.active .band-3{animation:tvWipeBand .96s cubic-bezier(.76,0,.24,1) .09s forwards}
+@keyframes tvWipeBand{
+  0%{transform:translateX(-115%) skewX(-18deg)}
+  32%{transform:translateX(0%) skewX(-18deg)}
+  68%{transform:translateX(0%) skewX(-18deg)}
+  100%{transform:translateX(115%) skewX(-18deg)}
+}
+.stinger-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0}
+.tv-stinger.active .stinger-center{animation:tvCenterFlash .98s cubic-bezier(.22,1,.36,1) .07s forwards}
+@keyframes tvCenterFlash{
+  0%{opacity:0;transform:scale(.84) translateX(-26px)}
+  24%{opacity:1;transform:scale(1.02) translateX(0)}
+  74%{opacity:1;transform:scale(1) translateX(0)}
+  100%{opacity:0;transform:scale(1.07) translateX(34px)}
+}
+.stinger-crest{width:112px;height:112px;padding:10px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#f5efee 100%);border:3px solid #e6b85c;box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 42px rgba(230,184,92,.5);object-fit:contain}
+.stinger-meta{font:800 .78rem/1 var(--sans,Barlow,sans-serif);letter-spacing:.32em;color:#e6b85c;text-transform:uppercase}
+.stinger-title{font:400 clamp(2.1rem,6vw,3.8rem)/1 var(--disp,'Bebas Neue',sans-serif);letter-spacing:.08em;color:#fff;text-transform:uppercase;text-shadow:0 6px 26px rgba(0,0,0,.65)}
+@media (prefers-reduced-motion:reduce){.tv-stinger{display:none!important}}
 </style>
 </head>
 <body>
@@ -376,6 +405,17 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
     <button class="btn-sm" id="installBtn" title="Add SHC Stats to your Home Screen">+ App</button>
   </div>
 </div></header>
+
+<div class="tv-stinger" id="tvStinger" aria-hidden="true">
+  <div class="stinger-band band-1"></div>
+  <div class="stinger-band band-2"></div>
+  <div class="stinger-band band-3"></div>
+  <div class="stinger-center">
+    <img class="stinger-crest" src="./shc-logo.png" alt="Salisbury Hockey Club crest">
+    <div class="stinger-meta">SALISBURY HOCKEY CLUB</div>
+    <div class="stinger-title" id="stingerTitle">PLAYERS</div>
+  </div>
+</div>
 
 <main class="in">
   <div class="top-nav">
@@ -2002,9 +2042,32 @@ document.querySelectorAll("#secTabs button").forEach(b=>b.onclick=()=>{
   sec=b.dataset.s;team="all";hlId="";
   syncControls();pills();render();
 });
+const VIEW_STINGER_TITLES={players:"PLAYERS",teams:"TEAMS",tables:"LEAGUE TABLES",fixtures:"RESULTS & FIXTURES",history:"CLUB HISTORY"};
+let stingerSwapT=null,stingerDoneT=null;
+function switchViewWithStinger(nextView){
+  if(view===nextView)return;
+  const stinger=document.getElementById("tvStinger");
+  const titleEl=document.getElementById("stingerTitle");
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  view=nextView;hlId="";
+  document.querySelectorAll("#viewTabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===view));
+  if(!stinger||reduced){
+    syncControls();if(view==="players")pills();render();
+    return;
+  }
+  clearTimeout(stingerSwapT);clearTimeout(stingerDoneT);
+  if(titleEl)titleEl.textContent=VIEW_STINGER_TITLES[nextView]||nextView.toUpperCase();
+  stinger.classList.remove("active");
+  void stinger.offsetWidth;
+  stinger.classList.add("active");
+  stingerSwapT=setTimeout(()=>{
+    syncControls();if(view==="players")pills();render();
+    window.scrollTo({top:0,behavior:"instant"});
+  },480);
+  stingerDoneT=setTimeout(()=>stinger.classList.remove("active"),1140);
+}
 document.querySelectorAll("#viewTabs button").forEach(b=>b.onclick=()=>{
-  view=b.dataset.v;hlId="";
-  syncControls();if(view==="players")pills();render();
+  switchViewWithStinger(b.dataset.v);
 });
 document.getElementById("cmpToggle").onclick=()=>{
   cmpOpen=!cmpOpen;

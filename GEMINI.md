@@ -8,7 +8,7 @@ Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hoste
 - **Git workflow across PCs**: Always **Pull** from `origin` before making or pushing changes so local work stays synced with GitHub Actions `data/` commits and the other machine. Never overwrite newer remote `data/` JSON files with stale local snapshots.
 
 ## Repository & Data Rules
-- **Code & assets**: `index.html` (single-file frontend + inline CSS/JS), `fetch_stats.py` (England Hockey GMS scraper), `manifest.json`, `icon-192.png`, `icon-512.png`, `.github/workflows/update-stats.yml`.
+- **Code & assets**: `index.html` (single-file frontend + inline CSS/JS), `shc-logo.png` (official Salisbury HC 1895 crest used in the broadcast page-transition stinger), `fetch_stats.py` (England Hockey GMS scraper), `manifest.json`, `icon-192.png`, `icon-512.png`, `.github/workflows/update-stats.yml`.
 - **Auto-generated data (`data/`)**: `data/stats.json`, `data/prev_week.json`, `data/seasons.json`, and `data/seasons/*.json` are generated and committed automatically by GitHub Actions (`fetch_stats.py` with secret `EH_API_KEY`). **Do not edit those generated JSON files manually.**
 - **Manual overrides (`data/manual_stats.json`)**: Human-maintained 2026/27 overrides (currently 14 entries) applied by `apply_manual_overrides()` in `fetch_stats.py`:
   - **Floor overrides (`goals`)**: Used for **Salisbury Strollers** (11 scorers, 37 goals) while GMS match sheets are incomplete; clears incomplete partial GMS apps on topped-up rows so G/App awards aren't skewed, and automatically defers to GMS if GMS goals catch up.
@@ -32,6 +32,7 @@ Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hoste
 - **Visual styling**:
   - Dark maroon theme (`#120b0c`) with a subtle radial maroon header glow, `8px` rounded cards/modals, `6px` buttons/inputs, pill-rounded team chips & League Table jump buttons, and subtle opaque `#1f1416` zebra rows (including sticky rank/player columns).
   - Keep `overflow` open (no `overflow: hidden`) on `.panel`, `.my-card`, `.movers-box`, and active tabs so Christmas snowdrifts (`::before` at `top: -6px`) are never clipped.
+  - **Page transitions**: Switching top-level views (`#viewTabs`: `Players`, `Teams`, `League Tables`, `Results & Fixtures`, `History`) plays a 1.05s Sports TV diagonal broadcast stinger (`#tvStinger`, fixed overlay — never clips snowdrifts or sticky columns) featuring `shc-logo.png` and the target view title, respecting `prefers-reduced-motion`.
   - Do **not** add Gold/Silver/Bronze podium badges, Goals-column background tint, or collapse/hide Club Leaders / Section Showdown above the fold.
 - **Junior privacy & footer note**: `Name Withheld` rows render as `Junior player`; they still count in team totals and Club Leaders (no minimum appearance threshold, no combined-appearances badge). Footer explains league-only stats and directs missing players to `gms.englandhockey.co.uk` (`My Profile → Consents` → **Opted In**).
 - **Cards**: Ranked by points (`1` green, `2` yellow, `5` red), with no Sin Bin column.
