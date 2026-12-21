@@ -17,7 +17,7 @@
 <meta property="og:title" content="Salisbury Hockey Club – Player Stats">
 <meta property="og:description" content="See how you stack up against the rest of Salisbury HC: goals, appearances, penalty corners, cards, and team leaderboards.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 6h48v28c0 15-24 24-24 24S8 49 8 34z' fill='%237c2629' stroke='%23f2878b' stroke-width='4'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Impact,sans-serif' font-size='22' fill='%23f6efef' letter-spacing='1'%3ESHC%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="./shc-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ h1{font:400 clamp(2.5rem,7.5vw,4.3rem)/.95 var(--disp);margin:2px 0 0;letter-spa
 main{padding:22px 16px 56px}
 
 .brand{display:flex;align-items:center;gap:14px}
-.crest{width:42px;height:46px;flex-shrink:0}
+.crest{width:56px;height:56px;padding:5px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#f3eceb 100%);border:2px solid rgba(230,184,92,.85);box-shadow:0 6px 18px rgba(0,0,0,.48),0 0 18px rgba(139,38,48,.45);object-fit:contain;flex-shrink:0}
 .top-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .tabs,.pills,.seg,.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tabs button,.seg button{font:400 1.15rem/1 var(--disp);letter-spacing:.04em;padding:12px 20px;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:6px;cursor:pointer;text-transform:uppercase}
@@ -387,10 +387,7 @@ html.paddys .eye::after{content:" ☘";color:var(--gr)}
 <body>
 <header><div class="in">
   <div class="brand">
-    <svg class="crest" viewBox="0 0 64 70" aria-hidden="true">
-      <path d="M4 4h56v30c0 18-28 32-28 32S4 52 4 34z" fill="#7c2629" stroke="#f2878b" stroke-width="3"/>
-      <text x="32" y="40" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="25" fill="#f6efef" letter-spacing="1.5">SHC</text>
-    </svg>
+    <img class="crest" src="./shc-logo.png" alt="Salisbury Hockey Club crest">
     <div>
       <div class="eye-row">
         <div class="eye" id="season">Season</div>
@@ -1125,20 +1122,32 @@ function downloadPlayerCardPng(info){
   ctx.lineWidth=1.5;
   ctx.strokeRect(28,28,W-56,H-56);
 
-  // SHC shield crest
+  // Official SHC crest medallion (fallback to shield if image not yet loaded)
+  const crestImg=document.querySelector("header .crest");
   ctx.save();
-  ctx.translate(56,52);
-  ctx.beginPath();
-  ctx.moveTo(0,0);ctx.lineTo(64,0);ctx.lineTo(64,34);
-  ctx.quadraticCurveTo(64,56,32,70);
-  ctx.quadraticCurveTo(0,56,0,34);
-  ctx.closePath();
-  ctx.fillStyle="#7c2629";ctx.fill();
-  ctx.strokeStyle="#f2878b";ctx.lineWidth=3.5;ctx.stroke();
-  ctx.fillStyle="#f6efef";
-  ctx.font="700 26px 'Bebas Neue', Impact, sans-serif";
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText("SHC",32,37);
+  if(crestImg&&crestImg.complete&&crestImg.naturalWidth>0){
+    const cx=90,cy=86,r=36;
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();
+    ctx.fillStyle="#f7f2f1";ctx.fill();
+    ctx.strokeStyle="#e6b85c";ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,r-3,0,Math.PI*2);ctx.clip();
+    const s=56;
+    ctx.drawImage(crestImg,cx-s/2,cy-s/2+1,s,s);
+    ctx.restore();
+  }else{
+    ctx.translate(56,52);
+    ctx.beginPath();
+    ctx.moveTo(0,0);ctx.lineTo(64,0);ctx.lineTo(64,34);
+    ctx.quadraticCurveTo(64,56,32,70);
+    ctx.quadraticCurveTo(0,56,0,34);
+    ctx.closePath();
+    ctx.fillStyle="#7c2629";ctx.fill();
+    ctx.strokeStyle="#f2878b";ctx.lineWidth=3.5;ctx.stroke();
+    ctx.fillStyle="#f6efef";
+    ctx.font="700 26px 'Bebas Neue', Impact, sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("SHC",32,37);
+  }
   ctx.restore();
 
   // Eyebrow + Name + Teams
