@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:15+00:00",
+ "updated": "2026-12-23T13:58+00:00",
  "season": "2026/27",
  "perTeam": true,
  "teams": [
@@ -6397,70 +6397,6 @@
     "status": "Active",
     "venue": "",
     "division": "South Masters Open - Men's O60 South"
-   },
-   {
-    "id": "6d554000-6712-4d62-adb0-d942f7e6c973",
-    "date": "2027-01-16",
-    "time": "10:00",
-    "section": "women",
-    "homeTeam": "Salisbury 5",
-    "awayTeam": "Salisbury 6",
-    "homeUs": true,
-    "awayUs": true,
-    "homeScore": null,
-    "awayScore": null,
-    "isResult": false,
-    "status": "Active",
-    "venue": "Salisbury & S. Wilts Sports Club",
-    "division": "South Central Women's Division 2 Forest"
-   },
-   {
-    "id": "72c87a84-2d4f-4137-a833-ca2eaba3c8f8",
-    "date": "2027-01-16",
-    "time": "11:30",
-    "section": "women",
-    "homeTeam": "Salisbury 3",
-    "awayTeam": "Salisbury 4",
-    "homeUs": true,
-    "awayUs": true,
-    "homeScore": null,
-    "awayScore": null,
-    "isResult": false,
-    "status": "Active",
-    "venue": "Salisbury & S. Wilts Sports Club",
-    "division": "South Central Women's Division 1 Forest"
-   },
-   {
-    "id": "f48532ea-2cfc-4e22-a299-88f6b8e0f34b",
-    "date": "2027-01-16",
-    "time": "12:30",
-    "section": "women",
-    "homeTeam": "Leighton Buzzard 1",
-    "awayTeam": "Salisbury 1",
-    "homeUs": false,
-    "awayUs": true,
-    "homeScore": null,
-    "awayScore": null,
-    "isResult": false,
-    "status": "Active",
-    "venue": "Leighton Buzzard Hockey Club",
-    "division": "South Central Women's Premier Division 2"
-   },
-   {
-    "id": "5b9b2327-8db7-4589-9112-845958224f30",
-    "date": "2027-01-16",
-    "time": "13:00",
-    "section": "women",
-    "homeTeam": "Isle Of Wight 1",
-    "awayTeam": "Salisbury 2",
-    "homeUs": false,
-    "awayUs": true,
-    "homeScore": null,
-    "awayScore": null,
-    "isResult": false,
-    "status": "Active",
-    "venue": "Smallbrook Stadium",
-    "division": "South Central Women's Division 1 South"
    }
   ]
  }
