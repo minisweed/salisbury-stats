@@ -106,7 +106,7 @@ def update_season_archive(new_out):
     ordered = sorted(by_slug.values(), key=lambda x: x["season"], reverse=True)
     save_json(manifest_path, ordered)
 
-def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
+def build_season(season, today, get=get, pause=0.5, include_fixtures=True, existing_stats=None):
     sid = season["id"]
     # adult groups only; team id -> men/women (women checked first: "WOMENS" contains "MEN")
     teams = {}
@@ -114,6 +114,12 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
     team_tables = {}
     divisions = {}
     fixtures_by_id = {}
+    same_season = isinstance(existing_stats, dict) and existing_stats.get("season") == season["clubPortalSeasonDescription"]
+    need_full_fx = not same_season or int(existing_stats.get("fixturesVersion", 0) or 0) < 2
+    if include_fixtures and same_season:
+        for f in ((existing_stats.get("fixtures") or {}).get("results") or []):
+            if f.get("id") and f.get("isResult"):
+                fixtures_by_id[f["id"]] = f
     for g in get(f"/seasons/{sid}/clubs/{CLUB_ID}/competitiongroups"):
         if JUNIOR.search(g["name"]):
             continue
@@ -216,8 +222,9 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
                     if d_raw:
                         md_dates.add(d_raw)
                     collect_fx(m.get("fixtures"))
-                past_dates = sorted([d for d in md_dates if d <= today], reverse=True)[:3]
-                future_dates = sorted([d for d in md_dates if d > today])[:2]
+                all_past = sorted([d for d in md_dates if d <= today], reverse=True)
+                past_dates = all_past if need_full_fx else all_past[:3]
+                future_dates = sorted([d for d in md_dates if d > today])[:3]
                 for d_str in past_dates + future_dates:
                     time.sleep(pause)
                     day_data = get(f"/competitiongroups/{g['id']}/matchdays/{d_str}")
@@ -263,9 +270,10 @@ def build_season(season, today, get=get, pause=0.5, include_fixtures=True):
            "players": players}
     if include_fixtures:
         all_fx = list(fixtures_by_id.values())
+        out["fixturesVersion"] = 2
         out["fixtures"] = {
-            "results": sorted([f for f in all_fx if f["isResult"]], key=lambda x: (x["date"], x["time"]), reverse=True)[:24],
-            "upcoming": sorted([f for f in all_fx if not f["isResult"] and f["date"] >= today], key=lambda x: (x["date"], x["time"]))[:24],
+            "results": sorted([f for f in all_fx if f["isResult"]], key=lambda x: (x["date"], x["time"]), reverse=True)[:160],
+            "upcoming": sorted([f for f in all_fx if not f["isResult"] and f["date"] >= today], key=lambda x: (x["date"], x["time"]))[:36],
         }
     return out
 
@@ -432,7 +440,8 @@ if __name__ == "__main__":
     today = datetime.now().strftime("%Y-%m-%d")
     seasons = get("/seasons")
     current = next((s for s in seasons if s["fromDate"][:10] <= today <= s["toDate"][:10]), seasons[0])
-    out = build_season(current, today, include_fixtures=True)
+    existing_stats = load_json("data/stats.json")
+    out = build_season(current, today, include_fixtures=True, existing_stats=existing_stats)
     apply_manual_overrides(out)
     os.makedirs("data", exist_ok=True)
     update_weekly_snapshot(out, now_utc)

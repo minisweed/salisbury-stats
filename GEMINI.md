@@ -8,7 +8,7 @@ Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hoste
 - **Git workflow across PCs**: Always **Pull** from `origin` before making or pushing changes so local work stays synced with GitHub Actions `data/` commits and the other machine. Never overwrite newer remote `data/` JSON files with stale local snapshots.
 
 ## Repository & Data Rules
-- **Code & assets**: `index.html` (single-file frontend + inline CSS/JS), `shc-logo.png` (official Salisbury HC 1895 crest used in the header medallion, favicon, broadcast page-transition stinger, and Player Card PNG exports), `fetch_stats.py` (England Hockey GMS scraper), `manifest.json`, `icon-192.png`, `icon-512.png` (PWA icons generated from `shc-logo.png`), `.github/workflows/update-stats.yml`.
+- **Code & assets**: `index.html` (single-file frontend + inline CSS/JS), `sw.js` (offline/instant-load PWA service worker stripping `?_=` query params for `/data/*.json`), `shc-logo.png` (official Salisbury HC 1895 crest used in the header medallion, favicon, broadcast page-transition stinger, and PNG share card exports), `og-card.png` (`1200×630` OpenGraph/Twitter share preview card), `fetch_stats.py` (England Hockey GMS scraper), `manifest.json`, `icon-192.png`, `icon-512.png` (PWA icons generated from `shc-logo.png`), `.github/workflows/update-stats.yml`.
 - **Auto-generated data (`data/`)**: `data/stats.json`, `data/prev_week.json`, `data/seasons.json`, and `data/seasons/*.json` are generated and committed automatically by GitHub Actions (`fetch_stats.py` with secret `EH_API_KEY`). **Do not edit those generated JSON files manually.**
 - **Manual overrides (`data/manual_stats.json`)**: Human-maintained 2026/27 overrides (currently 14 entries) applied by `apply_manual_overrides()` in `fetch_stats.py`:
   - **Floor overrides (`goals`)**: Used for **Salisbury Strollers** (11 scorers, 37 goals) while GMS match sheets are incomplete; clears incomplete partial GMS apps on topped-up rows so G/App awards aren't skewed, and automatically defers to GMS if GMS goals catch up.
@@ -19,7 +19,8 @@ Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hoste
 
 ## Automation & Scheduling
 - `.github/workflows/update-stats.yml` runs `fetch_stats.py` on schedule (Mon–Fri morning UTC + external weekend triggers via `cron-job.org` calling `workflow_dispatch`).
-- `fetch_stats.py` fetches **per-team** player stats (`/seasons/{sid}/teams/{tid}/playerstatistics`, tagged with `"perTeam": true`) with `0.5s` pauses, rolls `data/prev_week.json` once per Monday–Sunday UTC week, prunes seasons before `MIN_SEASON_YEAR = 2023` (`2023/24` onwards), and backfills past supported seasons into `data/seasons/`.
+- `fetch_stats.py` fetches **per-team** player stats (`/seasons/{sid}/teams/{tid}/playerstatistics`, tagged with `"perTeam": true`) with `0.5s` pauses, rolls `data/prev_week.json` once per Monday–Sunday UTC week, caches full-season completed results (`fixturesVersion: 2`, up to `160` results + `36` upcoming over a 3-matchday lookahead) for Team Form Guides, prunes seasons before `MIN_SEASON_YEAR = 2023` (`2023/24` onwards), and backfills past supported seasons into `data/seasons/`.
+- `fetch_stats.py` emits a clean GitHub Actions `::error::` annotation and exits immediately (`sys.exit(1)`) on missing/empty `EH_API_KEY` or HTTP `401 Unauthorized`; `.github/workflows/update-stats.yml` uses `actions/checkout@v7`.
 
 ## Product Decisions, UI & Style Conventions
 - **Naming**: Always write **`Ladies`** with **no trailing apostrophe** (`Ladies`, `Ladies 1s`–`Ladies 6s`), while keeping `Men’s` (`Men’s 1s`–`Men’s 4s`, `Striders`, `Strollers`).
@@ -27,6 +28,9 @@ Live site: `https://hockey.dave-hillier.co.uk/` (custom domain in `CNAME`, hoste
 - **Views & features**:
   - Top views: `Players | Teams | League Tables | Results & Fixtures | History`.
   - **Player Card modal**: Clicking any player's name (or "Player card" in My Season) opens their per-team split, lazy-loaded 2023/24–2026/27 career table, and a `↓ Save PNG` (`1080×640` canvas) share card download.
+  - **Team Form Guide & Next Match**: Completed results drive a `Last 5` W/D/L strip on the **Teams** tab (desktop `Form` column + mobile card footer + `Recent Form` sort), **League Tables** division headers, and the inline **Team Standing banner** (plus a `Next:` fixture chip). Always coerce string fixture scores with `parseScore()` / `Number(...)` before comparing.
+  - **Round-Up & Compare PNG exports**: **Weekly Movers** includes `↓ Save PNG` (`shc-weekly-roundup.png`, `1080×720`) and an enhanced WhatsApp roundup copy (with latest W/D/L results); **Results & Fixtures** adds a team filter dropdown, `Show all` toggle (`16` default), `Copy results`, and `↓ Save PNG` (`shc-results-roundup.png`, `1080×720`); **Compare** adds a `This Season` / `Career (2023–27)` toggle and `↓ Save PNG` (`1080×640`).
+  - **Social previews & PWA**: `index.html` includes full OpenGraph / Twitter card tags pointing to `og-card.png` (`1200×630`) and registers `sw.js` (network-first for `/data/*.json` & HTML, stale-while-revalidate for static assets).
   - **League Tables**: Dedicated tab with a quick-jump standings strip and shared-division grouping (e.g. Ladies 3s & 4s in one table), plus an inline **Team Standing banner** (`View league table ↗`) whenever filtering by a team in Players view.
   - **Results & Fixtures badges**: Solid-fill club-themed section tags (`Ladies` solid maroon `#7c2629` + white text; `Men’s` solid club off-white `#e8dadc` + deep maroon `#5a181b` text) with original team names + short division in the subtitle.
 - **Visual styling**:
